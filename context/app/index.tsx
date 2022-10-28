@@ -189,8 +189,6 @@ export const AppProvider = ({ children }: any) => {
 
       return;
     }
-
-    auth();
   }, [isConnected, address]);
 
   useEffect(() => {

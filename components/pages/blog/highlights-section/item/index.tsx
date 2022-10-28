@@ -93,7 +93,7 @@ export const Item = ({
           ) }
 
           { data.tags.length > 0 && (
-            <Box>
+            <Box mt="auto">
               <LabelsGroup labels={ data.tags }/>
             </Box>
           ) }

@@ -56,7 +56,7 @@ export const LabelsGroup = ({
     if(ref && ref.current && ref.current.parentElement) {
       const parentWidth = ref.current.parentElement.offsetWidth;
       const items: Ilabel[] = [];
-      let count = 40;
+      let count = 45;
 
       itemsList.forEach((item: Ilabel) => {
         const summ = count + item.size;

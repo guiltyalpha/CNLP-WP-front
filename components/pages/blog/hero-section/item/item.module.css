@@ -118,6 +118,8 @@
 
   .footer {
     padding-left: 24px;
+    display: flex;
+    align-items: flex-end;
     border-left: 1px solid rgb(217 217 217 / 7%);
     grid-area: footer;
   }

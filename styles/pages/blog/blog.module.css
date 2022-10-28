@@ -1,3 +1,23 @@
 .wrapper {
   flex: 1;
 }
+
+.posts-wrapp {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .posts-wrapp {
+    flex-direction: row;
+    gap: 30px;
+  }
+
+  .left-c {
+    flex: 1;
+  }
+
+  .right-c {
+    width: 350px;
+  }
+}

@@ -1,14 +1,16 @@
 import { useEffect } from "react";
 
+import Head from "next/head";
 
 import "lazysizes";
 import "overlayscrollbars/css/OverlayScrollbars.css";
 import "@splidejs/react-splide/css/core";
 import "@styles/index.css";
 
-import { CacheProvider, EmotionCache } from "@emotion/react";
-import { ThemeProvider } from "@mui/material";
-import { createTheme } from "@mui/material/styles";
+import { ThemeProvider } from "@mui/material/styles";
+import CssBaseline from "@mui/material/CssBaseline";
+import { CacheProvider } from "@emotion/react";
+
 import TagManager from "react-gtm-module";
 import { install } from "ga-gtag";
 
@@ -16,27 +18,12 @@ import { install } from "ga-gtag";
 // import * as Sentry from "@sentry/react";
 // import { BrowserTracing } from "@sentry/tracing";
 
-import { createEmotionCache } from "@utils";
+import { createEmotionCache, theme } from "@utils";
 import { ApiProvider, WagmiProvider, AppProvider, AnalyticsProvider } from "@context";
 import { MyAppProps } from "@models";
 import { App } from "@components";
+
 // import { LoggerService } from "@services";
-
-const themeObj = createTheme({
-  typography: {
-    fontFamily: "var(--font-family-1)",
-  },
-  breakpoints: {
-    values: {
-      xs: 0,
-      sm: 768,
-      md: 1024,
-      lg: 1280,
-      xl: 1440,
-    },
-  },
-});
-
 // import getConfig from "next/config";
 
 const clientSideEmotionCache = createEmotionCache();
@@ -84,21 +71,27 @@ const MyApp = ({
   }, []);
 
   return (
-    <ApiProvider>
-      <WagmiProvider>
-        <AppProvider>
-          <AnalyticsProvider>
-            <CacheProvider value={ emotionCache }>
-              <ThemeProvider theme={ themeObj }>
+    <CacheProvider value={ emotionCache }>
+      <Head>
+        <meta name="viewport" content="initial-scale=1, width=device-width" />
+      </Head>
+
+      <ApiProvider>
+        <WagmiProvider>
+          <AppProvider>
+            <AnalyticsProvider>
+              <ThemeProvider theme={ theme }>
+                <CssBaseline />
+
                 <App>
                   <Component { ...pageProps } />
                 </App>
               </ThemeProvider>
-            </CacheProvider>
-          </AnalyticsProvider>
-        </AppProvider>
-      </WagmiProvider>
-    </ApiProvider>
+            </AnalyticsProvider>
+          </AppProvider>
+        </WagmiProvider>
+      </ApiProvider>
+    </CacheProvider>
   );
 };
 

@@ -1,7 +1,7 @@
 import crypto from "crypto";
 import Document, { Html, Head, Main, NextScript } from "next/document";
 import createEmotionServer from "@emotion/server/create-instance";
-import { createEmotionCache } from "@utils";
+import { createEmotionCache, theme } from "@utils";
 
 const cspHashOf = (text: any) => {
   const hash = crypto.createHash("sha256");
@@ -24,17 +24,20 @@ export default class MyDocument extends Document {
     `;
 
     return (
-      <Html>
+      <Html lang="en">
         <Head>
           <meta httpEquiv="Content-Security-Policy" content={ csp } />
-
-          { (this.props as any).emotionStyleTags }
+          <meta name="theme-color" content={ theme.palette.primary.main } />
 
           <link rel="preconnect" href="https://fonts.googleapis.com"/>
           <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="true"/>
           <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+          <meta name="emotion-insertion-point" content="" />
+          { (this.props as any).emotionStyleTags }
         </Head>
-        <body>
+
+        <body style={ { backgroundColor: "#101313" } }>
           <Main />
           <NextScript />
         </body>
@@ -67,7 +70,7 @@ MyDocument.getInitialProps = async (ctx) => {
   const emotionStyleTags = emotionStyles.styles.map((style) => (
     <style
       data-emotion={`${style.key} ${style.ids.join(" ")}`}
-      key={style.key}
+      key={ style.key }
       dangerouslySetInnerHTML={{ __html: style.css }}
     />
   ));

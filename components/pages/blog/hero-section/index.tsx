@@ -19,41 +19,6 @@ export const HeroSection = ({
 }: Props) => {
   const slider = useRef(null);
 
-  const items = [
-    {
-      id: 1,
-      likes: 5,
-      author: "Rebecca Goldencheeks",
-      authorImage: "https://cnlp-public-dev.s3.amazonaws.com/k4_HLxB15O.jpeg",
-      createdAt: "2022-08-30 14:13:06.090",
-      description: "Desc",
-      linkTitle: "link",
-      image: "https://cnlp-public-dev.s3.amazonaws.com/k4_HLxB15O.jpeg",
-      projectId: 1,
-      projectName: "Name",
-      priorityNumber: 1,
-      status: true,
-      updatedAt: "2022-08-30 14:13:06.090",
-      tags: ["test1", "longtitle here", "lo", "james bond"]
-    },
-    {
-      id: 2,
-      likes: 8,
-      author: "Rebecca Goldencheeks",
-      authorImage: "https://cnlp-public-dev.s3.amazonaws.com/k4_HLxB15O.jpeg",
-      createdAt: "2022-08-30 14:13:06.090",
-      description: "Desc",
-      linkTitle: "link",
-      image: "https://cnlp-public-dev.s3.amazonaws.com/k4_HLxB15O.jpeg",
-      projectId: 1,
-      projectName: "Name",
-      priorityNumber: 1,
-      status: true,
-      updatedAt: "2022-08-30 14:13:06.090",
-      tags: ["test1", "longtitle here", "lo", "james bond"]
-    },
-  ];
-
   return (
     <Box
       component="section"
@@ -64,11 +29,7 @@ export const HeroSection = ({
         <Item data={ data[0] } />
       ) }
 
-      { items.length === 1 && (
-        <Item data={ data[0] } />
-      ) }
-
-      { items.length > 1 && (
+      { data.length > 1 && (
         <Splide
           ref={ slider }
           options={ {
@@ -91,9 +52,9 @@ export const HeroSection = ({
         >
           <div className={ st.list }>
             <SplideTrack>
-              { items.map((data) => (
-                <SplideSlide key={ data.id }>
-                  <Item data={ data } />
+              { data.map((item) => (
+                <SplideSlide key={ item.id }>
+                  <Item data={ item } />
                 </SplideSlide>
               ))}
             </SplideTrack>
