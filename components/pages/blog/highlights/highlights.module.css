@@ -1,0 +1,13 @@
+.wrap {
+  padding: 0;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    flex-flow: row wrap;
+  }
+}
