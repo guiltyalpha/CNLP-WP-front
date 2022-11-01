@@ -20,14 +20,14 @@ export const Item = ({
     <Link href={ `/blog/${ data.linkTitle }` }>
       <a className={ st.wrapper }>
         <div className={ st.image }>
-          <div className={ st.like }>
+          <div className={ classnames(st.like, st["like-desctop"]) }>
             <Like
               id="2"
               likes={ 5 }
             />
           </div>
 
-          <div className={ st.video }>
+          <div className={ classnames(st.video, st["video-desctop"])  }>
             <Icon
               name="video"
               size="24"
@@ -43,7 +43,7 @@ export const Item = ({
             priority={ false }
           />
 
-          <div className={ st.author }>
+          <div className={ classnames(st.author, st["author-desctop"]) }>
             <Box
               className={ st["author-image"] }
               mr={ 1 }
@@ -68,12 +68,36 @@ export const Item = ({
             className={ classnames(st.header, "c-font-color-10") }
             mb={ .5 }
           >
-            <p className="c-font-12-16">Apr 12, 2022</p>
+            <div className={ st.data }>
+              <p className="c-font-12-16">Apr 12, 2022</p>
 
-            <Box
-              className="c-font-12-16"
-              ml="auto"
-            >Read 7 min.</Box>
+              <Box
+                className={ classnames( st.decor, "c-font-24-24 c-font-color-11") }
+                component="span"
+                mx={ 1 }
+              ></Box>
+
+              <Box
+                className="c-font-12-16"
+                ml="auto"
+              >Read 7 min.</Box>
+            </div>
+
+            <div className={ st.soc }>
+              <div className={ classnames(st.video, st["video-mobile"])  }>
+                <Icon
+                  name="video"
+                  size="24"
+                />
+              </div>
+
+              <div className={ classnames(st.like, st["like-mobile"]) }>
+                <Like
+                  id="2"
+                  likes={ 5 }
+                />
+              </div>
+            </div>
           </Box>
 
           { data.title && (
@@ -83,6 +107,25 @@ export const Item = ({
               mb={ .5 }
             >{ data.title }</Box>
           ) }
+
+          <div className={ classnames(st.author, st["author-mobile"]) }>
+            <Box
+              className={ st["author-image"] }
+              mr={ 1 }
+            >
+              <Image
+                src={ data.authorImage }
+                alt={ data.author }
+                objectFit="cover"
+                width="24"
+                height="24"
+                placeholder="empty"
+                priority={ false}
+              />
+            </Box>
+
+            { data.author && <p className={ classnames(st["author-text"], "c-font-14-17 c-fw-500 c-font-color") }>{ data.author }</p> }
+          </div>
 
           { data.description && (
             <Box

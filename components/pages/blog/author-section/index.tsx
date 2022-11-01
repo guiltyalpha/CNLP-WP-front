@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { IArticleItem, IAuthorItem } from "@models";
-import { Icon } from "@components";
+import { Icon, SocialMedia } from "@components";
 
 import st from "./author.module.css";
 
@@ -18,6 +18,7 @@ export const AuthorSection = ({
   author,
   type,
 }: Props) => {
+
   return (
     <section className={ st.wrapper }>
       <header className={ st.author }>
@@ -36,7 +37,28 @@ export const AuthorSection = ({
           />
         </Box>
 
-        { author.author && <p className={ classnames(st["author-text"], "c-font-16-22 c-fw-500 c-font-color") }>{ author.author }</p> }
+
+        <section className={ st.inf }>
+          { author.author && <p className={ classnames(st["author-text"], "c-font-16-22 c-fw-500 c-font-color") }>{ author.author }</p> }
+
+          <Box mt={ 1.25 }>
+            <SocialMedia
+              size={ author.socials.size }
+              align="left"
+              instagram={ author.socials.instagram }
+              telegram={ author.socials.telegram }
+              discord={ author.socials.discord }
+              twitter={ author.socials.twitter }
+              facebook={ author.socials.facebook }
+              reddit={ author.socials.reddit }
+              github={ author.socials.github }
+              linkedin={ author.socials.linkedin }
+              youtube={ author.socials.youtube }
+              medium={ author.socials.medium }
+              type="secondary"
+            />
+          </Box>
+        </section>
       </header>
 
       { author.articles.length > 0 && type === "links" && (

@@ -1,26 +1,10 @@
-// @ts-nocheck
 import classnames from "classnames";
+
+import { ISocials } from "@models";
 
 import { Icon } from "../UI/icon";
 
 import st from "./social-media.module.css";
-
-type Props = {
-  color: string,
-  align?: "left" | "right",
-  size?: string | null,
-  instagram?: string | null,
-  telegram?: string | null,
-  discord?: string | null,
-  twitter?: string | null,
-  web?: string | null,
-  facebook?: string | null,
-  reddit?: string | null,
-  youtube?: string | null,
-  medium?: string | null,
-  github?: string | null,
-  linkedin?: string | null,
-}
 
 export const SocialMedia = ({
   color,
@@ -37,12 +21,11 @@ export const SocialMedia = ({
   medium,
   github,
   linkedin,
-}: Props) => {
-  const classes = classnames(st["social-network"], st[align || "right"], "c-flex");
-
+  type,
+}: ISocials) => {
   return (
     <ul
-      className={ classes }
+      className={ classnames(st["social-network"], st[align || "right"], st[type], "c-flex") }
       style={ { color: color } }
     >
       { web && (
@@ -227,4 +210,5 @@ export const SocialMedia = ({
 
 SocialMedia.defaultProps = {
   align: "right",
-} as Partial<Props>;
+  type: "primary",
+} as Partial<ISocials>;

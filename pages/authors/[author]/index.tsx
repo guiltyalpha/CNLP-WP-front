@@ -40,6 +40,13 @@ const Author: NextPage = () => {
     ],
     link: "/",
     about: "Vestibulum at elit a quam aliquam mollis sed sed turpis. Ut metus quam, commodo et justo eget, ullamcorper varius nibh. Sed eu arcu vitae sapien varius placerat non consectetur libero Inelit. Cras pharetra, tortor sed tristique fermentum, turpis tellus rhoncus eros, quis ullamcorper velit odio eget elit.",
+    socials: {
+      type: "secondary",
+      size: "20",
+      twitter: "test",
+      telegram: "test",
+      discord: "test",
+    }
   });
 
   const [postItems, setPostItems] = useState<IPostItem[]>([
@@ -94,19 +101,23 @@ const Author: NextPage = () => {
 
       <Box
         className={ classnames(st.container) }
-        sx={ { flexDirection: "column" } }
         mt={ 5 }
         mb={ 5 }
       >
-        <Box className={ classnames( st.header ) }>
+        <Box
+          className={ classnames( st.header ) }
+          mb={ { xs: 1.5 } }
+        >
           <Box
             component="h1"
             className="c-font-20-24 c-sm-font-32-38 c-md-font-48-56 c-fw-500 c-font-color"
-            mb={ 3 }
           >{ author.author }</Box>
         </Box>
 
-        <Box className={ classnames( st.sticky ) }>
+        <Box
+          className={ classnames( st.sticky ) }
+          mb={ { xs: 5 } }
+        >
           { author && (
             <AuthorSection
               author={ author }
@@ -115,10 +126,7 @@ const Author: NextPage = () => {
           ) }
         </Box>
 
-        <Box
-          className={ st.footer }
-          mt={ { xs: 2, md: 0 } }
-        >
+        <Box className={ st.footer }>
           <PostsSection data={ postItems }/>
 
           <Box

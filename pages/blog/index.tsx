@@ -18,7 +18,7 @@ const Blog: NextPage = () => {
       authorImage: "https://cnlp-public-dev.s3.amazonaws.com/kMrteGNq-y.jpeg",
       createdAt: "2022-08-30 14:13:06.090",
       description: "Desc",
-      linkTitle: "/linkfsdf",
+      linkTitle: "linkfsdf",
       image: "https://cnlp-public-dev.s3.amazonaws.com/kMrteGNq-y.jpeg",
       projectId: 1,
       projectName: "Name",
@@ -146,6 +146,10 @@ const Blog: NextPage = () => {
         },
       ],
       link: "/",
+      socials: {
+        size: "20",
+        type: "secondary",
+      },
       about: "some text"
     },
     {
@@ -162,6 +166,10 @@ const Blog: NextPage = () => {
         },
       ],
       link: "/",
+      socials: {
+        size: "20",
+        type: "secondary",
+      },
       about: "some text"
     },
   ]);
@@ -240,17 +248,17 @@ const Blog: NextPage = () => {
           ) }
 
           { highlightItems.length > 0 && highlightItems && (
-            <Box mb={ 5 }>
+            <Box mb={ 5 } mr={ { xs: -2, sm: -3, md: 0 } }>
               <HighlightsSection data={ highlightItems }/>
             </Box>
           ) }
 
           <section className={ st["posts-wrapp"] }>
-            <section className={ st["left-c"] }>
-              { activeTags.map((tag: ITagsItem) => (
-                <p key={ tag.id }>{ tag.title }</p>
-              ) )}
-
+            <Box
+              className={ st.posts }
+              component="section"
+              mb={ { xs: 5, md: 0 } }
+            >
               <PostsSection data={ postItems }/>
 
               <Box
@@ -264,22 +272,31 @@ const Blog: NextPage = () => {
                   Show next 10
                 </Button>
               </Box>
-            </section>
+            </Box>
 
-            <section className={ st["right-c"] }>
-              { tags.length > 0 && (
-                <Box mb={ 5 }>
-                  <TagsSection
-                    title="Tags"
-                    type="active"
-                    tags={ tags }
-                    setActiveTags={ setTags }
-                  />
-                </Box>
-              ) }
+            { tags.length > 0 && (
+              <Box
+                className={ st.tags }
+                component="section"
+                mb={ { xs: 3 } }
+              >
+                <TagsSection
+                  title="Tags"
+                  type="active"
+                  tags={ tags }
+                  setActiveTags={ setTags }
+                />
+              </Box>
+            ) }
 
-              { authors.length > 0 && <AuthorsSection authors={ authors }/> }
-            </section>
+            { authors.length > 0 && (
+              <Box
+                className={ st.authors }
+                component="section"
+              >
+                <AuthorsSection authors={ authors }/>
+              </Box>
+            ) }
           </section>
         </Box>
       </section>

@@ -2,9 +2,24 @@
   flex: 1;
 }
 
+.posts {
+  grid-area: posts;
+}
+
+.tags {
+  grid-area: tags;
+}
+
+.authors {
+  grid-area: authors;
+}
+
 .posts-wrapp {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-areas:
+    "tags"
+    "posts"
+    "authors";
 }
 
 .footer {
@@ -12,17 +27,15 @@
   justify-content: center;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .posts-wrapp {
-    flex-direction: row;
-    gap: 30px;
-  }
-
-  .left-c {
-    flex: 1;
-  }
-
-  .right-c {
-    width: 350px;
+    grid-template-areas:
+      "posts tags"
+      "posts authors";
+    grid-template-columns: 1fr 350px;
+    /* stylelint-disable-next-line declaration-block-no-redundant-longhand-properties */
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    column-gap: 30px;
   }
 }

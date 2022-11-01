@@ -52,7 +52,15 @@ const Article: NextPage = () => {
         read: 4,
       },
     ],
-    link: "/"
+    link: "/",
+    socials: {
+      type: "secondary",
+      size: "20",
+      twitter: "test",
+      telegram: "test",
+      discord: "test",
+    },
+    about: "text",
   });
 
   const [tags, setTags] = useState<ITagsItem[]>([
@@ -150,54 +158,65 @@ const Article: NextPage = () => {
 
       <Box
         className={ classnames(st.container) }
-        sx={ { flexDirection: "column" } }
         mt={ 5 }
         mb={ 5 }
       >
         <Box
           className={ st.header }
-          mb={ 2.5 }
+          mb={ { xs: 3 } }
         >
-          <Box className={ st["header-nav"]}>
-            <Box className={ st["header-soc"]}>
-              <Like
-                id="2"
-                likes={ article.likes }
-              />
+          <Box
+            className={ classnames( st["header-like"] ) }
+            mr={ { xs: 1, sm: 0 } }
+          >
+            <Like
+              id="2"
+              likes={ article.likes }
+            />
+          </Box>
 
-              <Box
-                className={ classnames( st.decor, "c-font-24-24 c-font-color-11") }
-                component="span"
-                mx={ 1 }
-              ></Box>
+          <Box
+            className={ classnames( st.decor, st["decor-first"], "c-font-24-24 c-font-color-11") }
+            component="span"
+            mx={ 1 }
+          ></Box>
 
-              <Share />
-            </Box>
+          <Box
+            className={ classnames( st["header-share"] ) }
+            ml={ { xs: 1, sm: 0 } }
+          >
+            <Share />
+          </Box>
 
-            <Box className={ st["header-inf"]}>
-              <p className="c-sm-font-16-22 c-font-color">{ article.createdAt }</p>
+          <Box className={ st["header-inf"]}>
+            <p className="c-sm-font-16-22 c-font-color">{ article.createdAt }</p>
 
-              <Box
-                className={ classnames( st.decor, "c-font-24-24 c-font-color-11") }
-                component="span"
-                mx={ 1 }
-              ></Box>
+            <Box
+              className={ classnames(st.decor, "c-font-24-24 c-font-color-11") }
+              component="span"
+              mx={ 1 }
+            ></Box>
 
-              <p className="c-sm-font-16-22 c-font-color">Read { article.read } min.</p>
-            </Box>
+            <p className="c-sm-font-16-22 c-font-color">Read { article.read } min.</p>
           </Box>
         </Box>
 
-        <Box className={ classnames( st.sticky ) }>
-          <Box mb={ 5 }>
-            { author && (
-              <AuthorSection
-                author={ author }
-                type="links"
-              />
-            ) }
-          </Box>
+        <Box
+          className={ st.author }
+          mb={ { xs: 5, sm: 0, md: 5 } }
+        >
+          { author && (
+            <AuthorSection
+              author={ author }
+              type="links"
+            />
+          ) }
+        </Box>
 
+        <Box
+          className={ classnames(st.tags) }
+          mb={ { xs: 5, md: 0 } }
+        >
           { tags.length > 0 && (
             <TagsSection
               title="Article tags"
@@ -208,59 +227,76 @@ const Article: NextPage = () => {
           ) }
         </Box>
 
-        <Box className={ st.tasks } mb={ 5 }>
+        <Box
+          className={ st.content }
+          mb={ { xs: 3 } }
+        >
           <p className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color">Content</p>
         </Box>
 
         <Box
-          className={ st.footer }
-          mt={ { xs: 2, md: 0 } }
+          className={ st["footer-nav"]}
+          mb={ { xs: 3, sm: 5 } }
         >
-          <Box className={ st["footer-nav"]} mb={ 5 }>
-            <Box className={ st["footer-soc"]}>
-              <Like
-                id="2"
-                likes={ article.likes }
-              />
-
-              <Box
-                className={ classnames( st.decor, "c-font-24-24 c-font-color-11") }
-                component="span"
-                mx={ 1 }
-              ></Box>
-
-              <Share />
-            </Box>
-
-            <Box className={ st["footer-btns"]}>
-              <Button
-                className={ st.button }
-                style="secondary"
-                size="small"
-              >
-                <>
-                  <Icon style={ { transform: "rotate(-90deg)" } } name="arrow-straight" size="16"/>
-
-                  Previous article
-                </>
-              </Button>
-
-              <Button
-                className={ st.button }
-                style="secondary"
-                size="small"
-              >
-                <>
-                  Next article
-
-                  <Icon style={ { transform: "rotate(90deg)" } } name="arrow-straight" size="16"/>
-                </>
-              </Button>
-            </Box>
+          <Box
+            className={ classnames( st["footer-like"] ) }
+            mr={ { xs: 1, sm: 0 } }
+          >
+            <Like
+              id="2"
+              likes={ article.likes }
+            />
           </Box>
 
           <Box
-            className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
+            className={ classnames( st.decor, st["decor-first"], "c-font-24-24 c-font-color-11") }
+            component="span"
+            mx={ 1 }
+          ></Box>
+
+          <Box
+            className={ classnames( st["footer-share"] ) }
+            ml={ { xs: "auto", sm: 0 } }
+          >
+            <Share />
+          </Box>
+        </Box>
+
+        <Box
+          className={ st["footer-btns"] }
+          mb={ { xs: 5 } }
+        >
+          <Button
+            className={ st.button }
+            style="secondary"
+            size="small"
+          >
+            <>
+              <Icon style={ { transform: "rotate(-90deg)" } } name="arrow-straight" size="16"/>
+
+              Previous article
+            </>
+          </Button>
+
+          <Button
+            className={ st.button }
+            style="secondary"
+            size="small"
+          >
+            <>
+              Next article
+
+              <Icon style={ { transform: "rotate(90deg)" } } name="arrow-straight" size="16"/>
+            </>
+          </Button>
+        </Box>
+
+        <Box
+          className={ st.posts }
+          mb={ { sm: 5, md: 0 } }
+        >
+          <Box
+            className={ classnames(st.suggest, "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color") }
             component="h3"
             mb={ 3 }
           >Suggested articles</Box>

@@ -1,3 +1,5 @@
+import { ISocials } from "@models";
+
 export interface IBlogHeroSectionData {
   id: number
   likes: number
@@ -50,6 +52,7 @@ export interface IAuthorItem {
   articles: IArticleItem[]
   link: string
   about: string
+  socials: ISocials
 }
 
 export interface IPostItem {

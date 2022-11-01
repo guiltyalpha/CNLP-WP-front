@@ -3,6 +3,7 @@ import classnames from "classnames";
 import { Box } from "@mui/material";
 import type { NextPage } from "next";
 import Head from "next/head";
+import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
 
 import { IAuthorItem } from "@models";
 import { AuthorSection } from "@components";
@@ -23,8 +24,20 @@ const Authors: NextPage = () => {
           likes: 8,
           read: 4,
         },
+        {
+          id: 2,
+          createdAt: "Apr 12, 2022",
+          title: "Based on blockchain tokens and NFTs. Blockchain tokens and NFTs.",
+          likes: 8,
+          read: 4,
+        },
       ],
-      link: "/"
+      link: "/",
+      socials: {
+        size: "20",
+        type: "secondary",
+      },
+      about: "text",
     },
     {
       id: 2,
@@ -39,7 +52,12 @@ const Authors: NextPage = () => {
           read: 4,
         },
       ],
-      link: "/"
+      link: "/",
+      socials: {
+        size: "20",
+        type: "secondary",
+      },
+      about: "text",
     },
     {
       id: 3,
@@ -54,7 +72,66 @@ const Authors: NextPage = () => {
           read: 4,
         },
       ],
-      link: "/"
+      link: "/",
+      socials: {
+        size: "20",
+        type: "secondary",
+      },
+      about: "text",
+    },
+    {
+      id: 4,
+      author: "Christina Solomonova",
+      authorImage: "https://cnlp-public-dev.s3.amazonaws.com/PM95zZWand.png",
+      articles: [
+        {
+          id: 1,
+          createdAt: "Apr 12, 2022",
+          title: "Based on blockchain tokens and NFTs.",
+          likes: 8,
+          read: 4,
+        },
+        {
+          id: 2,
+          createdAt: "Apr 12, 2022",
+          title: "Tokens and NFTs.",
+          likes: 8,
+          read: 4,
+        },
+        {
+          id: 3,
+          createdAt: "Apr 12, 2022",
+          title: "Blockchain tokens.",
+          likes: 8,
+          read: 4,
+        },
+      ],
+      link: "/",
+      socials: {
+        size: "20",
+        type: "secondary",
+      },
+      about: "text",
+    },
+    {
+      id: 5,
+      author: "Christina Solomonova",
+      authorImage: "https://cnlp-public-dev.s3.amazonaws.com/PM95zZWand.png",
+      articles: [
+        {
+          id: 1,
+          createdAt: "Apr 12, 2022",
+          title: "Based on blockchain tokens and NFTs.",
+          likes: 8,
+          read: 4,
+        },
+      ],
+      link: "/",
+      socials: {
+        size: "20",
+        type: "secondary",
+      },
+      about: "text",
     },
   ]);
 
@@ -79,14 +156,20 @@ const Authors: NextPage = () => {
 
           { authors.length > 0 && (
             <section className={ st.content }>
-              { authors.map((author: IAuthorItem) => (
-                <div className={ st.item } key={ author.id }>
-                  <AuthorSection
-                    author={ author }
-                    type="links"
-                  />
-                </div>
-              )) }
+              <ResponsiveMasonry
+                columnsCountBreakPoints={ { 350: 1, 750: 2, 900: 3 } }
+              >
+                <Masonry gutter="12px">
+                  { authors.map((author: IAuthorItem) => (
+                    <div className={ st.item } key={ author.id }>
+                      <AuthorSection
+                        author={ author }
+                        type="links"
+                      />
+                    </div>
+                  )) }
+                </Masonry>
+              </ResponsiveMasonry>
             </section>
           ) }
         </Box>

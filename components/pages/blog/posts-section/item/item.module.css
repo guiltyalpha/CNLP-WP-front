@@ -1,4 +1,5 @@
 .wrapper {
+  position: relative;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -10,8 +11,23 @@
 }
 
 .image {
-  position: relative;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   overflow: hidden;
+  z-index: 1;
+}
+
+.image::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(0deg, rgb(23 28 28 / 88%), rgb(23 28 28 / 88%));
 }
 
 .image img {
@@ -22,11 +38,13 @@
 }
 
 .content {
+  position: relative;
   flex: 1;
   padding: 16px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  z-index: 2;
 }
 
 .header {
@@ -35,24 +53,17 @@
 }
 
 .like {
-  position: absolute;
-  top: 16px;
-  left: 16px;
   z-index: 2;
 }
 
 .video {
-  position: absolute;
-  top: 16px;
-  right: 16px;
+  display: flex;
   color: #fff;
   z-index: 2;
 }
 
 .author {
-  position: absolute;
-  bottom: 16px;
-  left: 16px;
+  margin: 8px 0;
   display: flex;
   align-items: center;
   z-index: 2;
@@ -63,6 +74,32 @@
   height: 24px;
   border-radius: 50%;
   overflow: hidden;
+}
+
+.decor {
+  height: 16px;
+  border-left: 1px solid rgb(255 255 255 / 30%);
+}
+
+.author-desctop,
+.like-desctop,
+.video-desctop {
+  display: none;
+}
+
+.data {
+  display: flex;
+  align-items: center;
+}
+
+.soc {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.soc svg {
+  height: 16px !important;
 }
 
 @supports ((display: -webkit-box) or (-webkit-box-orient: vertical) or (-webkit-line-clamp: 2)) {
@@ -101,7 +138,25 @@
   background-repeat: repeat-x;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
+  .author-mobile,
+  .like-mobile,
+  .video-mobile,
+  .decor,
+  .soc {
+    display: none;
+  }
+
+  .data {
+    width: 100%;
+  }
+
+  .author-desctop,
+  .like-desctop,
+  .video-desctop {
+    display: initial;
+  }
+
   .wrapper {
     flex-direction: row;
     background-color: transparent;
@@ -109,12 +164,44 @@
   }
 
   .image {
+    position: relative;
+    top: initial;
+    right: initial;
+    bottom: initial;
+    left: initial;
     width: 256px;
     aspect-ratio: 1.6 / 1;
     border-radius: 16px;
   }
 
+  .image::after {
+    content: none;
+  }
+
   .content {
     padding: 0 0 0 16px;
+  }
+
+  .like {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+  }
+
+  .video {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    color: #fff;
+  }
+
+  .author-desctop {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    z-index: 2;
   }
 }
