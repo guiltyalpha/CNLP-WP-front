@@ -1,0 +1,103 @@
+.container {
+  flex: 1;
+  width: 100%;
+  padding: 0 16px;
+  display: flex;
+}
+
+.footer-nav,
+.header-nav {
+  display: flex;
+  align-items: center;
+}
+
+.decor {
+  height: 24px;
+  border-left: 1px solid #2d3232;
+}
+
+.footer-soc,
+.header-soc {
+  display: flex;
+  align-items: center;
+}
+
+.header-inf {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.footer-btns {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.button {
+  width: 147px;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 16px;
+}
+
+.button svg {
+  min-width: 16px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 24px;
+  }
+
+  .tasks {
+    margin-right: 0;
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    display: grid;
+    grid-template-areas:
+      "header sticky"
+      "tasks sticky"
+      "footer sticky";
+    column-gap: 30px;
+    grid-template-columns: 3fr 300px;
+  }
+
+  .header {
+    grid-area: header;
+  }
+
+  .sticky {
+    grid-area: sticky;
+  }
+
+  .tasks {
+    grid-area: tasks;
+  }
+
+  .footer {
+    grid-area: footer;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1180px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+}
+
+@media (min-width: 1440px) {
+  .container {
+    padding: 0 55px;
+  }
+}

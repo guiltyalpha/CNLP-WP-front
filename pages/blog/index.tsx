@@ -5,7 +5,7 @@ import type { NextPage } from "next";
 import Head from "next/head";
 
 import { IBlogHeroSectionData, IBlogHighlightItem, ITagsItem, IAuthorItem, IPostItem } from "@models";
-import { HeroSection, HighlightsSection, TagsSection, AuthorsSection, PostsSection } from "@components";
+import { HeroSection, HighlightsSection, TagsSection, AuthorsSection, PostsSection, Button } from "@components";
 
 import st from "@styles/pages/blog/blog.module.css";
 
@@ -18,7 +18,7 @@ const Blog: NextPage = () => {
       authorImage: "https://cnlp-public-dev.s3.amazonaws.com/kMrteGNq-y.jpeg",
       createdAt: "2022-08-30 14:13:06.090",
       description: "Desc",
-      linkTitle: "link",
+      linkTitle: "/linkfsdf",
       image: "https://cnlp-public-dev.s3.amazonaws.com/kMrteGNq-y.jpeg",
       projectId: 1,
       projectName: "Name",
@@ -34,7 +34,7 @@ const Blog: NextPage = () => {
       authorImage: "https://cnlp-public-dev.s3.amazonaws.com/PHwt90VQvd.png",
       createdAt: "2022-08-30 14:13:06.090",
       description: "Desc",
-      linkTitle: "link",
+      linkTitle: "linkdwqd",
       image: "https://cnlp-public-dev.s3.amazonaws.com/PHwt90VQvd.png",
       projectId: 1,
       projectName: "Name",
@@ -136,15 +136,33 @@ const Blog: NextPage = () => {
       id: 1,
       author: "Ludmila Prijmachenko",
       authorImage: "https://cnlp-public-dev.s3.amazonaws.com/PM95zZWand.png",
-      articles: 5,
-      link: "/"
+      articles: [
+        {
+          id: 1,
+          createdAt: "Apr 12, 2022",
+          title: "Based on blockchain tokens and NFTs.",
+          likes: 8,
+          read: 4,
+        },
+      ],
+      link: "/",
+      about: "some text"
     },
     {
       id: 2,
       author: "Christina Solomonova",
       authorImage: "https://cnlp-public-dev.s3.amazonaws.com/PM95zZWand.png",
-      articles: 79,
-      link: "/"
+      articles: [
+        {
+          id: 1,
+          createdAt: "Apr 12, 2022",
+          title: "Based on blockchain tokens and NFTs.",
+          likes: 8,
+          read: 4,
+        },
+      ],
+      link: "/",
+      about: "some text"
     },
   ]);
 
@@ -210,8 +228,8 @@ const Blog: NextPage = () => {
           mb={ 5 }
         >
           <Box
-            component="h3"
-            className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
+            component="h1"
+            className="c-font-20-24 c-sm-font-32-38 c-md-font-48-56 c-fw-500 c-font-color"
             mb={ 3 }
           >Blog</Box>
 
@@ -234,6 +252,18 @@ const Blog: NextPage = () => {
               ) )}
 
               <PostsSection data={ postItems }/>
+
+              <Box
+                component="footer"
+                className={ st.footer }
+                mt={ 3 }
+              >
+                <Button
+                  style="secondary"
+                >
+                  Show next 10
+                </Button>
+              </Box>
             </section>
 
             <section className={ st["right-c"] }>

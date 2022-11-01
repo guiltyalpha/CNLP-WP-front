@@ -17,7 +17,7 @@ export const Item = ({
   data,
 }: Props) => {
   return (
-    <Link href={ `/loyalty/${ data.linkTitle }` }>
+    <Link href={ `/blog/${ data.linkTitle }` }>
       <a className={ st.wrapper }>
         <div className={ st.image }>
           <div className={ st.like }>

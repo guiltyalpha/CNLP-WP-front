@@ -1,0 +1,41 @@
+.wrapper {
+  padding: 16px;
+  background-color: #222727;
+  border-radius: 16px;
+}
+
+.author {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #2d3232;
+  text-decoration: none;
+  z-index: 2;
+}
+
+.author-image {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.author-text {
+  max-width: 50px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.link svg {
+  margin-left: 10px;
+}
+
+.content {
+  margin-bottom: 16px;
+  border-bottom: 1px solid #2d3232;
+}

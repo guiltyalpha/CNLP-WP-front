@@ -35,12 +35,21 @@ export interface ITagsItem {
   title: string
 }
 
+export interface IArticleItem {
+  id: number
+  createdAt: string
+  title: string
+  likes: number
+  read: number
+}
+
 export interface IAuthorItem {
   id: number
   author: string
   authorImage: string
-  articles: number
+  articles: IArticleItem[]
   link: string
+  about: string
 }
 
 export interface IPostItem {

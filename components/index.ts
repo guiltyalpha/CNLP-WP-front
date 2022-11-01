@@ -20,6 +20,7 @@ export { Footer } from "./footer";
 export { Banner } from "./banner";
 // export { Score } from "./score";
 export { Decor } from "./decor";
+export { Share } from "./share";
 export { Like } from "./like";
 // export { Card } from "./card";
 export { App } from "./app";

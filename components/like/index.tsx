@@ -18,9 +18,7 @@ export const Like = ({
   const [isLiked, setIsLiked] = useState<boolean>(false);
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
 
-  const handleClick = (e: React.MouseEvent<HTMLElement>) => {
-    e.stopPropagation();
-
+  const handleClick = () => {
     setIsLoaded(false);
     const likedIds = localStorage.getItem("likedIds");
 
@@ -75,7 +73,10 @@ export const Like = ({
   return (
     <div
       className={ classnames(st.wrapper, "c-font-color") }
-      onClick={ () => console.log("lol") }
+      onClick={ (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      } }
     >
       { !isLoaded && (
         <CircularProgress color="inherit" size={ 16 } />

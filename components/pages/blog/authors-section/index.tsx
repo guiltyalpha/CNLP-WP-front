@@ -48,12 +48,12 @@ export const AuthorsSection = ({
 
               { item.author && <p className={ classnames(st["author-text"], "c-font-16-22 c-fw-500 c-font-color") }>{ item.author }</p> }
 
-              { item.articles && (
+              { item.articles.length > 0 && (
                 <Box
                   className="c-font-14-20 c-font-color-10"
                   component="p"
                   ml="auto"
-                >{ item.articles } articles</Box>
+                >{ item.articles.length } articles</Box>
               ) }
             </a>
           </Link>

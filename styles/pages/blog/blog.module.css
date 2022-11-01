@@ -7,6 +7,11 @@
   flex-direction: column;
 }
 
+.footer {
+  display: flex;
+  justify-content: center;
+}
+
 @media (min-width: 768px) {
   .posts-wrapp {
     flex-direction: row;

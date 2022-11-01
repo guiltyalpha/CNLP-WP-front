@@ -923,6 +923,12 @@ export const Icons = () => {
             <path d="M22 8V10" stroke="currentColor" strokeWidth="1.5"/>
             <path d="M10 9L15 12L10 15V9Z" stroke="currentColor" strokeWidth="1.5"/>
           </symbol>
+
+          <symbol id="share" viewBox="0 0 24 24" fill="none">
+            <path d="M14 3H21V10" stroke="currentColor" strokeWidth="1.2"/>
+            <path d="M21 14.7368V19.5C21 20.3285 20.3285 21 19.5 21H4.5C3.67158 21 3 20.3285 3 19.5V4.5C3 3.67158 3.67158 3 4.5 3H9" stroke="currentColor" strokeWidth="1.5"/>
+            <path d="M12.8999 11.1002L20.5499 3.4502" stroke="currentColor" strokeWidth="1.5"/>
+          </symbol>
         </defs>
       </svg>
     </div>
