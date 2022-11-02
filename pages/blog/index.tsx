@@ -10,192 +10,59 @@ import { HeroSection, HighlightsSection, TagsSection, AuthorsSection, PostsSecti
 import st from "@styles/pages/blog/blog.module.css";
 
 export const getStaticProps = async () => {
-  const response = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/users");
-  const data = await response.json();
+  const usersResponse = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/users");
+  const usersData = await usersResponse.json();
+
+  const postsResponse = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/posts");
+  const postsData = await postsResponse.json();
+
+  const tagsResponse = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/tags");
+  const tagsData = await tagsResponse.json();
+
+  // const heroItemsResponse = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/tags");
+  // const heroData = await heroItemsResponse.json();
+
+  // const highlightItemsResponse = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/tags");
+  // const highlightData = await highlightItemsResponse.json();
 
   return {
     props: {
-      authors: data,
+      authors: usersData,
+      posts: postsData,
+      tags: tagsData.map((tag: any) => ({
+        id: tag.id,
+        selectStatus: false,
+        title: tag.name
+      })),
+      // heroItems: heroData,
+      // highlightItems: highlightData,
     }
   };
 };
 
 type Props = {
   authors: IAuthorItem[]
+  posts: IPostItem[]
+  tags: ITagsItem[]
+  // heroItems: IBlogHeroSectionData[]
+  // highlightItems: IBlogHighlightItem[]
 }
 
 const Blog: NextPage<Props> = ({
   authors,
+  posts,
+  tags,
+  // heroItems,
+  // highlightItems,
 }: Props) => {
-  const [heroItems, setHeroItems] = useState<IBlogHeroSectionData[]>([
-    {
-      id: 1,
-      likes: 5,
-      author: "Rebecca Goldencheeks",
-      authorImage: "https://cnlp-public-dev.s3.amazonaws.com/kMrteGNq-y.jpeg",
-      createdAt: "2022-08-30 14:13:06.090",
-      description: "Desc",
-      linkTitle: "linkfsdf",
-      image: "https://cnlp-public-dev.s3.amazonaws.com/kMrteGNq-y.jpeg",
-      projectId: 1,
-      projectName: "Name",
-      priorityNumber: 1,
-      status: true,
-      updatedAt: "2022-08-30 14:13:06.090",
-      tags: ["test1", "longtitle here", "lo", "james bond"]
-    },
-    {
-      id: 2,
-      likes: 8,
-      author: "Rebecca Goldencheeks",
-      authorImage: "https://cnlp-public-dev.s3.amazonaws.com/PHwt90VQvd.png",
-      createdAt: "2022-08-30 14:13:06.090",
-      description: "Desc",
-      linkTitle: "linkdwqd",
-      image: "https://cnlp-public-dev.s3.amazonaws.com/PHwt90VQvd.png",
-      projectId: 1,
-      projectName: "Name",
-      priorityNumber: 1,
-      status: true,
-      updatedAt: "2022-08-30 14:13:06.090",
-      tags: ["test1", "longtitle here", "lo", "james bond"]
-    },
-  ]);
-
-  const [highlightItems, setHighlightItems] = useState<IBlogHighlightItem[]>([
-    {
-      id: 1,
-      likes: 39,
-      author: "Rebecca Goldencheeks",
-      authorImage: "https://cnlp-public-dev.s3.amazonaws.com/v5jpCiunNR.png",
-      createdAt: "2022-08-30 14:13:06.090",
-      timeToRead: "7 min.",
-      title: "How to Show FPS in CS:GO | CS:GO FPS Commands",
-      description: "Feugiat ullamcorper magnis tpa. Pellentesque sit odio amet, ulcorper aenean ullamcorper Ultricies tempus arcu lorem gravida morbi. Elementum, tincidunt est amet, ullamcorper cras ut purus augue. Tristique neque consequat in purus facilisis maecenas cras faucibus purus. At sapien pretium in et ut vestibulum in vel.",
-      linkTitle: "link",
-      image: "https://cnlp-public-dev.s3.amazonaws.com/v5jpCiunNR.png",
-      tags: ["test1", "longtitle here", "lo", "james bond"]
-    },
-    {
-      id: 2,
-      likes: 96,
-      author: "Rebecca Goldencheeks",
-      authorImage: "https://cnlp-public-dev.s3.amazonaws.com/VK17vj0tau.png",
-      createdAt: "2022-08-30 14:13:06.090",
-      timeToRead: "7 min.",
-      title: "Dictum vivamus sagittis",
-      description: "Feugiat ullamcorper magnis tpa. Pellentesque sit odio amet, ulcorper aenean ullamcorper Ultricies tempus arcu lorem gravida morbi. Elementum, tincidunt est amet, ullamcorper cras ut purus augue. Tristique neque consequat in purus facilisis maecenas cras faucibus purus. At sapien pretium in et ut vestibulum in vel.",
-      linkTitle: "link",
-      image: "https://cnlp-public-dev.s3.amazonaws.com/VK17vj0tau.png",
-      tags: ["Quests", "Quize"]
-    },
-    {
-      id: 3,
-      likes: 96,
-      author: "Rebecca Goldencheeks",
-      authorImage: "https://cnlp-public-dev.s3.amazonaws.com/wQEYGPk_Km.png",
-      createdAt: "2022-08-30 14:13:06.090",
-      timeToRead: "7 min.",
-      title: "Commodo massa et sit nulla ultricies facilisi. Commodo laoi jdbfv",
-      description: "Feugiat ullamcorper magnis tpa. Pellentesque sit odio amet, ulcorper aenean ullamcorper Ultricies tempus arcu lorem gravida morbi. Elementum, tincidunt est amet, ullamcorper cras ut purus augue. Tristique neque consequat in purus facilisis maecenas cras faucibus purus. At sapien pretium in et ut vestibulum in vel.",
-      linkTitle: "link",
-      image: "https://cnlp-public-dev.s3.amazonaws.com/wQEYGPk_Km.png",
-      tags: ["Quests", "Refer friends", "Quize", "longtitle here"]
-    },
-  ]);
-
-  const [tags, setTags] = useState<ITagsItem[]>([
-    {
-      id: 1,
-      selectStatus: false,
-      title: "NFT"
-    },
-    {
-      id: 2,
-      selectStatus: false,
-      title: "Tokens"
-    },
-    {
-      id: 3,
-      selectStatus: false,
-      title: "Blockchain"
-    },
-    {
-      id: 4,
-      selectStatus: false,
-      title: "Bitcoin"
-    },
-    {
-      id: 5,
-      selectStatus: false,
-      title: "News"
-    },
-    {
-      id: 6,
-      selectStatus: false,
-      title: "Forecast"
-    },
-    {
-      id: 7,
-      selectStatus: false,
-      title: "AlphaLoyalty"
-    },
-    {
-      id: 8,
-      selectStatus: false,
-      title: "Learn"
-    },
-  ]);
-
+  const [tagsData, setTagsData] = useState<ITagsItem[]>([]);
   const [activeTags, setActiveTags] = useState<ITagsItem[]>([]);
-
-  const [postItems, setPostItems] = useState<IPostItem[]>([
-    {
-      id: 1,
-      likes: 39,
-      author: "Rebecca Goldencheeks",
-      authorImage: "https://cnlp-public-dev.s3.amazonaws.com/D0ZqM8YMvJ.png",
-      createdAt: "2022-08-30 14:13:06.090",
-      timeToRead: "7 min.",
-      title: "How to Show FPS in CS:GO | CS:GO FPS Commands",
-      description: "Feugiat ullamcorper magnis tpa. Pellentesque sit odio amet, ulcorper aenean ullamcorper Ultricies tempus arcu lorem gravida morbi. Elementum, tincidunt est amet, ullamcorper cras ut purus augue. Tristique neque consequat in purus facilisis maecenas cras faucibus purus. At sapien pretium in et ut vestibulum in vel.",
-      linkTitle: "link",
-      image: "https://cnlp-public-dev.s3.amazonaws.com/D0ZqM8YMvJ.png",
-      tags: ["test1", "longtitle here", "lo", "james bond"]
-    },
-    {
-      id: 2,
-      likes: 39,
-      author: "Rebecca Goldencheeks",
-      authorImage: "https://cnlp-public-dev.s3.amazonaws.com/IZHWkwMDTh.jpeg",
-      createdAt: "2022-08-30 14:13:06.090",
-      timeToRead: "7 min.",
-      title: "Scelerisque fa proin venenatis.",
-      description: "Learn about FIO NFT signatures",
-      linkTitle: "link",
-      image: "https://cnlp-public-dev.s3.amazonaws.com/IZHWkwMDTh.jpeg",
-      tags: ["test1", "longtitle here", "lo", "james bond"]
-    },
-    {
-      id: 3,
-      likes: 12,
-      author: "Rebecca Goldencheeks",
-      authorImage: "https://cnlp-public-dev.s3.amazonaws.com/PM95zZWand.png",
-      createdAt: "2022-08-30 14:13:06.090",
-      timeToRead: "7 min.",
-      title: "Scelerisque fa proin venenatis.",
-      description: "Learn about FIO NFT signatures",
-      linkTitle: "link",
-      image: "https://cnlp-public-dev.s3.amazonaws.com/7wjdItnUfK.png",
-      tags: ["test1", "longtitle here",]
-    },
-  ]);
 
   useEffect(() => {
     const activeTags = tags.filter((tag: ITagsItem) => (tag.selectStatus));
 
     setActiveTags(activeTags);
-  }, [tags]);
+  }, [tagsData]);
 
   return (
     <>
@@ -216,7 +83,7 @@ const Blog: NextPage<Props> = ({
             mb={ 3 }
           >Blog</Box>
 
-          { heroItems.length > 0 && heroItems && (
+          {/* { heroItems && heroItems.length > 0 && (
             <Box mb={ 5 }>
               <HeroSection data={ heroItems }/>
             </Box>
@@ -226,7 +93,7 @@ const Blog: NextPage<Props> = ({
             <Box mb={ 5 } mr={ { xs: -2, sm: -3, md: 0 } }>
               <HighlightsSection data={ highlightItems }/>
             </Box>
-          ) }
+          ) } */}
 
           <section className={ st["posts-wrapp"] }>
             <Box
@@ -234,7 +101,7 @@ const Blog: NextPage<Props> = ({
               component="section"
               mb={ { xs: 5, md: 0 } }
             >
-              <PostsSection data={ postItems }/>
+              <PostsSection data={ posts }/>
 
               <Box
                 component="footer"
@@ -259,7 +126,7 @@ const Blog: NextPage<Props> = ({
                   title="Tags"
                   type="active"
                   tags={ tags }
-                  setActiveTags={ setTags }
+                  setActiveTags={ setTagsData }
                 />
               </Box>
             ) }

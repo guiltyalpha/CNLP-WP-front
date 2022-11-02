@@ -31,62 +31,26 @@ export const getStaticProps = async ({ params }: any) => {
   const response = await fetch(`http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/users/${ params.id }`);
   const authorData = await response.json();
 
+  const postsResponse = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/posts");
+  const postsData = await postsResponse.json();
+
   return {
     props: {
       author: authorData,
+      posts: postsData
     },
   };
 };
 
 type Props = {
   author: IAuthorItem
+  posts: IPostItem[]
 }
 
 const Author: NextPage<Props> = ({
   author,
+  posts,
 }) => {
-  const [postItems, setPostItems] = useState<IPostItem[]>([
-    {
-      id: 1,
-      likes: 39,
-      author: "Rebecca Goldencheeks",
-      authorImage: "https://cnlp-public-dev.s3.amazonaws.com/D0ZqM8YMvJ.png",
-      createdAt: "2022-08-30 14:13:06.090",
-      timeToRead: "7 min.",
-      title: "How to Show FPS in CS:GO | CS:GO FPS Commands",
-      description: "Feugiat ullamcorper magnis tpa. Pellentesque sit odio amet, ulcorper aenean ullamcorper Ultricies tempus arcu lorem gravida morbi. Elementum, tincidunt est amet, ullamcorper cras ut purus augue. Tristique neque consequat in purus facilisis maecenas cras faucibus purus. At sapien pretium in et ut vestibulum in vel.",
-      linkTitle: "link",
-      image: "https://cnlp-public-dev.s3.amazonaws.com/D0ZqM8YMvJ.png",
-      tags: ["test1", "longtitle here", "lo", "james bond"]
-    },
-    {
-      id: 2,
-      likes: 39,
-      author: "Rebecca Goldencheeks",
-      authorImage: "https://cnlp-public-dev.s3.amazonaws.com/IZHWkwMDTh.jpeg",
-      createdAt: "2022-08-30 14:13:06.090",
-      timeToRead: "7 min.",
-      title: "Scelerisque fa proin venenatis.",
-      description: "Learn about FIO NFT signatures",
-      linkTitle: "link",
-      image: "https://cnlp-public-dev.s3.amazonaws.com/IZHWkwMDTh.jpeg",
-      tags: ["test1", "longtitle here", "lo", "james bond"]
-    },
-    {
-      id: 3,
-      likes: 12,
-      author: "Rebecca Goldencheeks",
-      authorImage: "https://cnlp-public-dev.s3.amazonaws.com/PM95zZWand.png",
-      createdAt: "2022-08-30 14:13:06.090",
-      timeToRead: "7 min.",
-      title: "Scelerisque fa proin venenatis.",
-      description: "Learn about FIO NFT signatures",
-      linkTitle: "link",
-      image: "https://cnlp-public-dev.s3.amazonaws.com/7wjdItnUfK.png",
-      tags: ["test1", "longtitle here",]
-    },
-  ]);
-
   return (
     <>
       <Head>
@@ -123,7 +87,7 @@ const Author: NextPage<Props> = ({
         </Box>
 
         <Box className={ st.footer }>
-          <PostsSection data={ postItems }/>
+          <PostsSection data={ posts }/>
 
           <Box
             component="footer"

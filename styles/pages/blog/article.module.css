@@ -157,10 +157,6 @@
   .header {
     align-self: start;
   }
-
-  .content {
-    grid-row: 2 / 5;
-  }
 }
 
 @media (min-width: 1280px) {

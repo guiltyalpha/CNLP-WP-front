@@ -1,34 +1,32 @@
 import { ISocials } from "@models";
 
-export interface IBlogHeroSectionData {
+export interface IPostItem {
   id: number
-  likes: number
-  author: string
-  authorImage: string
-  createdAt: string
-  description: string
-  linkTitle: string
-  image: string
-  projectId: number
-  projectName: string
-  priorityNumber: number
-  status: boolean
-  updatedAt: string
-  tags: string[]
-}
-
-export interface IBlogHighlightItem {
-  id: number
-  likes: number
-  author: string
-  authorImage: string
-  createdAt: string
-  timeToRead: string
-  title: string
-  description: string
-  linkTitle: string
-  image: string
-  tags: string[]
+  likes: number // -
+  author: {
+    id: number
+    image: { // -
+      "24": string
+      "48": string
+      "96": string
+    }
+    name: string // -
+  }
+  date: string
+  timeToRead: string // -
+  hasVideo: boolean // -
+  title: {
+    rendered: string
+  }
+  excerpt: {
+    rendered: string
+  }
+  content: {
+    rendered: string
+  }
+  image: string // -
+  slug: string
+  tags: ITagsItem[]
 }
 
 export interface ITagsItem {
@@ -37,23 +35,58 @@ export interface ITagsItem {
   title: string
 }
 
-export interface IArticleItem {
+
+export interface IBlogHighlightItem {
   id: number
-  createdAt: string
-  title: string
-  likes: number
-  read: number
+  likes: number // -
+  author: {
+    id: number
+    image: { // -
+      "24": string
+      "48": string
+      "96": string
+    }
+    name: string // -
+  }
+  date: string
+  timeToRead: string // -
+  hasVideo: boolean // -
+  title: {
+    rendered: string
+  }
+  excerpt: {
+    rendered: string
+  }
+  image: string // -
+  slug: string
+  tags: ITagsItem[]
 }
 
-// export interface IAuthorItem {
-//   id: number               - id
-//   author: string           - name
-//   authorImage: string      - avatar_urls
-//   articles: IArticleItem[] - []
-//   link: string             - slug
-//   about: string            - description
-//   socials: ISocials        - []
-// }
+export interface IBlogHeroSectionData {
+  id: number
+  likes: number // -
+  author: {
+    id: number
+    image: { // -
+      "24": string
+      "48": string
+      "96": string
+    }
+    name: string // -
+  }
+  date: string
+  timeToRead: string // -
+  hasVideo: boolean // -
+  title: {
+    rendered: string
+  }
+  excerpt: {
+    rendered: string
+  }
+  image: string // -
+  slug: string
+  tags: ITagsItem[]
+}
 
 export interface IAuthorItem {
   id: number
@@ -69,16 +102,12 @@ export interface IAuthorItem {
   socials: ISocials
 }
 
-export interface IPostItem {
+export interface IArticleItem {
   id: number
+  date: string
+  title: {
+    rendered: string
+  }
   likes: number
-  author: string
-  authorImage: string
-  createdAt: string
-  timeToRead: string
-  title: string
-  description: string
-  linkTitle: string
-  image: string
-  tags: string[]
+  timeToRead: string // -
 }

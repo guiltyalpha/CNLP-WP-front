@@ -13,14 +13,11 @@ const cspHashOf = (text: any) => {
 export default class MyDocument extends Document {
   render() {
     let csp = `
-      connect-src 'self' ${ process.env.NEXT_PUBLIC_ENDPOINT_HOST } ws://localhost:3000/ws sentry.io *.sentry.io/ *.google-analytics.com/ *.analytics.google.com/ *.googletagmanager.com/ http://*.hotjar.com:* https://*.hotjar.com:* http://*.hotjar.io/ https://*.hotjar.io/ wss://*.hotjar.com wss://*.bridge.walletconnect.org/ https://registry.walletconnect.com/ https://mainnet.infura.io/v3/ https://rinkeby.infura.io/v3/ wss://rinkeby.infura.io/ws/v3/ https://data-seed-prebsc-1-s3.binance.org:8545/ https://onesignal.com/ https://jsonip.com/ ${ process.env.NEXT_PUBLIC_ANALYTICS_HOST } http://cnlp-blog-dev.mocstage.com/;
-      default-src 'self';
-      img-src 'self' data: ${ process.env.NEXT_PUBLIC_S3_BUCKET } *.google-analytics.com/ *.googletagmanager.com/ http://*.hotjar.com/ https://*.hotjar.com/ http://*.hotjar.io/ https://*.hotjar.io/ https://registry.walletconnect.com/ https://img.onesignal.com/ http://0.gravatar.com/;
+      connect-src 'self' https://jsonip.com/ http://cnlp-blog-dev.mocstage.com/;
+      img-src 'self' data: http://0.gravatar.com/ https://cnlp-blog-dev.mocstage.com/;
       manifest-src 'self';
-      script-src 'unsafe-eval' 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ static.hotjar.com/ https://*.sentry.io/ https://js.sentry-cdn.com/ https://browser.sentry-cdn.com/ *.googletagmanager.com/ sha256-N9Tk9H/1+MCwArlgQuO0ZLedoK8VRze7XUaqN816lK4= http://*.hotjar.com https://*.hotjar.com/ http://*.hotjar.io/ https://*.hotjar.io/ https://cdn.onesignal.com/ https://onesignal.com/ ${cspHashOf(NextScript.getInlineScriptSource(this.props))};
-      style-src 'self' 'unsafe-inline' fonts.googleapis.com/ https://onesignal.com/sdks/OneSignalSDKStyles.css;
-      font-src 'self' data: fonts.gstatic.com http://*.hotjar.com/ https://*.hotjar.com/ http://*.hotjar.io/ https://*.hotjar.io/;
-      frame-src https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://*.hotjar.com/ http://*.hotjar.io/ https://*.hotjar.io/;
+      script-src 'unsafe-eval' 'self' ${cspHashOf(NextScript.getInlineScriptSource(this.props))};
+      font-src 'self' data: fonts.gstatic.com;
     `;
 
     return (

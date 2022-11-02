@@ -20,8 +20,8 @@ export const PostsSection = ({
     >
       { data.length > 0 && (
         <ul className={ st.list }>
-          { data.map(( item: IPostItem) => (
-            <li key={item.id } >
+          { data.map(( item: IPostItem ) => (
+            <li key={ item.id } >
               <Item data={ item } />
             </li>
           )) }
