@@ -41,15 +41,13 @@ export const getStaticProps = async ({ params }: any) => {
   const postsResponse = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/posts");
   const postsData = await postsResponse.json();
 
-  const response = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/users/");
-  const usersData = await response.json();
-
-  const authorData = usersData.find((user: IAuthorItem) => user.id === postData.author);
+  const response = await fetch(`http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/users/${ postData.author }`);
+  const userData = await response.json();
 
   return {
     props: {
       post: postData,
-      author: authorData,
+      author: userData,
       posts: postsData,
     },
   };
