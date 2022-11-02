@@ -44,6 +44,8 @@
       "footer sticky";
     column-gap: 30px;
     grid-template-columns: 3fr 350px;
+    /* stylelint-disable-next-line declaration-block-no-redundant-longhand-properties */
+    grid-template-rows: auto 1fr;
   }
 }
 

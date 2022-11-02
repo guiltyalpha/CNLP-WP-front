@@ -84,6 +84,8 @@ export interface IApiContext {
   whitelistingRestoreCompletedTask: (list: ITaskData[], name: string) => ITaskData[]
 
   updateBearer: (token: string) => void
+
+  getBlogAuthorsData: () => Promise<AxiosResponse<any>>
 }
 
 export const ApiProvider = ({ children }: any) => {
@@ -99,6 +101,11 @@ export const ApiProvider = ({ children }: any) => {
 
   const [apiAnalytics] = useState<ApiService | null>(process.env.NEXT_PUBLIC_ANALYTICS_HOST
     ? new ApiService(process.env.NEXT_PUBLIC_ANALYTICS_HOST)
+    : null
+  );
+
+  const [apiBlog] = useState<ApiService | null>(process.env.NEXT_PUBLIC_BLOG_HOST
+    ? new ApiService(process.env.NEXT_PUBLIC_BLOG_HOST)
     : null
   );
 
@@ -417,6 +424,16 @@ export const ApiProvider = ({ children }: any) => {
     }
   };
 
+
+  // Blog
+  const getBlogAuthorsData = (): Promise<AxiosResponse<any>> => {
+    if(apiBlog) {
+      return apiBlog.get("users");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
   const value = {
     apiHost,
     apiShortener,
@@ -469,6 +486,8 @@ export const ApiProvider = ({ children }: any) => {
     whitelistingRestoreCompletedTask,
 
     updateBearer,
+
+    getBlogAuthorsData,
   };
 
   return (

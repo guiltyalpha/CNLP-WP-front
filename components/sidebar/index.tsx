@@ -11,7 +11,7 @@ import { PATHS, MENU, IMenuItem } from "@models";
 
 import { Sublinks } from "./components/sublinks";
 import { SLink } from "./components/link";
-import { Wallet } from "./components/wallet";
+// import { Wallet } from "./components/wallet";
 
 import st from "./sidebar.module.css";
 
@@ -73,7 +73,7 @@ export const Sidebar = () => {
       </nav>
 
       <footer className={ st.footer }>
-        <Wallet />
+        {/* <Wallet /> */}
 
         <div className={ st["footer-bord"] }>
           <div className={ st["footer-content"] }>

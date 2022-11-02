@@ -17,38 +17,34 @@ import {
 
 import st from "@styles/pages/authors/author.module.css";
 
-const Author: NextPage = () => {
-  const [author, setAuthor] = useState<IAuthorItem>({
-    id: 1,
-    author: "Ludmila Prijmachenko",
-    authorImage: "https://cnlp-public-dev.s3.amazonaws.com/PM95zZWand.png",
-    articles: [
-      {
-        id: 1,
-        createdAt: "Apr 12, 2022",
-        title: "Based on blockchain tokens and NFTs.",
-        likes: 8,
-        read: 4,
-      },
-      {
-        id: 2,
-        createdAt: "Apr 12, 2022",
-        title: "Based on blockchain tokens and NFTs.",
-        likes: 8,
-        read: 4,
-      },
-    ],
-    link: "/",
-    about: "Vestibulum at elit a quam aliquam mollis sed sed turpis. Ut metus quam, commodo et justo eget, ullamcorper varius nibh. Sed eu arcu vitae sapien varius placerat non consectetur libero Inelit. Cras pharetra, tortor sed tristique fermentum, turpis tellus rhoncus eros, quis ullamcorper velit odio eget elit.",
-    socials: {
-      type: "secondary",
-      size: "20",
-      twitter: "test",
-      telegram: "test",
-      discord: "test",
-    }
-  });
+export async function getStaticPaths() {
+  const res = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/users");
+  const users = await res.json();
 
+  return {
+    paths: users.map((user: IAuthorItem) => ({ params: { id: user.id.toString() } })),
+    fallback: false,
+  };
+}
+
+export const getStaticProps = async ({ params }: any) => {
+  const response = await fetch(`http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/users/${ params.id }`);
+  const authorData = await response.json();
+
+  return {
+    props: {
+      author: authorData,
+    },
+  };
+};
+
+type Props = {
+  author: IAuthorItem
+}
+
+const Author: NextPage<Props> = ({
+  author,
+}) => {
   const [postItems, setPostItems] = useState<IPostItem[]>([
     {
       id: 1,
@@ -111,7 +107,7 @@ const Author: NextPage = () => {
           <Box
             component="h1"
             className="c-font-20-24 c-sm-font-32-38 c-md-font-48-56 c-fw-500 c-font-color"
-          >{ author.author }</Box>
+          >{ author.name }</Box>
         </Box>
 
         <Box

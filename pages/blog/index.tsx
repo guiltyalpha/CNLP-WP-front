@@ -9,7 +9,24 @@ import { HeroSection, HighlightsSection, TagsSection, AuthorsSection, PostsSecti
 
 import st from "@styles/pages/blog/blog.module.css";
 
-const Blog: NextPage = () => {
+export const getStaticProps = async () => {
+  const response = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/users");
+  const data = await response.json();
+
+  return {
+    props: {
+      authors: data,
+    }
+  };
+};
+
+type Props = {
+  authors: IAuthorItem[]
+}
+
+const Blog: NextPage<Props> = ({
+  authors,
+}: Props) => {
   const [heroItems, setHeroItems] = useState<IBlogHeroSectionData[]>([
     {
       id: 1,
@@ -131,48 +148,6 @@ const Blog: NextPage = () => {
   ]);
 
   const [activeTags, setActiveTags] = useState<ITagsItem[]>([]);
-  const [authors, setAuthors] = useState<IAuthorItem[]>([
-    {
-      id: 1,
-      author: "Ludmila Prijmachenko",
-      authorImage: "https://cnlp-public-dev.s3.amazonaws.com/PM95zZWand.png",
-      articles: [
-        {
-          id: 1,
-          createdAt: "Apr 12, 2022",
-          title: "Based on blockchain tokens and NFTs.",
-          likes: 8,
-          read: 4,
-        },
-      ],
-      link: "/",
-      socials: {
-        size: "20",
-        type: "secondary",
-      },
-      about: "some text"
-    },
-    {
-      id: 2,
-      author: "Christina Solomonova",
-      authorImage: "https://cnlp-public-dev.s3.amazonaws.com/PM95zZWand.png",
-      articles: [
-        {
-          id: 1,
-          createdAt: "Apr 12, 2022",
-          title: "Based on blockchain tokens and NFTs.",
-          likes: 8,
-          read: 4,
-        },
-      ],
-      link: "/",
-      socials: {
-        size: "20",
-        type: "secondary",
-      },
-      about: "some text"
-    },
-  ]);
 
   const [postItems, setPostItems] = useState<IPostItem[]>([
     {

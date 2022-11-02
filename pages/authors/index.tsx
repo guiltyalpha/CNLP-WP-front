@@ -1,4 +1,3 @@
-import { useState } from "react";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import type { NextPage } from "next";
@@ -10,131 +9,24 @@ import { AuthorSection } from "@components";
 
 import st from "@styles/pages/authors/authors.module.css";
 
-const Authors: NextPage = () => {
-  const [authors, setAuthors] = useState<IAuthorItem[]>([
-    {
-      id: 1,
-      author: "Ludmila Prijmachenko",
-      authorImage: "https://cnlp-public-dev.s3.amazonaws.com/PM95zZWand.png",
-      articles: [
-        {
-          id: 1,
-          createdAt: "Apr 12, 2022",
-          title: "Based on blockchain tokens and NFTs.",
-          likes: 8,
-          read: 4,
-        },
-        {
-          id: 2,
-          createdAt: "Apr 12, 2022",
-          title: "Based on blockchain tokens and NFTs. Blockchain tokens and NFTs.",
-          likes: 8,
-          read: 4,
-        },
-      ],
-      link: "/",
-      socials: {
-        size: "20",
-        type: "secondary",
-      },
-      about: "text",
-    },
-    {
-      id: 2,
-      author: "Christina Solomonova",
-      authorImage: "https://cnlp-public-dev.s3.amazonaws.com/PM95zZWand.png",
-      articles: [
-        {
-          id: 1,
-          createdAt: "Apr 12, 2022",
-          title: "Based on blockchain tokens and NFTs.",
-          likes: 8,
-          read: 4,
-        },
-      ],
-      link: "/",
-      socials: {
-        size: "20",
-        type: "secondary",
-      },
-      about: "text",
-    },
-    {
-      id: 3,
-      author: "Christina Solomonova",
-      authorImage: "https://cnlp-public-dev.s3.amazonaws.com/PM95zZWand.png",
-      articles: [
-        {
-          id: 1,
-          createdAt: "Apr 12, 2022",
-          title: "Based on blockchain tokens and NFTs.",
-          likes: 8,
-          read: 4,
-        },
-      ],
-      link: "/",
-      socials: {
-        size: "20",
-        type: "secondary",
-      },
-      about: "text",
-    },
-    {
-      id: 4,
-      author: "Christina Solomonova",
-      authorImage: "https://cnlp-public-dev.s3.amazonaws.com/PM95zZWand.png",
-      articles: [
-        {
-          id: 1,
-          createdAt: "Apr 12, 2022",
-          title: "Based on blockchain tokens and NFTs.",
-          likes: 8,
-          read: 4,
-        },
-        {
-          id: 2,
-          createdAt: "Apr 12, 2022",
-          title: "Tokens and NFTs.",
-          likes: 8,
-          read: 4,
-        },
-        {
-          id: 3,
-          createdAt: "Apr 12, 2022",
-          title: "Blockchain tokens.",
-          likes: 8,
-          read: 4,
-        },
-      ],
-      link: "/",
-      socials: {
-        size: "20",
-        type: "secondary",
-      },
-      about: "text",
-    },
-    {
-      id: 5,
-      author: "Christina Solomonova",
-      authorImage: "https://cnlp-public-dev.s3.amazonaws.com/PM95zZWand.png",
-      articles: [
-        {
-          id: 1,
-          createdAt: "Apr 12, 2022",
-          title: "Based on blockchain tokens and NFTs.",
-          likes: 8,
-          read: 4,
-        },
-      ],
-      link: "/",
-      socials: {
-        size: "20",
-        type: "secondary",
-      },
-      about: "text",
-    },
-  ]);
+export const getStaticProps = async () => {
+  const response = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/users");
+  const data = await response.json();
 
+  return {
+    props: {
+      authors: data,
+    }
+  };
+};
+
+type Props = {
+  authors: IAuthorItem[]
+}
+
+const Authors: NextPage<Props> = ({
+  authors,
+}: Props) => {
   return (
     <>
       <Head>

@@ -45,13 +45,27 @@ export interface IArticleItem {
   read: number
 }
 
+// export interface IAuthorItem {
+//   id: number               - id
+//   author: string           - name
+//   authorImage: string      - avatar_urls
+//   articles: IArticleItem[] - []
+//   link: string             - slug
+//   about: string            - description
+//   socials: ISocials        - []
+// }
+
 export interface IAuthorItem {
   id: number
-  author: string
-  authorImage: string
+  name: string
+  avatar_urls: {
+    "24": string
+    "48": string
+    "96": string
+  }
   articles: IArticleItem[]
-  link: string
-  about: string
+  slug: string
+  description: string
   socials: ISocials
 }
 

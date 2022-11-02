@@ -27,7 +27,7 @@ export const AuthorsSection = ({
       <section className={ st.wrapper }>
         { authors.length > 0 && authors.map((item: IAuthorItem) => (
           <Link
-            href={ item.link }
+            href={ `authors/${ item.id }` }
             key={ item.id }
           >
             <a className={ st.author }>
@@ -36,8 +36,8 @@ export const AuthorsSection = ({
                 mr={ 1.5 }
               >
                 <Image
-                  src={ item.authorImage }
-                  alt={ item.author }
+                  src={ item.avatar_urls["48"] }
+                  alt={ item.name }
                   objectFit="cover"
                   width="48"
                   height="48"
@@ -46,21 +46,21 @@ export const AuthorsSection = ({
                 />
               </Box>
 
-              { item.author && <p className={ classnames(st["author-text"], "c-font-16-22 c-fw-500 c-font-color") }>{ item.author }</p> }
+              { item.name && <p className={ classnames(st["author-text"], "c-font-16-22 c-fw-500 c-font-color") }>{ item.name }</p> }
 
-              { item.articles.length > 0 && (
+              {/* { item.articles.length > 0 && (
                 <Box
                   className="c-font-14-20 c-font-color-10"
                   component="p"
                   ml="auto"
                 >{ item.articles.length } articles</Box>
-              ) }
+              ) } */}
             </a>
           </Link>
         ) )}
 
         <footer>
-          <Link href="/">
+          <Link href="/authors">
             <a className={ classnames(st.link, "c-font-16-22 c-font-color-10") }>All authors <Icon style={ { transform: "rotate(90deg)" } } name="arrow-straight" size="18"/></a>
           </Link>
         </footer>

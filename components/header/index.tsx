@@ -76,9 +76,9 @@ export const Header = () => {
             </Button>
           </Box>
 
-          <Box className={ st.wallet } sx={ { ml: 1.5 } }>
+          {/* <Box className={ st.wallet } sx={ { ml: 1.5 } }>
             <Wallet />
-          </Box>
+          </Box> */}
         </>
       ) }
     </header>

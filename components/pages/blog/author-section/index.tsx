@@ -27,8 +27,8 @@ export const AuthorSection = ({
           mr={ 1.5 }
         >
           <Image
-            src={ author.authorImage }
-            alt={ author.author }
+            src={ author.avatar_urls["96"] }
+            alt={ author.name }
             objectFit="cover"
             width="80"
             height="80"
@@ -39,9 +39,9 @@ export const AuthorSection = ({
 
 
         <section className={ st.inf }>
-          { author.author && <p className={ classnames(st["author-text"], "c-font-16-22 c-fw-500 c-font-color") }>{ author.author }</p> }
+          { author.name && <p className={ classnames(st["author-text"], "c-font-16-22 c-fw-500 c-font-color") }>{ author.name }</p> }
 
-          <Box mt={ 1.25 }>
+          {/* <Box mt={ 1.25 }>
             <SocialMedia
               size={ author.socials.size }
               align="left"
@@ -57,11 +57,11 @@ export const AuthorSection = ({
               medium={ author.socials.medium }
               type="secondary"
             />
-          </Box>
+          </Box> */}
         </section>
       </header>
 
-      { author.articles.length > 0 && type === "links" && (
+      {/* { author.articles.length > 0 && type === "links" && (
         <div className={ st.content }>
           { author.articles.map((article: IArticleItem) => (
             <Box
@@ -75,17 +75,17 @@ export const AuthorSection = ({
             </Box>
           )) }
         </div>
-      ) }
+      ) } */}
 
       { type === "links" && (
         <footer>
-          <Link href="/">
+          <Link href={`/authors/${ author.id }`}>
             <a className={ classnames(st.link, "c-font-14-20 c-font-color-10") }>Other articles <Icon style={ { transform: "rotate(90deg)" } } name="arrow-straight" size="16"/></a>
           </Link>
         </footer>
       ) }
 
-      { type === "info" && (
+      { type === "info" && author.description && (
         <>
           <Box
             className="c-font-16-22 c-font-color-10"
@@ -93,7 +93,7 @@ export const AuthorSection = ({
             mb={ 1 }
           >About autor</Box>
 
-          <p className="c-font-16-22 c-font-color">{ author.about }</p>
+          <p className="c-font-16-22 c-font-color">{ author.description }</p>
         </>
       ) }
     </section>

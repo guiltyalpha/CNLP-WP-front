@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+// import { useEffect } from "react";
 
 import Head from "next/head";
 
@@ -11,15 +11,15 @@ import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
 import { CacheProvider } from "@emotion/react";
 
-import TagManager from "react-gtm-module";
-import { install } from "ga-gtag";
+// import TagManager from "react-gtm-module";
+// import { install } from "ga-gtag";
 
 // import { hotjar } from "react-hotjar";
 // import * as Sentry from "@sentry/react";
 // import { BrowserTracing } from "@sentry/tracing";
 
 import { createEmotionCache, theme } from "@utils";
-import { ApiProvider, WagmiProvider, AppProvider, AnalyticsProvider } from "@context";
+// import { ApiProvider, WagmiProvider, AppProvider, AnalyticsProvider } from "@context";
 import { MyAppProps } from "@models";
 import { App } from "@components";
 
@@ -38,37 +38,37 @@ const MyApp = ({
   // console.log("serverRuntimeConfig: ", serverRuntimeConfig);
   // console.log("publicRuntimeConfig: ", publicRuntimeConfig);
 
-  useEffect(() => {
-    if (process.env.NEXT_PUBLIC_ENVIRONMENT === "prod" || process.env.NEXT_PUBLIC_ENVIRONMENT === "stage") {
-      if(process && process.env && process.env.NEXT_PUBLIC_GTM) {
-        const gtmId = process.env.NEXT_PUBLIC_GTM || "";
+  // useEffect(() => {
+  //   if (process.env.NEXT_PUBLIC_ENVIRONMENT === "prod" || process.env.NEXT_PUBLIC_ENVIRONMENT === "stage") {
+  //     if(process && process.env && process.env.NEXT_PUBLIC_GTM) {
+  //       const gtmId = process.env.NEXT_PUBLIC_GTM || "";
 
-        TagManager.initialize({ gtmId });
-      }
-    }
+  //       TagManager.initialize({ gtmId });
+  //     }
+  //   }
 
-    if (process.env.NEXT_PUBLIC_ENVIRONMENT === "prod") {
-      if(process && process.env && process.env.NEXT_PUBLIC_GTAG) {
-        install(process.env.NEXT_PUBLIC_GTAG);
-      }
+  //   if (process.env.NEXT_PUBLIC_ENVIRONMENT === "prod") {
+  //     if(process && process.env && process.env.NEXT_PUBLIC_GTAG) {
+  //       install(process.env.NEXT_PUBLIC_GTAG);
+  //     }
 
-      // if(process && process.env && process.env.REACT_APP_HJID) {
-      //   const hjid = +process.env.REACT_APP_HJID;
+  //     // if(process && process.env && process.env.REACT_APP_HJID) {
+  //     //   const hjid = +process.env.REACT_APP_HJID;
 
-      //   hotjar.initialize(hjid, hjid);
-      //   LoggerService.log("GTM and Hotjar are initialised");
-      // }
+  //     //   hotjar.initialize(hjid, hjid);
+  //     //   LoggerService.log("GTM and Hotjar are initialised");
+  //     // }
 
-      // if(process && process.env && process.env.REACT_APP_SENTRY_DNS) {
-      //   Sentry.init({
-      //     dsn: process.env.REACT_APP_SENTRY_DNS,
-      //     integrations: [new BrowserTracing()],
-      //     environment: process.env.REACT_APP_ENVIRONMENT,
-      //     tracesSampleRate: 1.0,
-      //   });
-      // }
-    }
-  }, []);
+  //     // if(process && process.env && process.env.REACT_APP_SENTRY_DNS) {
+  //     //   Sentry.init({
+  //     //     dsn: process.env.REACT_APP_SENTRY_DNS,
+  //     //     integrations: [new BrowserTracing()],
+  //     //     environment: process.env.REACT_APP_ENVIRONMENT,
+  //     //     tracesSampleRate: 1.0,
+  //     //   });
+  //     // }
+  //   }
+  // }, []);
 
   return (
     <CacheProvider value={ emotionCache }>
@@ -76,21 +76,21 @@ const MyApp = ({
         <meta name="viewport" content="initial-scale=1, width=device-width" />
       </Head>
 
-      <ApiProvider>
-        <WagmiProvider>
-          <AppProvider>
-            <AnalyticsProvider>
-              <ThemeProvider theme={ theme }>
-                <CssBaseline />
+      {/* <ApiProvider> */}
+      {/* <WagmiProvider> */}
+      {/* <AppProvider> */}
+      {/* <AnalyticsProvider> */}
+      <ThemeProvider theme={ theme }>
+        <CssBaseline />
 
-                <App>
-                  <Component { ...pageProps } />
-                </App>
-              </ThemeProvider>
-            </AnalyticsProvider>
-          </AppProvider>
-        </WagmiProvider>
-      </ApiProvider>
+        <App>
+          <Component { ...pageProps } />
+        </App>
+      </ThemeProvider>
+      {/* </AnalyticsProvider> */}
+      {/* </AppProvider> */}
+      {/* </WagmiProvider> */}
+      {/* </ApiProvider> */}
     </CacheProvider>
   );
 };
