@@ -2,7 +2,7 @@ import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Splide, SplideTrack, SplideSlide } from "@splidejs/react-splide";
 
-import { IBlogHighlightItem } from "@models";
+import { IPostItem } from "@models";
 import { Icon } from "@components";
 
 import { Item } from "./item";
@@ -10,7 +10,7 @@ import { Item } from "./item";
 import st from "./highlights.module.css";
 
 type Props = {
-  data: IBlogHighlightItem[]
+  data: IPostItem[]
 }
 
 export const HighlightsSection = ({
@@ -38,7 +38,7 @@ export const HighlightsSection = ({
           >
             <div className={ st.list }>
               <SplideTrack>
-                { data.map((data: IBlogHighlightItem) => (
+                { data.map((data: IPostItem) => (
                   <SplideSlide key={ data.id }>
                     <Item data={ data } />
                   </SplideSlide>
@@ -72,7 +72,7 @@ export const HighlightsSection = ({
         className={ st.wrap }
         mx={ { xs: 0, sm: 0 } }
       >
-        { data.length > 0 && data.map(( item: IBlogHighlightItem) => (
+        { data.length > 0 && data.map(( item: IPostItem) => (
           <Item key={ item.id } data={ item } />
         )) }
       </Box>

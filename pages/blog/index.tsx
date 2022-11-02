@@ -4,7 +4,7 @@ import { Box } from "@mui/material";
 import type { NextPage } from "next";
 import Head from "next/head";
 
-import { IBlogHeroSectionData, IBlogHighlightItem, ITagsItem, IAuthorItem, IPostItem } from "@models";
+import { ITagsItem, IAuthorItem, IPostItem } from "@models";
 import { HeroSection, HighlightsSection, TagsSection, AuthorsSection, PostsSection, Button } from "@components";
 
 import st from "@styles/pages/blog/blog.module.css";
@@ -44,8 +44,8 @@ type Props = {
   authors: IAuthorItem[]
   posts: IPostItem[]
   tags: ITagsItem[]
-  // heroItems: IBlogHeroSectionData[]
-  // highlightItems: IBlogHighlightItem[]
+  // heroItems: IPostItem[]
+  // highlightItems: IPostItem[]
 }
 
 const Blog: NextPage<Props> = ({

@@ -6,10 +6,10 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { LabelsGroup, Like, Icon } from "@components";
-import { IBlogHeroSectionData } from "@models";
+import { IPostItem } from "@models";
 
 type Props = {
-  data: IBlogHeroSectionData
+  data: IPostItem
 }
 
 import st from "./item.module.css";

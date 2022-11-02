@@ -3,7 +3,7 @@ import { useRef } from "react";
 import classnames from "classnames";
 import { Splide, SplideTrack, SplideSlide } from "@splidejs/react-splide";
 
-import { IBlogHeroSectionData } from "@models";
+import { IPostItem } from "@models";
 import { Icon } from "@components";
 
 import { Item } from "./item";
@@ -11,7 +11,7 @@ import { Item } from "./item";
 import st from "./hero.module.css";
 
 type Props = {
-  data: IBlogHeroSectionData[]
+  data: IPostItem[]
 }
 
 export const HeroSection = ({

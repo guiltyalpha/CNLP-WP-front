@@ -35,59 +35,6 @@ export interface ITagsItem {
   title: string
 }
 
-
-export interface IBlogHighlightItem {
-  id: number
-  likes: number // -
-  author: {
-    id: number
-    image: { // -
-      "24": string
-      "48": string
-      "96": string
-    }
-    name: string // -
-  }
-  date: string
-  timeToRead: string // -
-  hasVideo: boolean // -
-  title: {
-    rendered: string
-  }
-  excerpt: {
-    rendered: string
-  }
-  image: string // -
-  slug: string
-  tags: ITagsItem[]
-}
-
-export interface IBlogHeroSectionData {
-  id: number
-  likes: number // -
-  author: {
-    id: number
-    image: { // -
-      "24": string
-      "48": string
-      "96": string
-    }
-    name: string // -
-  }
-  date: string
-  timeToRead: string // -
-  hasVideo: boolean // -
-  title: {
-    rendered: string
-  }
-  excerpt: {
-    rendered: string
-  }
-  image: string // -
-  slug: string
-  tags: ITagsItem[]
-}
-
 export interface IAuthorItem {
   id: number
   name: string
@@ -96,10 +43,10 @@ export interface IAuthorItem {
     "48": string
     "96": string
   }
-  articles: IArticleItem[]
+  articles: IArticleItem[] // -
   slug: string
   description: string
-  socials: ISocials
+  socials: ISocials // -
 }
 
 export interface IArticleItem {
@@ -108,6 +55,6 @@ export interface IArticleItem {
   title: {
     rendered: string
   }
-  likes: number
+  likes: number // -
   timeToRead: string // -
 }
