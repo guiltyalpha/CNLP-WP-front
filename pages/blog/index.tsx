@@ -4,7 +4,7 @@ import { Box } from "@mui/material";
 import type { NextPage } from "next";
 import Head from "next/head";
 
-import { ITagsItem, IAuthorItem, IPostItem } from "@models";
+import { ITagItem, IAuthorItem, IPostItem } from "@models";
 import { HeroSection, HighlightsSection, TagsSection, AuthorsSection, PostsSection, Button } from "@components";
 
 import st from "@styles/pages/blog/blog.module.css";
@@ -43,7 +43,7 @@ export const getStaticProps = async () => {
 type Props = {
   authors: IAuthorItem[]
   posts: IPostItem[]
-  tags: ITagsItem[]
+  tags: ITagItem[]
   // heroItems: IPostItem[]
   // highlightItems: IPostItem[]
 }
@@ -55,11 +55,11 @@ const Blog: NextPage<Props> = ({
   // heroItems,
   // highlightItems,
 }: Props) => {
-  const [tagsData, setTagsData] = useState<ITagsItem[]>([]);
-  const [activeTags, setActiveTags] = useState<ITagsItem[]>([]);
+  const [tagsData, setTagsData] = useState<ITagItem[]>([]);
+  const [activeTags, setActiveTags] = useState<ITagItem[]>([]);
 
   useEffect(() => {
-    const activeTags = tags.filter((tag: ITagsItem) => (tag.selectStatus));
+    const activeTags = tags.filter((tag: ITagItem) => (tag.selectStatus));
 
     setActiveTags(activeTags);
   }, [tagsData]);

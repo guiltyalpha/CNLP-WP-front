@@ -1,4 +1,3 @@
-import { useState } from "react";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import type { NextPage } from "next";
@@ -6,10 +5,8 @@ import Head from "next/head";
 import { DateTime } from "luxon";
 
 import {
-  ITagsItem,
   IAuthorItem,
-  IArticleItem,
-  IPostItem
+  IPostItem,
 } from "@models";
 
 import {

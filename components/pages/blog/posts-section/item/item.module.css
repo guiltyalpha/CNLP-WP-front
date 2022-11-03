@@ -98,7 +98,8 @@
   gap: 5px;
 }
 
-.soc svg {
+.soc svg,
+.icon svg {
   height: 16px !important;
 }
 
@@ -184,14 +185,14 @@
 
   .like {
     position: absolute;
-    top: 16px;
-    left: 16px;
+    top: 8px;
+    left: 8px;
   }
 
   .video {
     position: absolute;
-    top: 16px;
-    right: 16px;
+    top: 8px;
+    right: 8px;
     color: #fff;
   }
 

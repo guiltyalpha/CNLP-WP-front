@@ -2,6 +2,10 @@
 
 import Head from "next/head";
 
+import "@styles/wp/common.css";
+import "@styles/wp/style.css";
+import "@styles/wp/theme.css";
+
 import "lazysizes";
 import "overlayscrollbars/css/OverlayScrollbars.css";
 import "@splidejs/react-splide/css/core";

@@ -32,7 +32,7 @@ export const Item = ({
     <Link href={ `/blog/${ data.id }` }>
       <a className={ st.wrapper }>
         <div className={ st.image }>
-          <div className={ classnames(st.like, st["like-desctop"]) }>
+          <div className={ classnames(st.like, st.icon, st["like-desctop"]) }>
             <Like
               id="2"
               likes={ 5 }
@@ -40,7 +40,7 @@ export const Item = ({
           </div>
 
           { data.hasVideo && (
-            <div className={ classnames(st.video, st["video-desctop"])  }>
+            <div className={ classnames(st.video, st.icon, st["video-desctop"])  }>
               <Icon
                 name="video"
                 size="24"

@@ -2,15 +2,15 @@ import { useState } from "react";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 
-import { ITagsItem } from "@models";
+import { ITagItem } from "@models";
 
 import st from "./tags.module.css";
 
 type Props = {
-  tags: ITagsItem[]
+  tags: ITagItem[]
   type: "show" | "active"
   title: string
-  setActiveTags?: React.Dispatch<React.SetStateAction<ITagsItem[]>>
+  setActiveTags?: React.Dispatch<React.SetStateAction<ITagItem[]>>
 }
 
 export const TagsSection = ({
@@ -21,7 +21,7 @@ export const TagsSection = ({
 }: Props) => {
   const [showAll, setShowAll] = useState<boolean>(true);
 
-  const handleStatus = (item: ITagsItem | null) => {
+  const handleStatus = (item: ITagItem | null) => {
     if(item === null) {
       setShowAll(true);
       updateSelectStatus(null);
@@ -32,9 +32,9 @@ export const TagsSection = ({
     updateSelectStatus(item);
   };
 
-  const updateSelectStatus = (item: ITagsItem | null) => {
+  const updateSelectStatus = (item: ITagItem | null) => {
     if(item === null && setActiveTags) {
-      const updatedStatus = tags.map((item: ITagsItem) => ({
+      const updatedStatus = tags.map((item: ITagItem) => ({
         ...item,
         selectStatus: false
       }));
@@ -46,14 +46,14 @@ export const TagsSection = ({
 
     if(item && setActiveTags) {
       const tagsCopy = [...tags];
-      const index = tagsCopy.findIndex((tag: ITagsItem) => tag.id === item.id);
+      const index = tagsCopy.findIndex((tag: ITagItem) => tag.id === item.id);
 
       if(index >= 0) {
         tagsCopy[index].selectStatus = !tags[index].selectStatus;
 
         setActiveTags(tagsCopy);
 
-        const ifAnyActive = tagsCopy.find((item: ITagsItem) => item.selectStatus);
+        const ifAnyActive = tagsCopy.find((item: ITagItem) => item.selectStatus);
 
         if(ifAnyActive) {
           setShowAll(false);
@@ -80,7 +80,7 @@ export const TagsSection = ({
           >All</button>
         ) }
 
-        { type === "active" && tags.length > 0 && tags.map((tag: ITagsItem) => (
+        { type === "active" && tags.length > 0 && tags.map((tag: ITagItem) => (
           <button
             className={ classnames(st.tag, st.tagc, { [st["tag-item-active"]]: tag.selectStatus }, "c-font-14-20 c-font-color") }
             key={ tag.id }
@@ -88,7 +88,7 @@ export const TagsSection = ({
           >{ tag.title }</button>
         )) }
 
-        { type === "show" && tags.length > 0 && tags.map((tag: ITagsItem) => (
+        { type === "show" && tags.length > 0 && tags.map((tag: ITagItem) => (
           <p className={ classnames(st.tag, "c-font-14-20 c-font-color") } key={ tag.id }>{ tag.title }</p>
         )) }
       </section>

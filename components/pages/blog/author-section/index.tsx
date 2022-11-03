@@ -4,7 +4,7 @@ import { Box } from "@mui/material";
 import Link from "next/link";
 import Image from "next/image";
 
-import { IArticleItem, IAuthorItem } from "@models";
+import { IAuthorItem } from "@models";
 import { Icon, SocialMedia } from "@components";
 
 import st from "./author.module.css";
@@ -63,7 +63,7 @@ export const AuthorSection = ({
 
       {/* { author.articles.length > 0 && type === "links" && (
         <div className={ st.content }>
-          { author.articles.map((article: IArticleItem) => (
+          { author.articles.map((article: IPostItem) => (
             <Box
               className="c-font-14-20 c-font-color-10"
               key={ article.id }

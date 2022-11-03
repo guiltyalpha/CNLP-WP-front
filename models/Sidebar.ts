@@ -26,7 +26,7 @@ export enum EPATH_IDS {
 export const MENU: IMenuItem[] = [
   {
     id: EPATH_IDS.HOME,
-    path: "/",
+    path: "https://alphaguilty.io/",
     icon: "menu-home",
     title: "Home",
     type: "self",
@@ -35,7 +35,7 @@ export const MENU: IMenuItem[] = [
   },
   {
     id: EPATH_IDS.LOYALTY,
-    path: "/loyalty",
+    path: "https://alphaguilty.io/loyalty",
     icon: "menu-loyalty",
     title: "AlphaLoyalty",
     type: "self",
@@ -84,7 +84,7 @@ export const MENU: IMenuItem[] = [
   },
   {
     id: EPATH_IDS.LAUNCHPAD,
-    path: "/launcher",
+    path: "https://alphaguilty.io/launcher",
     icon: "menu-launchpad",
     title: "Launcher",
     status: "active",
@@ -93,7 +93,7 @@ export const MENU: IMenuItem[] = [
   },
   {
     id: EPATH_IDS.DASHBOARD,
-    path: "/dashboard",
+    path: "https://alphaguilty.io/dashboard",
     icon: "menu-dashboard",
     type: "self",
     status: "active",
@@ -132,14 +132,13 @@ export const MENU: IMenuItem[] = [
     sublist: [
       {
         id: 1,
-        path: "/online-meetup",
+        path: "https://alphaguilty.io/online-meetup",
         title: "Online meetup",
         type: "self",
         status: "active",
         closeMenu: true,
       },
     ],
-    closeMenu: true,
   },
   // {
   //   id: EPATH_IDS.INFO,
@@ -176,7 +175,7 @@ export const MENU: IMenuItem[] = [
     sublist: [
       {
         id: 1,
-        path: "/terms-and-condition",
+        path: "https://alphaguilty.io/terms-and-condition",
         title: "Terms and Conditions",
         type: "self",
         status: "active",
@@ -184,7 +183,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 2,
-        path: "/privacy-policy",
+        path: "https://alphaguilty.io/privacy-policy",
         title: "Privacy Policy",
         type: "self",
         status: "active",
@@ -201,6 +200,7 @@ export const PATHS = {
   "/medium": EPATH_IDS.COMMUNITY,
   "/nft-launchpad": EPATH_IDS.LAUNCHPAD,
   "/token-launchpad": EPATH_IDS.LAUNCHPAD,
+  "/online-meetup": EPATH_IDS.EVENTS,
   "/analytics": EPATH_IDS.KNOWLEDGE,
   "/rankings": EPATH_IDS.KNOWLEDGE,
   "/products": EPATH_IDS.KNOWLEDGE,
