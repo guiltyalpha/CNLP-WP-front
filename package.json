@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@apollo/client": "^3.7.1",
     "@emotion/react": "^11.10.4",
     "@emotion/server": "^11.10.0",
     "@emotion/styled": "^11.10.4",
@@ -22,6 +23,7 @@
     "crypto": "^1.0.1",
     "ethers": "^5.7.1",
     "ga-gtag": "^1.1.1",
+    "graphql": "^16.6.0",
     "lazysizes": "^5.3.2",
     "luxon": "^3.0.4",
     "next": "12.3.1",

@@ -198,8 +198,8 @@
 
   .author-desctop {
     position: absolute;
-    bottom: 16px;
-    left: 16px;
+    bottom: 8px;
+    left: 8px;
     margin: 0;
     display: flex;
     align-items: center;

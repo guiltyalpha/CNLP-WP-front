@@ -14,7 +14,7 @@ export default class MyDocument extends Document {
   render() {
     let csp = `
       connect-src 'self' https://jsonip.com/ http://cnlp-blog-dev.mocstage.com/;
-      img-src 'self' data: http://0.gravatar.com/ https://cnlp-blog-dev.mocstage.com/;
+      img-src 'self' data: http://0.gravatar.com/ https://secure.gravatar.com/ https://cnlp-blog-dev.mocstage.com/;
       manifest-src 'self';
       script-src 'unsafe-eval' 'self' ${cspHashOf(NextScript.getInlineScriptSource(this.props))};
       font-src 'self' data: fonts.gstatic.com;

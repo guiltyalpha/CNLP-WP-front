@@ -1,4 +1,5 @@
 // import { useEffect } from "react";
+import { ApolloProvider } from "@apollo/client";
 
 import Head from "next/head";
 
@@ -22,7 +23,7 @@ import { CacheProvider } from "@emotion/react";
 // import * as Sentry from "@sentry/react";
 // import { BrowserTracing } from "@sentry/tracing";
 
-import { createEmotionCache, theme } from "@utils";
+import { createEmotionCache, theme, client } from "@utils";
 // import { ApiProvider, WagmiProvider, AppProvider, AnalyticsProvider } from "@context";
 import { MyAppProps } from "@models";
 import { App } from "@components";
@@ -75,27 +76,29 @@ const MyApp = ({
   // }, []);
 
   return (
-    <CacheProvider value={ emotionCache }>
-      <Head>
-        <meta name="viewport" content="initial-scale=1, width=device-width" />
-      </Head>
+    <ApolloProvider client={ client }>
+      <CacheProvider value={ emotionCache }>
+        <Head>
+          <meta name="viewport" content="initial-scale=1, width=device-width" />
+        </Head>
 
-      {/* <ApiProvider> */}
-      {/* <WagmiProvider> */}
-      {/* <AppProvider> */}
-      {/* <AnalyticsProvider> */}
-      <ThemeProvider theme={ theme }>
-        <CssBaseline />
+        {/* <ApiProvider> */}
+        {/* <WagmiProvider> */}
+        {/* <AppProvider> */}
+        {/* <AnalyticsProvider> */}
+        <ThemeProvider theme={ theme }>
+          <CssBaseline />
 
-        <App>
-          <Component { ...pageProps } />
-        </App>
-      </ThemeProvider>
-      {/* </AnalyticsProvider> */}
-      {/* </AppProvider> */}
-      {/* </WagmiProvider> */}
-      {/* </ApiProvider> */}
-    </CacheProvider>
+          <App>
+            <Component { ...pageProps } />
+          </App>
+        </ThemeProvider>
+        {/* </AnalyticsProvider> */}
+        {/* </AppProvider> */}
+        {/* </WagmiProvider> */}
+        {/* </ApiProvider> */}
+      </CacheProvider>
+    </ApolloProvider>
   );
 };
 

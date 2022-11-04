@@ -29,7 +29,7 @@ export const Item = ({
   // has video
 
   return (
-    <Link href={ `/blog/${ data.id }` }>
+    <Link href={ `/blog/${ data.slug }` }>
       <a className={ st.wrapper }>
         <div className={ st.image }>
           <div className={ classnames(st.like, st.icon, st["like-desctop"]) }>
@@ -39,7 +39,7 @@ export const Item = ({
             />
           </div>
 
-          { data.hasVideo && (
+          { data.hasVideo.hasVideo && (
             <div className={ classnames(st.video, st.icon, st["video-desctop"])  }>
               <Icon
                 name="video"
@@ -48,32 +48,36 @@ export const Item = ({
             </div>
           ) }
 
-          {/* <Image
-            src={ data.image }
-            alt={ data.title.rendered }
-            objectFit="cover"
-            layout="fill"
-            placeholder="empty"
-            priority={ false }
-          /> */}
+          { data.featuredImage && (
+            <Image
+              src={ data.featuredImage.node.mediaDetails.sizes[1].sourceUrl }
+              alt={ data.title }
+              objectFit="cover"
+              layout="fill"
+              placeholder="empty"
+              priority={ false }
+            />
+          ) }
 
           <div className={ classnames(st.author, st["author-desctop"]) }>
-            {/* <Box
+            <Box
               className={ st["author-image"] }
               mr={ 1 }
             >
-              <Image
-                src={ data.author.image["24"] }
-                alt={ data.author.name }
-                objectFit="cover"
-                width="24"
-                height="24"
-                placeholder="empty"
-                priority={ false}
-              />
-            </Box> */}
+              { data.author?.node?.mediaItems?.nodes[0]?.mediaDetails?.sizes[3] && (
+                <Image
+                  src={ data.author?.node?.mediaItems?.nodes[0]?.mediaDetails?.sizes[3].sourceUrl }
+                  alt={ data.author.node.name || "" }
+                  objectFit="cover"
+                  width="24"
+                  height="24"
+                  placeholder="empty"
+                  priority={ false}
+                />
+              ) }
+            </Box>
 
-            { data.author && <p className={ classnames(st["author-text"], "c-font-14-17 c-fw-500 c-font-color") }>{ data.author.name }</p> }
+            { data.author.node.name  && <p className={ classnames(st["author-text"], "c-font-14-17 c-fw-500 c-font-color") }>{ data.author.node.name  }</p> }
           </div>
         </div>
 
@@ -83,8 +87,8 @@ export const Item = ({
             mb={ .5 }
           >
             <div className={ st.data }>
-              { data.date && (
-                <p className="c-font-12-16">{ DateTime.fromISO(`${ data.date }`).toUTC().toFormat("MMM dd, y") }</p>
+              { data.dateGmt && (
+                <p className="c-font-12-16">{ DateTime.fromISO(`${ data.dateGmt }`).toUTC().toFormat("MMM dd, y") }</p>
               ) }
 
               <Box
@@ -93,16 +97,16 @@ export const Item = ({
                 mx={ 1 }
               ></Box>
 
-              { data.timeToRead && (
+              { data.readTime?.readingTime && (
                 <Box
                   className="c-font-12-16"
                   ml="auto"
-                >Read { data.timeToRead } min.</Box>
+                >Read { data.readTime.readingTime } min.</Box>
               ) }
             </div>
 
             <div className={ st.soc }>
-              { data.hasVideo && (
+              { data.hasVideo.hasVideo && (
                 <div className={ classnames(st.video, st["video-mobile"])  }>
                   <Icon
                     name="video"
@@ -120,46 +124,48 @@ export const Item = ({
             </div>
           </Box>
 
-          { data.title.rendered && (
+          { data.title && (
             <Box
               component="p"
               className={ classnames(st.title, "c-font-20-24 c-font-color c-fw-500") }
               mb={ .5 }
-            >{ data.title.rendered }</Box>
+            >{ data.title }</Box>
           ) }
 
           <div className={ classnames(st.author, st["author-mobile"]) }>
-            {/* <Box
+            <Box
               className={ st["author-image"] }
               mr={ 1 }
             >
-              <Image
-                src={ data.author.image["24"] }
-                alt={ data.author.name }
-                objectFit="cover"
-                width="24"
-                height="24"
-                placeholder="empty"
-                priority={ false}
-              />
-            </Box> */}
+              { data.author?.node?.mediaItems?.nodes[0]?.mediaDetails?.sizes[3] && (
+                <Image
+                  src={ data.author?.node?.mediaItems?.nodes[0]?.mediaDetails?.sizes[3].sourceUrl }
+                  alt={ data.author.node.name || "" }
+                  objectFit="cover"
+                  width="24"
+                  height="24"
+                  placeholder="empty"
+                  priority={ false}
+                />
+              ) }
+            </Box>
 
-            { data.author && <p className={ classnames(st["author-text"], "c-font-14-17 c-fw-500 c-font-color") }>{ data.author.name }</p> }
+            { data.author.node.name  && <p className={ classnames(st["author-text"], "c-font-14-17 c-fw-500 c-font-color") }>{ data.author.node.name  }</p> }
           </div>
 
-          { data.excerpt.rendered && (
+          { data.excerpt && (
             <Box
               className={ classnames(st.text, "c-font-14-20 c-font-color") }
               mb={ 2 }
-              dangerouslySetInnerHTML={ { __html: data.excerpt.rendered } }
+              dangerouslySetInnerHTML={ { __html: data.excerpt } }
             />
           ) }
 
-          {/* { data.tags.length > 0 && (
+          { data.tags && data.tags.nodes.length > 0 && (
             <Box mt="auto">
-              <LabelsGroup labels={ data.tags }/>
+              <LabelsGroup labels={ data.tags.nodes.map(tag => tag.name ) }/>
             </Box>
-          ) } */}
+          ) }
         </div>
       </a>
     </Link>

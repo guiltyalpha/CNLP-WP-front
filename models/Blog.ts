@@ -2,32 +2,81 @@ import { ISocials } from "@models";
 
 // запрос за постами
 export interface IPostItem {
-  id: number
-  likes: number // количество лайков в посте
+  postId: number
+  // likes: number // количество лайков в посте
   author: {
-    id: number
-    image: { // фото автора
-      "24": string
-      "48": string
-      "96": string
+    node: {
+      mediaItems: {
+        nodes: {
+          mediaDetails: {
+            sizes: [
+              {
+                sourceUrl: string
+                name: "medium"
+                height: "136"
+              },
+              {
+                sourceUrl: string
+                name: "large"
+                height: "464"
+              },
+              {
+                sourceUrl: string
+                name: "thumbnail"
+                height: "150"
+              },
+              {
+                sourceUrl: string
+                name: "medium_large"
+                height: "348"
+              }
+            ]
+          }
+        }[]
+      },
+      name: string
     }
-    name: string // имя автора
   }
-  date: string
-  timeToRead: string // время чтения поста
-  hasVideo: boolean // есть ли в посте видео
-  title: {
-    rendered: string
+  dateGmt: string
+  readTime: {
+    readingTime: number | null
   }
-  excerpt: {
-    rendered: string
+  hasVideo: {
+    hasVideo: boolean
   }
-  content: {
-    rendered: string
+  title: string
+  excerpt: string
+  content: string
+  featuredImage: {
+    node: {
+      mediaDetails: {
+        sizes: [
+          {
+            sourceUrl: string
+            name: "medium"
+          },
+          {
+            sourceUrl: string
+            name: "large"
+          },
+          {
+            sourceUrl: string
+            name: "thumbnail"
+          },
+          {
+            sourceUrl: string
+            name: "medium_large"
+          }
+        ]
+      }
+    }
   }
-  image: string // картинка поста
   slug: string
-  tags: ITagItem[]
+  tags: {
+    nodes: {
+      name: string
+    }[]
+  }
 }
 
 export interface ITagItem {

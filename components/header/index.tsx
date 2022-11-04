@@ -57,7 +57,7 @@ export const Header = () => {
               style="checked"
               size="small"
               target="_self"
-              href="/loyalty"
+              href="https://alphaguilty.io/loyalty"
             >
               <Box sx={ { display: "flex", alignItems: "center" } }>
                 <Icon

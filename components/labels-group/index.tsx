@@ -32,7 +32,7 @@ export const LabelsGroup = ({
         const labelItemSize = HelperService.getTextWidth(label);
 
         if(labelItemSize) {
-          const labelItemSizeWithPadding = labelItemSize + 24;
+          const labelItemSizeWithPadding = +labelItemSize + 24;
 
           items.push({
             id: ii,
