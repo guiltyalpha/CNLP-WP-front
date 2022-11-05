@@ -4,10 +4,9 @@ import { Box } from "@mui/material";
 import type { NextPage } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";
-import { gql } from "@apollo/client";
 
 import { client } from "@utils";
-import { GET_POSTS_BY_TAGS } from "@queries";
+import { GET_POSTS_BY_TAGS, GET_TAGS, GET_POSTS_BY_CATEGORY } from "@queries";
 import { ITagItem, IAuthorItem, IPostItem } from "@models";
 import { HeroSection, HighlightsSection, TagsSection, AuthorsSection, PostsSection, Button } from "@components";
 
@@ -16,86 +15,103 @@ import st from "@styles/pages/blog/blog.module.css";
 export const getServerSideProps = async (context: any) => {
   const { query } = context;
   const { tags } = query;
-  const queryString = tags ? `tags=${tags}` : "";
 
   try {
-  // const usersResponse = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/users");
-  // const postsResponse = await fetch(`http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/posts?${queryString}`);
-  // const postsResponse = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/posts");
-  // const tagsResponse = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/tags");
-
-    const postsResponse = await client.query({
+    const { data: postsResponse } = await client.query({
       query: GET_POSTS_BY_TAGS,
       variables: {
+        tags,
         perPage: 2,
       }
     });
 
-    // const users = await usersResponse.json();
-    // const tags = await tagsResponse.json();
+    const { data: highlightResponse } = await client.query({
+      query: GET_POSTS_BY_CATEGORY,
+      variables: {
+        categoryName: "Highlighted",
+        perPage: 3,
+      }
+    });
+
+    const { data: featuredResponse } = await client.query({
+      query: GET_POSTS_BY_CATEGORY,
+      variables: {
+        categoryName: "Featured",
+        perPage: 3,
+      }
+    });
+
+    const { data: tagsResponse } = await client.query({
+      query: GET_TAGS,
+    });
+
+    let tagsD: ITagItem[] = [];
+
+    if(tagsResponse.tags.nodes) {
+      tagsD = tagsResponse.tags.nodes.map((tag: any, it: number) => ({
+        id: it,
+        selectStatus: tags ? tags.toLowerCase().includes(tag.name.toLowerCase()) : false,
+        title: tag.name,
+      }));
+    }
 
     return {
       props: {
         // authorsData: users,
-        postsData: postsResponse.data.posts.nodes,
-        // tagsData: tags.map((tag: any) => ({
-        //   id: tag.id,
-        //   selectStatus: false,
-        //   title: tag.name
-        // })),
-        // heroItems: heroData,
-        // highlightItems: highlightData,
+        postsData: postsResponse.posts.nodes,
+        tagsData: tagsD,
+        heroItems: featuredResponse.posts.nodes,
+        highlightItems: highlightResponse.posts.nodes,
       }
     };
   } catch (error) {
     return { notFound: true };
   }
-
-  // const heroItemsResponse = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/tags");
-  // const heroData = await heroItemsResponse.json();
-
-  // const highlightItemsResponse = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/tags");
-  // const highlightData = await highlightItemsResponse.json();
 };
 
 type Props = {
   authorsData: IAuthorItem[]
   postsData: IPostItem[]
   tagsData: ITagItem[]
-  // heroItems: IPostItem[]
-  // highlightItems: IPostItem[]
+  heroItems: IPostItem[]
+  highlightItems: IPostItem[]
 }
 
 const Blog: NextPage<Props> = ({
   // authorsData,
   postsData,
-  // tagsData,
-  // heroItems,
-  // highlightItems,
+  tagsData,
+  heroItems,
+  highlightItems,
 }: Props) => {
   const router = useRouter();
 
   const [posts, setPosts] = useState<IPostItem[]>(postsData);
-  // const [tags, setTags] = useState<ITagItem[]>(tagsData);
-  const [activeTags, setActiveTags] = useState<ITagItem[]>([]);
+  const [tags, setTags] = useState<ITagItem[]>(tagsData);
   // const [authors, setAuthors] = useState<IAuthorItem[]>(authorsData);
 
-  // const fetchPostsByTags = async () => {
-  //   const postsResponse = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/posts");
-  //   const posts = await postsResponse.json();
-  //   router.push(`/blog?tags=${activeTags}`, undefined, { shallow: true });
-  //   setPosts(posts);
-  // };
+  const fetchPostsByTags = async (updatedTags: ITagItem[]) => {
+    setTags(updatedTags);
 
-  // useEffect(() => {
-  //   const activeTags = tags.filter((tag: ITagItem) => (tag.selectStatus));
+    const activeTags = updatedTags.filter((tag: ITagItem) => (tag.selectStatus));
+    const tagsQuery = activeTags.map((tag: ITagItem) => tag.title.toLocaleLowerCase()).join(",");
 
-  //   setActiveTags(activeTags);
-  // }, [tagsData]);
+    const { data: postsResponse } = await client.query({
+      query: GET_POSTS_BY_TAGS,
+      variables: {
+        tags: tagsQuery,
+        perPage: 2,
+      }
+    });
 
-  // useEffect(() => {
-  //   fetchPostsByTags();
-  // }, [activeTags]);
+    const queryString = tagsQuery.length > 0 ? `/blog?tags=${tagsQuery}` : "/blog";
+
+    router.push(queryString, undefined, { shallow: true });
+    setPosts(postsResponse.posts.nodes);
+  };
+
+  // console.log("process.env: ", process.env);
+  // console.log("tags: ", tags);
 
   return (
     <>
@@ -116,17 +132,17 @@ const Blog: NextPage<Props> = ({
             mb={ 3 }
           >Blog</Box>
 
-          {/* { heroItems && heroItems.length > 0 && (
+          { heroItems && heroItems.length > 0 && (
             <Box mb={ 5 }>
               <HeroSection data={ heroItems }/>
             </Box>
           ) }
 
-          { highlightItems.length > 0 && highlightItems && (
+          { highlightItems && highlightItems.length > 0 && (
             <Box mb={ 5 } mr={ { xs: -2, sm: -3, md: 0 } }>
               <HighlightsSection data={ highlightItems }/>
             </Box>
-          ) } */}
+          ) }
 
           <section className={ st["posts-wrapp"] }>
             { postsData && postsData.length > 0 && (
@@ -151,7 +167,7 @@ const Blog: NextPage<Props> = ({
               </Box>
             ) }
 
-            {/* { tags.length > 0 && (
+            { tags.length > 0 && (
               <Box
                 className={ st.tags }
                 component="section"
@@ -161,10 +177,10 @@ const Blog: NextPage<Props> = ({
                   title="Tags"
                   type="active"
                   tags={ tags }
-                  setActiveTags={ setTags }
+                  setActiveTags={ fetchPostsByTags }
                 />
               </Box>
-            ) } */}
+            ) }
 
             {/* { authors.length > 0 && (
               <Box

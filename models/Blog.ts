@@ -3,39 +3,9 @@ import { ISocials } from "@models";
 // запрос за постами
 export interface IPostItem {
   postId: number
-  // likes: number // количество лайков в посте
+  likes: number // количество лайков в посте
   author: {
-    node: {
-      mediaItems: {
-        nodes: {
-          mediaDetails: {
-            sizes: [
-              {
-                sourceUrl: string
-                name: "medium"
-                height: "136"
-              },
-              {
-                sourceUrl: string
-                name: "large"
-                height: "464"
-              },
-              {
-                sourceUrl: string
-                name: "thumbnail"
-                height: "150"
-              },
-              {
-                sourceUrl: string
-                name: "medium_large"
-                height: "348"
-              }
-            ]
-          }
-        }[]
-      },
-      name: string
-    }
+    node: IAuthorItem
   }
   dateGmt: string
   readTime: {
@@ -87,16 +57,45 @@ export interface ITagItem {
 
 // запрос за авторами
 export interface IAuthorItem {
-  id: number
   name: string
-  avatar_urls: {
-    "24": string
-    "48": string
-    "96": string
+  mediaItems: {
+    nodes: {
+      mediaDetails: {
+        sizes: [
+          {
+            sourceUrl: string
+            name: "medium"
+            height: "136"
+          },
+          {
+            sourceUrl: string
+            name: "large"
+            height: "464"
+          },
+          {
+            sourceUrl: string
+            name: "thumbnail"
+            height: "150"
+          },
+          {
+            sourceUrl: string
+            name: "medium_large"
+            height: "348"
+          }
+        ]
+      }
+    }[]
   }
-  posts: IPostItem[] // посты автора
+  posts: {
+    nodes: IPostItem[]
+  }
   slug: string
-  description: string // био. автора
-  socials: ISocials // соц. сети автора
-  tags: ITagItem[] // список уникальных тегов к постам
+  description: string
+  authorSocialLinks: {
+    facebookUrl: string | null
+    instagramUrl: string | null
+    linkedinUrl: string | null
+    redditUrl: string | null
+    twitterUrl: string | null
+  }
 }

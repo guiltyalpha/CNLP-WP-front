@@ -25,7 +25,7 @@ export const AuthorsSection = ({
       >Authors</Box>
 
       <section className={ st.wrapper }>
-        { authors.length > 0 && authors.map((item: IAuthorItem) => (
+        {/* { authors.length > 0 && authors.map((item: IAuthorItem) => (
           <Link
             href={ `authors/${ item.id }` }
             key={ item.id }
@@ -48,16 +48,16 @@ export const AuthorsSection = ({
 
               { item.name && <p className={ classnames(st["author-text"], "c-font-16-22 c-fw-500 c-font-color") }>{ item.name }</p> }
 
-              {/* { item.articles.length > 0 && (
+              { item.articles.length > 0 && (
                 <Box
                   className="c-font-14-20 c-font-color-10"
                   component="p"
                   ml="auto"
                 >{ item.articles.length } articles</Box>
-              ) } */}
+              ) }
             </a>
           </Link>
-        ) )}
+        ) )} */}
 
         <footer>
           <Link href="/authors">

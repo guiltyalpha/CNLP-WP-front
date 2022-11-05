@@ -39,7 +39,7 @@ export const HighlightsSection = ({
             <div className={ st.list }>
               <SplideTrack>
                 { data.map((data: IPostItem) => (
-                  <SplideSlide key={ data.id }>
+                  <SplideSlide key={ data.postId }>
                     <Item data={ data } />
                   </SplideSlide>
                 ))}
@@ -73,7 +73,7 @@ export const HighlightsSection = ({
         mx={ { xs: 0, sm: 0 } }
       >
         { data.length > 0 && data.map(( item: IPostItem) => (
-          <Item key={ item.id } data={ item } />
+          <Item key={ item.postId } data={ item } />
         )) }
       </Box>
     </>

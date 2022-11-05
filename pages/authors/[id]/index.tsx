@@ -22,7 +22,7 @@ export async function getStaticPaths() {
   const users = await res.json();
 
   return {
-    paths: users.map((user: IAuthorItem) => ({ params: { id: user.id.toString() } })),
+    paths: users.map((user: IAuthorItem) => ({ params: { id: user.slug.toString() } })),
     fallback: false,
   };
 }

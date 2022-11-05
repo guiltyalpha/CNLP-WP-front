@@ -4,10 +4,12 @@ import type { NextPage } from "next";
 import Head from "next/head";
 import { DateTime } from "luxon";
 
+import { client } from "@utils";
 import {
   IAuthorItem,
   IPostItem,
 } from "@models";
+import { GET_POSTS_SLUGS, GET_POST_BY_SLUG } from "@queries";
 
 import {
   TagsSection,
@@ -22,30 +24,29 @@ import {
 import st from "@styles/pages/blog/article.module.css";
 
 export async function getStaticPaths() {
-  const res = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/posts");
-  const posts = await res.json();
+  const { data } = await client.query({
+    query: GET_POSTS_SLUGS,
+  });
 
   return {
-    paths: posts.map((post: IAuthorItem) => ({ params: { id: post.id.toString() } })),
+    paths: data.posts.nodes.map((post: IPostItem) => ({ params: { slug: post.slug } })),
     fallback: false,
   };
 }
 
 export const getStaticProps = async ({ params }: any) => {
-  const postResponse = await fetch(`http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/posts/${ params.id }`);
-  const postData = await postResponse.json();
-
-  const postsResponse = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/posts");
-  const postsData = await postsResponse.json();
-
-  const response = await fetch(`http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/users/${ postData.author }`);
-  const userData = await response.json();
+  const { data } = await client.query({
+    query: GET_POST_BY_SLUG,
+    variables: {
+      slug: params.slug,
+    }
+  });
 
   return {
     props: {
-      post: postData,
-      author: userData,
-      posts: postsData,
+      post: data.postBy,
+      // author: userData,
+      // posts: postsData,
     },
   };
 };
@@ -61,6 +62,8 @@ const Article: NextPage<Props> = ({
   author,
   posts,
 }: Props) => {
+  console.log(post);
+
   return (
     <>
       <Head>
@@ -78,21 +81,25 @@ const Article: NextPage<Props> = ({
           className={ st.header }
           mb={ { xs: 3 } }
         >
-          <Box
-            className={ classnames( st["header-like"] ) }
-            mr={ { xs: 1, sm: 0 } }
-          >
-            <Like
-              id="2"
-              likes={ post.likes }
-            />
-          </Box>
+          { post.likes && (
+            <Box
+              className={ classnames( st["header-like"] ) }
+              mr={ { xs: 1, sm: 0 } }
+            >
+              <Like
+                id="2"
+                likes={ post.likes }
+              />
+            </Box>
+          ) }
 
-          <Box
-            className={ classnames( st.decor, st["decor-first"], "c-font-24-24 c-font-color-11") }
-            component="span"
-            mx={ 1 }
-          ></Box>
+          { post.likes && (
+            <Box
+              className={ classnames( st.decor, st["decor-first"], "c-font-24-24 c-font-color-11") }
+              component="span"
+              mx={ 1 }
+            ></Box>
+          ) }
 
           <Box
             className={ classnames( st["header-share"] ) }
@@ -102,51 +109,28 @@ const Article: NextPage<Props> = ({
           </Box>
 
           <Box className={ st["header-inf"]}>
-            { post.date && (
-              <p className="c-sm-font-16-22 c-font-color">{ DateTime.fromISO(`${ post.date }`).toUTC().toFormat("MMM dd, y") }</p>
+            { post.dateGmt && (
+              <p className="c-sm-font-16-22 c-font-color">{ DateTime.fromISO(`${ post.dateGmt }`).toUTC().toFormat("MMM dd, y") }</p>
             ) }
 
-            <Box
-              className={ classnames(st.decor, "c-font-24-24 c-font-color-11") }
-              component="span"
-              mx={ 1 }
-            ></Box>
+            { post.dateGmt && post.readTime.readingTime && (
+              <Box
+                className={ classnames(st.decor, "c-font-24-24 c-font-color-11") }
+                component="span"
+                mx={ 1 }
+              ></Box>
+            ) }
 
-            { post.timeToRead && (
-              <p className="c-sm-font-16-22 c-font-color">Read { post.timeToRead } min.</p>
+            { post.readTime.readingTime && (
+              <p className="c-sm-font-16-22 c-font-color">Read { post.readTime.readingTime } min.</p>
             ) }
           </Box>
         </Box>
 
         <Box
-          className={ st.author }
-          mb={ { xs: 5, sm: 0, md: 5 } }
-        >
-          { author && (
-            <AuthorSection
-              author={ author }
-              type="links"
-            />
-          ) }
-        </Box>
-
-        <Box
-          className={ classnames(st.tags) }
-          mb={ { xs: 5, md: 0 } }
-        >
-          { post.tags.length > 0 && (
-            <TagsSection
-              title="Article tags"
-              type="show"
-              tags={ post.tags }
-            />
-          ) }
-        </Box>
-
-        <Box
-          className={ st.content }
+          className={ classnames(st.content, "c-font-color") }
           mb={ { xs: 3 } }
-          dangerouslySetInnerHTML={ { __html: post.content.rendered } }
+          dangerouslySetInnerHTML={ { __html: post.content } }
         />
 
         <Box
@@ -165,11 +149,13 @@ const Article: NextPage<Props> = ({
             </Box>
           ) }
 
-          <Box
-            className={ classnames( st.decor, st["decor-first"], "c-font-24-24 c-font-color-11") }
-            component="span"
-            mx={ 1 }
-          ></Box>
+          { post.likes && (
+            <Box
+              className={ classnames( st.decor, st["decor-first"], "c-font-24-24 c-font-color-11") }
+              component="span"
+              mx={ 1 }
+            ></Box>
+          ) }
 
           <Box
             className={ classnames( st["footer-share"] ) }
@@ -181,7 +167,7 @@ const Article: NextPage<Props> = ({
 
         <Box
           className={ st["footer-btns"] }
-          mb={ { xs: 5 } }
+          mb={ { xs: 3, sm: 5 } }
         >
           <Button
             className={ st.button }
@@ -208,17 +194,41 @@ const Article: NextPage<Props> = ({
           </Button>
         </Box>
 
-        <Box
-          className={ st.posts }
-          mb={ { sm: 5, md: 0 } }
-        >
+        <Box className={ st.posts }>
           <Box
             className={ classnames(st.suggest, "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color") }
             component="h3"
             mb={ 3 }
           >Suggested articles</Box>
 
-          <PostsSection data={ posts }/>
+          {/* <PostsSection data={ posts }/> */}
+        </Box>
+
+        <Box className={ st.right }>
+          <Box
+            className={ st.author }
+            mb={ { xs: 5, sm: 5 } }
+          >
+            { post.author.node && (
+              <AuthorSection
+                author={ post.author.node }
+                type="links"
+              />
+            ) }
+          </Box>
+
+          <Box
+            className={ classnames(st.tags) }
+            mb={ { xs: 5, md: 0 } }
+          >
+            { post.tags.nodes && post.tags.nodes.length > 0 && (
+              <TagsSection
+                title="Article tags"
+                type="show"
+                tags={ post.tags.nodes.map((tag, it) => ({ id: it, title: tag.name, selectStatus: false })) }
+              />
+            ) }
+          </Box>
         </Box>
       </Box>
     </>

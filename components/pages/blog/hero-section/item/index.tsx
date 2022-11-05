@@ -17,28 +17,19 @@ import st from "./item.module.css";
 export const Item = ({
   data,
 }: Props) => {
-  // TODO update here
-  // need author:
-  // image
-  // name
-
-  // need post:
-  // image
-  // likes
-  // time to read
-  // has video
-
   return (
-    <Link href={ `blog/${ data.id }` }>
+    <Link href={ `blog/${ data.slug }` }>
       <a className={ st.wrapper }>
-        <div className={ st.like }>
-          <Like
-            id="2"
-            likes={ data.likes }
-          />
-        </div>
+        { data.likes && (
+          <div className={ st.like }>
+            <Like
+              id="2"
+              likes={ data.likes }
+            />
+          </div>
+        ) }
 
-        { data.hasVideo && (
+        { data.hasVideo.hasVideo && (
           <div className={ st.video }>
             <Icon
               name="video"
@@ -47,18 +38,18 @@ export const Item = ({
           </div>
         ) }
 
-        {/* { data.image && (
+        { data.featuredImage?.node?.mediaDetails?.sizes[1] && (
           <div className={ st.image }>
             <Image
-              src={ data.image }
-              alt={ data.title.rendered }
+              src={ data.featuredImage.node.mediaDetails.sizes[1].sourceUrl }
+              alt={ data.title }
               objectFit="cover"
               layout="fill"
               placeholder="empty"
               priority={ false }
             />
           </div>
-        ) } */}
+        ) }
 
         <section className={ st.content }>
           <Box
@@ -66,36 +57,38 @@ export const Item = ({
             className={ classnames(st.header, "c-font-color-10") }
             mb={ { xs: .5, md: 0 } }
           >
-            { data.date && (
-              <p className="c-font-12-16 c-sm-font-14-20">{ DateTime.fromISO(`${ data.date }`).toUTC().toFormat("MMM dd, y") }</p>
+            { data.dateGmt && (
+              <p className="c-font-12-16 c-sm-font-14-20">{ DateTime.fromISO(`${ data.dateGmt }`).toUTC().toFormat("MMM dd, y") }</p>
             ) }
 
-            { data.timeToRead && (
+            { data.readTime.readingTime && (
               <Box
                 className="c-font-12-16"
                 ml="auto"
-              >Read { data.timeToRead } min.</Box>
+              >Read { data.readTime.readingTime } min.</Box>
             ) }
           </Box>
 
           <div className={ st.author }>
-            {/* <Box
+            <Box
               className={ st["author-image"] }
               mr={ 1.5 }
             >
-              <Image
-                src={ data.author.image["48"] }
-                alt={ data.author.name }
-                objectFit="cover"
-                width="48"
-                height="48"
-                placeholder="empty"
-                priority={ false}
-              />
-            </Box> */}
+              { data.author.node.mediaItems.nodes[0].mediaDetails.sizes[3] && (
+                <Image
+                  src={ data.author.node.mediaItems.nodes[0].mediaDetails.sizes[3].sourceUrl }
+                  alt={ data.author.node.name }
+                  objectFit="cover"
+                  width="48"
+                  height="48"
+                  placeholder="empty"
+                  priority={ false}
+                />
+              ) }
+            </Box>
 
-            { data.author.name && (
-              <p className={ classnames(st["author-text"], "c-font-20-24 c-fw-500 c-font-color") }>{ data.author.name }</p>
+            { data.author.node.name && (
+              <p className={ classnames(st["author-text"], "c-font-20-24 c-fw-500 c-font-color") }>{ data.author.node.name }</p>
             ) }
           </div>
 
@@ -103,31 +96,31 @@ export const Item = ({
             className={ st.info }
             mb={ { xs: 2, md: 0 } }
           >
-            { data.title.rendered && (
+            { data.title && (
               <Box
                 component="h2"
                 className={ classnames( st.title, "c-font-20-24 c-md-font-32-38 c-fw-500 c-font-color") }
                 mb={ { xs: .5, md: 1.5 } }
-              >{ data.title.rendered }</Box>
+              >{ data.title }</Box>
             ) }
 
-            { data.excerpt.rendered && (
+            { data.excerpt && (
               <Box
                 className={ classnames(st.text, "c-font-14-20 c-md-font-16-22 c-font-color") }
                 mb={ 2 }
-                dangerouslySetInnerHTML={ { __html: data.excerpt.rendered } }
+                dangerouslySetInnerHTML={ { __html: data.excerpt } }
               />
             ) }
           </Box>
 
-          {/* { data.tags.length > 0 && (
+          { data.tags.nodes.length > 0 && (
             <Box
               className={ st.footer }
               mt={ { xs: "auto", md: 0 } }
             >
-              <LabelsGroup labels={ data.tags } type="slice"/>
+              <LabelsGroup labels={ data.tags.nodes.map(tag => tag.name ) } type="slice"/>
             </Box>
-          ) } */}
+          ) }
         </section>
       </a>
     </Link>

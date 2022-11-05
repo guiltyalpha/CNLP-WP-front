@@ -17,29 +17,20 @@ type Props = {
 export const Item = ({
   data,
 }: Props) => {
-  // TODO update here
-  // need author:
-  // image
-  // name
-
-  // need post:
-  // image
-  // likes
-  // time to read
-  // has video
-
   return (
-    <Link href={ `/blog/${ data.id }` }>
+    <Link href={ `/blog/${ data.slug }` }>
       <a className={ st.wrapper }>
         <div className={ st.image }>
-          <div className={ st.like }>
-            <Like
-              id="2"
-              likes={ 5 }
-            />
-          </div>
+          { data.likes && (
+            <div className={ st.like }>
+              <Like
+                id="2"
+                likes={ 5 }
+              />
+            </div>
+          ) }
 
-          { data.hasVideo && (
+          { data.hasVideo.hasVideo && (
             <div className={ st.video }>
               <Icon
                 name="video"
@@ -48,32 +39,36 @@ export const Item = ({
             </div>
           ) }
 
-          {/* <Image
-            src={ data.image }
-            alt={ data.title.rendered }
-            objectFit="cover"
-            layout="fill"
-            placeholder="empty"
-            priority={ false }
-          /> */}
+          { data.featuredImage?.node?.mediaDetails?.sizes[1] && (
+            <Image
+              src={ data.featuredImage.node.mediaDetails.sizes[1].sourceUrl }
+              alt={ data.title }
+              objectFit="cover"
+              layout="fill"
+              placeholder="empty"
+              priority={ false }
+            />
+          ) }
 
           <div className={ st.author }>
-            {/* <Box
-              className={ st["author-image"] }
-              mr={ 1 }
-            >
-              <Image
-                src={ data.author.image["24"] }
-                alt={ data.author.name }
-                objectFit="cover"
-                width="24"
-                height="24"
-                placeholder="empty"
-                priority={ false}
-              />
-            </Box> */}
+            { data.author.node?.mediaItems.nodes[0].mediaDetails.sizes[3] && (
+              <Box
+                className={ st["author-image"] }
+                mr={ 1 }
+              >
+                <Image
+                  src={ data.author.node?.mediaItems.nodes[0].mediaDetails.sizes[3].sourceUrl }
+                  alt={ data.author.node?.name }
+                  objectFit="cover"
+                  width="24"
+                  height="24"
+                  placeholder="empty"
+                  priority={ false}
+                />
+              </Box>
+            ) }
 
-            { data.author.name && <p className={ classnames(st["author-text"], "c-font-14-17 c-fw-500 c-font-color") }>{ data.author.name }</p> }
+            { data.author.node.name && <p className={ classnames(st["author-text"], "c-font-14-17 c-fw-500 c-font-color") }>{ data.author.node.name }</p> }
           </div>
         </div>
 
@@ -82,39 +77,42 @@ export const Item = ({
             className={ classnames(st.header, "c-font-color-10") }
             mb={ .5 }
           >
-            { data.date  && (
-              <p className="c-font-12-16">{ DateTime.fromISO(`${ data.date }`).toUTC().toFormat("MMM dd, y") }</p>
+            { data.dateGmt && (
+              <p className="c-font-12-16">{ DateTime.fromISO(`${ data.dateGmt }`).toUTC().toFormat("MMM dd, y") }</p>
             ) }
 
-            { data.timeToRead && (
+            { data.readTime.readingTime && (
               <Box
                 className="c-font-12-16"
                 ml="auto"
-              >Read { data.timeToRead } min.</Box>
+              >Read { data.readTime.readingTime } min.</Box>
             ) }
           </Box>
 
-          { data.title.rendered && (
+          { data.title && (
             <Box
               component="p"
               className={ classnames(st.title, "c-font-20-24 c-font-color c-fw-500") }
               mb={ .5 }
-            >{ data.title.rendered }</Box>
+            >{ data.title }</Box>
           ) }
 
-          { data.excerpt.rendered && (
+          { data.excerpt && (
             <Box
               className={ classnames(st.text, "c-font-14-20 c-font-color") }
               mb={ 2 }
-              dangerouslySetInnerHTML={ { __html: data.excerpt.rendered } }
+              dangerouslySetInnerHTML={ { __html: data.excerpt } }
             />
           ) }
 
-          {/* { data.tags.length > 0 && (
-            <Box mt="auto">
-              <LabelsGroup labels={ data.tags }/>
+          { data.tags.nodes.length > 0 && (
+            <Box
+              className={ st.footer }
+              mt={ { xs: "auto", md: 0 } }
+            >
+              <LabelsGroup labels={ data.tags.nodes.map(tag => tag.name ) } type="slice"/>
             </Box>
-          ) } */}
+          ) }
         </div>
       </a>
     </Link>

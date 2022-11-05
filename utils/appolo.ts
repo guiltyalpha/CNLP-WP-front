@@ -1,6 +1,15 @@
-import { ApolloClient, InMemoryCache } from "@apollo/client";
+import { ApolloClient, InMemoryCache, createHttpLink } from "@apollo/client";
+
+const cache = new InMemoryCache({
+  resultCaching: false,
+});
+
+const link = createHttpLink({
+  uri: `${ process.env.NEXT_PUBLIC_BLOG_HOST }/graphql`,
+});
 
 export const client = new ApolloClient({
-  uri: "https://cnlp-blog-dev.mocstage.com/graphql",
-  cache: new InMemoryCache()
+  connectToDevTools: true,
+  link,
+  cache,
 });

@@ -17,27 +17,18 @@ type Props = {
 export const Item = ({
   data,
 }: Props) => {
-  // TODO update here
-  // need author:
-  // image
-  // name
-
-  // need post:
-  // image
-  // likes
-  // time to read
-  // has video
-
   return (
     <Link href={ `/blog/${ data.slug }` }>
       <a className={ st.wrapper }>
         <div className={ st.image }>
-          <div className={ classnames(st.like, st.icon, st["like-desctop"]) }>
-            <Like
-              id="2"
-              likes={ 5 }
-            />
-          </div>
+          { data.likes && (
+            <div className={ classnames(st.like, st.icon, st["like-desctop"]) }>
+              <Like
+                id="2"
+                likes={ data.likes }
+              />
+            </div>
+          ) }
 
           { data.hasVideo.hasVideo && (
             <div className={ classnames(st.video, st.icon, st["video-desctop"])  }>
@@ -115,12 +106,14 @@ export const Item = ({
                 </div>
               ) }
 
-              <div className={ classnames(st.like, st["like-mobile"]) }>
-                <Like
-                  id="2"
-                  likes={ 5 }
-                />
-              </div>
+              { data.likes && (
+                <div className={ classnames(st.like, st["like-mobile"]) }>
+                  <Like
+                    id="2"
+                    likes={ data.likes }
+                  />
+                </div>
+              ) }
             </div>
           </Box>
 

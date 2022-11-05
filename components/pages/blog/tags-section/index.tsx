@@ -10,7 +10,7 @@ type Props = {
   tags: ITagItem[]
   type: "show" | "active"
   title: string
-  setActiveTags?: React.Dispatch<React.SetStateAction<ITagItem[]>>
+  setActiveTags?: (updatedTags: ITagItem[]) => Promise<void>
 }
 
 export const TagsSection = ({
@@ -19,7 +19,7 @@ export const TagsSection = ({
   title,
   setActiveTags,
 }: Props) => {
-  const [showAll, setShowAll] = useState<boolean>(true);
+  const [showAll, setShowAll] = useState<boolean>(!(tags.find((tag: ITagItem) => tag.selectStatus)));
 
   const handleStatus = (item: ITagItem | null) => {
     if(item === null) {

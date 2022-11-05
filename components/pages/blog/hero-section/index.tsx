@@ -53,7 +53,7 @@ export const HeroSection = ({
           <div className={ st.list }>
             <SplideTrack>
               { data.map((item) => (
-                <SplideSlide key={ item.id }>
+                <SplideSlide key={ item.postId }>
                   <Item data={ item } />
                 </SplideSlide>
               ))}

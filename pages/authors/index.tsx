@@ -52,14 +52,14 @@ const Authors: NextPage<Props> = ({
                 columnsCountBreakPoints={ { 350: 1, 750: 2, 900: 3 } }
               >
                 <Masonry gutter="12px">
-                  { authors.map((author: IAuthorItem) => (
+                  {/* { authors.map((author: IAuthorItem) => (
                     <div className={ st.item } key={ author.id }>
                       <AuthorSection
                         author={ author }
                         type="links"
                       />
                     </div>
-                  )) }
+                  )) } */}
                 </Masonry>
               </ResponsiveMasonry>
             </section>

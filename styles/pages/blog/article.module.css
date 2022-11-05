@@ -52,14 +52,14 @@
   flex: 1;
   width: 100%;
   padding: 0 16px;
-  display: grid;
+  display: inline-grid;
+  align-items: center;
   grid-template-areas:
     "header"
     "content"
     "footer-nav"
-    "tags"
     "footer-btns"
-    "author"
+    "right"
     "posts";
 }
 
@@ -93,6 +93,15 @@
   display: none;
 }
 
+.right {
+  grid-area: right;
+  display: grid;
+  grid-template-areas:
+    "author"
+    "tags";
+  align-items: flex-start;
+}
+
 @media (min-width: 360px) {
   .button {
     min-width: 147px;
@@ -109,9 +118,8 @@
       "header header"
       "content content"
       "footer-nav footer-btns"
-      "posts posts"
-      "tags tags"
-      "author author";
+      "right right"
+      "posts posts";
   }
 
   .decor-first {
@@ -145,16 +153,19 @@
   .container {
     column-gap: 30px;
     grid-template-areas:
-      "header header author"
-      "content content tags"
-      "footer-nav footer-btns ."
-      "posts posts .";
+      "header header right"
+      "content content right"
+      "footer-nav footer-btns right"
+      "posts posts right";
     grid-template-columns: 1fr 1fr 350px;
-    align-items: flex-start;
   }
 
   .header {
     align-items: flex-start;
+  }
+
+  .right {
+    align-self: flex-start;
   }
 }
 

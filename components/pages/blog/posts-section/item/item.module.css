@@ -172,6 +172,7 @@
     left: initial;
     width: 256px;
     aspect-ratio: 1.6 / 1;
+    background-color: var(--loyalty-cards-background-color);
     border-radius: 16px;
   }
 
