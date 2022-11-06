@@ -4,11 +4,9 @@ import { Box } from "@mui/material";
 import type { NextPage } from "next";
 import Head from "next/head";
 
-import {
-  IAuthorItem,
-  IPostItem
-} from "@models";
-
+import { client } from "@utils";
+import { GET_AUTHORS, GET_AUTHOR_BY_SLUG } from "@queries";
+import { IAuthorItem } from "@models";
 import {
   AuthorSection,
   PostsSection,
@@ -18,38 +16,37 @@ import {
 import st from "@styles/pages/authors/author.module.css";
 
 export async function getStaticPaths() {
-  const res = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/users");
-  const users = await res.json();
+  const { data } = await client.query({
+    query: GET_AUTHORS,
+  });
 
   return {
-    paths: users.map((user: IAuthorItem) => ({ params: { id: user.slug.toString() } })),
+    paths: data.users.nodes.map((user: IAuthorItem) => ({ params: { slug: user.slug } })),
     fallback: false,
   };
 }
 
 export const getStaticProps = async ({ params }: any) => {
-  const response = await fetch(`http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/users/${ params.id }`);
-  const authorData = await response.json();
-
-  const postsResponse = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/posts");
-  const postsData = await postsResponse.json();
+  const { data } = await client.query({
+    query: GET_AUTHOR_BY_SLUG,
+    variables: {
+      id: params.slug,
+    }
+  });
 
   return {
     props: {
-      author: authorData,
-      posts: postsData
+      author: data.user,
     },
   };
 };
 
 type Props = {
   author: IAuthorItem
-  posts: IPostItem[]
 }
 
 const Author: NextPage<Props> = ({
   author,
-  posts,
 }) => {
   return (
     <>
@@ -86,21 +83,23 @@ const Author: NextPage<Props> = ({
           ) }
         </Box>
 
-        <Box className={ st.footer }>
-          <PostsSection data={ posts }/>
+        { author.posts.nodes.length > 0 && (
+          <Box className={ st.footer }>
+            <PostsSection data={ author.posts.nodes }/>
 
-          <Box
-            component="footer"
-            className={ st["footer-more"] }
-            mt={ 3 }
-          >
-            <Button
-              style="secondary"
+            {/* <Box
+              component="footer"
+              className={ st["footer-more"] }
+              mt={ 3 }
             >
-              Show next 10
-            </Button>
+              <Button
+                style="secondary"
+              >
+                Show next 10
+              </Button>
+            </Box> */}
           </Box>
-        </Box>
+        ) }
       </Box>
     </>
   );

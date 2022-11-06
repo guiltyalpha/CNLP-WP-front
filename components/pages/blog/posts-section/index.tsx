@@ -13,6 +13,8 @@ type Props = {
 export const PostsSection = ({
   data,
 }: Props) => {
+  console.log(data);
+
   return (
     <Box
       component="section"

@@ -51,13 +51,13 @@ export const Item = ({
           ) }
 
           <div className={ st.author }>
-            { data.author.node?.mediaItems.nodes[0].mediaDetails.sizes[3] && (
-              <Box
-                className={ st["author-image"] }
-                mr={ 1 }
-              >
+            <Box
+              className={ st["author-image"] }
+              mr={ 1 }
+            >
+              { data.author.node?.authorsImage?.authorImg?.uri && (
                 <Image
-                  src={ data.author.node?.mediaItems.nodes[0].mediaDetails.sizes[3].sourceUrl }
+                  src={ data.author.node?.authorsImage?.authorImg?.uri }
                   alt={ data.author.node?.name }
                   objectFit="cover"
                   width="24"
@@ -65,8 +65,8 @@ export const Item = ({
                   placeholder="empty"
                   priority={ false}
                 />
-              </Box>
-            ) }
+              ) }
+            </Box>
 
             { data.author.node.name && <p className={ classnames(st["author-text"], "c-font-14-17 c-fw-500 c-font-color") }>{ data.author.node.name }</p> }
           </div>

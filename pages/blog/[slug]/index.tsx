@@ -45,8 +45,6 @@ export const getStaticProps = async ({ params }: any) => {
   return {
     props: {
       post: data.postBy,
-      // author: userData,
-      // posts: postsData,
     },
   };
 };
@@ -62,8 +60,6 @@ const Article: NextPage<Props> = ({
   author,
   posts,
 }: Props) => {
-  console.log(post);
-
   return (
     <>
       <Head>

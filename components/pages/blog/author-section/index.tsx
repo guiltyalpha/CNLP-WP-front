@@ -27,15 +27,17 @@ export const AuthorSection = ({
           className={ st["author-image"] }
           mr={ 1.5 }
         >
-          <Image
-            src={ author?.mediaItems?.nodes[0]?.mediaDetails?.sizes[2]?.sourceUrl }
-            alt={ author.name }
-            objectFit="cover"
-            width="80"
-            height="80"
-            placeholder="empty"
-            priority={ false}
-          />
+          { author.authorsImage?.authorImg?.uri && (
+            <Image
+              src={ author.authorsImage.authorImg.uri }
+              alt={ author.name }
+              objectFit="cover"
+              width="80"
+              height="80"
+              placeholder="empty"
+              priority={ false}
+            />
+          ) }
         </Box>
 
 
@@ -56,28 +58,32 @@ export const AuthorSection = ({
         </section>
       </header>
 
-      { author.posts.nodes.length > 0 && type === "links" && (
-        <div className={ st.content }>
-          { author.posts.nodes.map((post: IPostItem) => (
-            <Box
-              className="c-font-14-20 c-font-color-10"
+      { author.posts?.nodes.length > 0 && type === "links" && (
+        <div className={ classnames({ [st.content]: author.posts.nodes.length > 3 }) }>
+          { author.posts?.nodes.map((post: IPostItem) => (
+            <Link
+              href={`/blog/${ post.slug }`}
               key={ post.postId }
-              mb={ 2 }
             >
-              <p className="c-font-14-20 c-font-color-10">{ DateTime.fromISO(`${ post.dateGmt }`).toUTC().toFormat("MMM dd, y") }</p>
+              <a className={ classnames(st.item, "c-font-14-20 c-font-color-10") }>
+                <p className="c-font-14-20 c-font-color-10">{ DateTime.fromISO(`${ post.dateGmt }`).toUTC().toFormat("MMM dd, y") }</p>
 
-              <p className="c-font-14-20 c-font-color">{ post.title }</p>
-            </Box>
+                <p className="c-font-14-20 c-font-color">{ post.title }</p>
+              </a>
+            </Link>
           )) }
         </div>
       ) }
 
-      { type === "links" && (
-        <footer>
+      { author.posts?.nodes.length > 3 &&  type === "links" && (
+        <Box
+          component="footer"
+          mt={ 2 }
+        >
           <Link href={`/authors/${ author.slug }`}>
             <a className={ classnames(st.link, "c-font-14-20 c-font-color-10") }>Other articles <Icon style={ { transform: "rotate(90deg)" } } name="arrow-straight" size="16"/></a>
           </Link>
-        </footer>
+        </Box>
       ) }
 
       { type === "info" && author.description && (

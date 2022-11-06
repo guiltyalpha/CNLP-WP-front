@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState  } from "react";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import type { NextPage } from "next";
@@ -6,9 +6,25 @@ import Head from "next/head";
 import { useRouter } from "next/router";
 
 import { client } from "@utils";
-import { GET_POSTS_BY_TAGS, GET_TAGS, GET_POSTS_BY_CATEGORY } from "@queries";
-import { ITagItem, IAuthorItem, IPostItem } from "@models";
-import { HeroSection, HighlightsSection, TagsSection, AuthorsSection, PostsSection, Button } from "@components";
+import {
+  GET_POSTS_BY_TAGS,
+  GET_TAGS, GET_POSTS_BY_CATEGORY,
+  GET_AUTHORS,
+} from "@queries";
+import {
+  ITagItem,
+  IAuthorItem,
+  IPostItem,
+} from "@models";
+import {
+  HeroSection,
+  HighlightsSection,
+  TagsSection,
+  AuthorsSection,
+  PostsSection,
+  Button,
+  Loader,
+} from "@components";
 
 import st from "@styles/pages/blog/blog.module.css";
 
@@ -45,6 +61,10 @@ export const getServerSideProps = async (context: any) => {
       query: GET_TAGS,
     });
 
+    const { data: authorsResponse } = await client.query({
+      query: GET_AUTHORS,
+    });
+
     let tagsD: ITagItem[] = [];
 
     if(tagsResponse.tags.nodes) {
@@ -57,7 +77,7 @@ export const getServerSideProps = async (context: any) => {
 
     return {
       props: {
-        // authorsData: users,
+        authorsData: authorsResponse.users.nodes,
         postsData: postsResponse.posts.nodes,
         tagsData: tagsD,
         heroItems: featuredResponse.posts.nodes,
@@ -78,20 +98,21 @@ type Props = {
 }
 
 const Blog: NextPage<Props> = ({
-  // authorsData,
+  authorsData,
   postsData,
   tagsData,
   heroItems,
   highlightItems,
 }: Props) => {
   const router = useRouter();
+  const [loaded, setLoaded] = useState(true);
 
   const [posts, setPosts] = useState<IPostItem[]>(postsData);
   const [tags, setTags] = useState<ITagItem[]>(tagsData);
-  // const [authors, setAuthors] = useState<IAuthorItem[]>(authorsData);
 
   const fetchPostsByTags = async (updatedTags: ITagItem[]) => {
     setTags(updatedTags);
+    setLoaded(false);
 
     const activeTags = updatedTags.filter((tag: ITagItem) => (tag.selectStatus));
     const tagsQuery = activeTags.map((tag: ITagItem) => tag.title.toLocaleLowerCase()).join(",");
@@ -108,9 +129,10 @@ const Blog: NextPage<Props> = ({
 
     router.push(queryString, undefined, { shallow: true });
     setPosts(postsResponse.posts.nodes);
+    setLoaded(true);
   };
 
-  // console.log("process.env: ", process.env);
+  console.log("process.env: ", process.env);
   // console.log("tags: ", tags);
 
   return (
@@ -151,7 +173,11 @@ const Blog: NextPage<Props> = ({
                 component="section"
                 mb={ { xs: 5, md: 0 } }
               >
-                <PostsSection data={ posts }/>
+                { !loaded ? (
+                  <Loader/>
+                ) : (
+                  <PostsSection data={ posts }/>
+                ) }
 
                 {/* <Box
                   component="footer"
@@ -182,14 +208,14 @@ const Blog: NextPage<Props> = ({
               </Box>
             ) }
 
-            {/* { authors.length > 0 && (
+            { authorsData.length > 0 && (
               <Box
                 className={ st.authors }
                 component="section"
               >
-                <AuthorsSection authors={ authors }/>
+                <AuthorsSection authors={ authorsData }/>
               </Box>
-            ) } */}
+            ) }
           </section>
         </Box>
       </section>

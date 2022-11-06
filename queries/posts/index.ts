@@ -33,17 +33,12 @@ export const GET_POSTS_BY_TAGS = gql`
         }
         author {
           node {
-            mediaItems {
-              nodes {
-                mediaDetails {
-                  sizes {
-                    sourceUrl
-                    name
-                  }
-                }
+            name
+            authorsImage {
+              authorImg {
+                uri
               }
             }
-            name
           }
         }
       }
@@ -84,17 +79,12 @@ export const GET_POSTS_BY_CATEGORY = gql`
         }
         author {
           node {
-            mediaItems {
-              nodes {
-                mediaDetails {
-                  sizes {
-                    sourceUrl
-                    name
-                  }
-                }
+            name
+            authorsImage {
+              authorImg {
+                uri
               }
             }
-            name
           }
         }
       }
@@ -107,16 +97,6 @@ export const GET_POSTS_SLUGS = gql`
     posts {
       nodes {
         slug
-      }
-    }
-  }
-`;
-
-export const GET_TAGS = gql`
-  query GET_TAGS {
-    tags {
-      nodes {
-        name
       }
     }
   }
@@ -150,14 +130,9 @@ export const GET_POST_BY_SLUG = gql`
               postId
             }
           }
-          mediaItems {
-            nodes {
-              mediaDetails {
-                sizes {
-                  name
-                  sourceUrl
-                }
-              }
+          authorsImage {
+            authorImg {
+              uri
             }
           }
           description

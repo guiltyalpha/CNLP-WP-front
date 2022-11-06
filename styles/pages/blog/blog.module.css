@@ -3,6 +3,8 @@
 }
 
 .posts {
+  min-height: 80px;
+  position: relative;
   grid-area: posts;
 }
 

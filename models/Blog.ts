@@ -57,34 +57,12 @@ export interface ITagItem {
 
 // запрос за авторами
 export interface IAuthorItem {
+  userId: number
   name: string
-  mediaItems: {
-    nodes: {
-      mediaDetails: {
-        sizes: [
-          {
-            sourceUrl: string
-            name: "medium"
-            height: "136"
-          },
-          {
-            sourceUrl: string
-            name: "large"
-            height: "464"
-          },
-          {
-            sourceUrl: string
-            name: "thumbnail"
-            height: "150"
-          },
-          {
-            sourceUrl: string
-            name: "medium_large"
-            height: "348"
-          }
-        ]
-      }
-    }[]
+  authorsImage: {
+    authorImg: {
+      uri: string | null
+    } | null
   }
   posts: {
     nodes: IPostItem[]

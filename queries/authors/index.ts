@@ -1,0 +1,80 @@
+import { gql } from "@apollo/client";
+
+export const GET_AUTHORS = gql`
+  query GET_AUTHORS {
+    users {
+      nodes {
+        authorsImage {
+          authorImg {
+            uri
+          }
+        }
+        name
+        slug
+        userId
+        posts {
+          nodes {
+            title
+            slug
+            dateGmt
+          }
+        }
+      }
+    }
+  }
+`;
+
+export const GET_AUTHOR_BY_SLUG = gql`
+  query GET_AUTHOR($id: ID = "") {
+    user(id: $id, idType: SLUG) {
+      authorsImage {
+        authorImg {
+          uri
+        }
+      }
+      name
+      posts {
+        nodes {
+          title
+          slug
+          tags {
+            nodes {
+              name
+            }
+          }
+          readTime {
+            readingTime
+          }
+          postId
+          hasVideo {
+            hasVideo
+          }
+          featuredImage {
+            node {
+              mediaDetails {
+                sizes {
+                  sourceUrl
+                  name
+                }
+              }
+            }
+          }
+          dateGmt
+          author {
+            node {
+              authorsImage {
+                authorImg {
+                  uri
+                }
+              }
+              name
+              slug
+            }
+          }
+          excerpt(format: RENDERED)
+        }
+      }
+      description
+    }
+  }
+`;

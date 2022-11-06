@@ -4,18 +4,21 @@ import type { NextPage } from "next";
 import Head from "next/head";
 import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
 
+import { client } from "@utils";
+import { GET_AUTHORS } from "@queries";
 import { IAuthorItem } from "@models";
 import { AuthorSection } from "@components";
 
 import st from "@styles/pages/authors/authors.module.css";
 
 export const getStaticProps = async () => {
-  const response = await fetch("http://cnlp-blog-dev.mocstage.com/wp-json/wp/v2/users");
-  const data = await response.json();
+  const { data: authorsResponse } = await client.query({
+    query: GET_AUTHORS,
+  });
 
   return {
     props: {
-      authors: data,
+      authors: authorsResponse.users.nodes,
     }
   };
 };
@@ -52,14 +55,14 @@ const Authors: NextPage<Props> = ({
                 columnsCountBreakPoints={ { 350: 1, 750: 2, 900: 3 } }
               >
                 <Masonry gutter="12px">
-                  {/* { authors.map((author: IAuthorItem) => (
-                    <div className={ st.item } key={ author.id }>
+                  { authors.map((author: IAuthorItem) => (
+                    <div className={ st.item } key={ author.userId }>
                       <AuthorSection
                         author={ author }
                         type="links"
                       />
                     </div>
-                  )) } */}
+                  )) }
                 </Masonry>
               </ResponsiveMasonry>
             </section>

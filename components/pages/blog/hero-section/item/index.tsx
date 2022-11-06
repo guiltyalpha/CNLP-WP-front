@@ -74,9 +74,9 @@ export const Item = ({
               className={ st["author-image"] }
               mr={ 1.5 }
             >
-              { data.author.node.mediaItems.nodes[0].mediaDetails.sizes[3] && (
+              { data.author.node?.authorsImage?.authorImg?.uri && (
                 <Image
-                  src={ data.author.node.mediaItems.nodes[0].mediaDetails.sizes[3].sourceUrl }
+                  src={ data.author.node.authorsImage.authorImg.uri }
                   alt={ data.author.node.name }
                   objectFit="cover"
                   width="48"

@@ -17,12 +17,24 @@
 .author-image {
   width: 80px;
   height: 80px;
+  background-color: #171c1c;
   border-radius: 50%;
   overflow: hidden;
 }
 
 .author-text {
   max-width: 50px;
+}
+
+.item {
+  margin-bottom: 16px;
+  display: block;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.item:last-child {
+  margin-bottom: 0;
 }
 
 .link {
