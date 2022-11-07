@@ -1,8 +1,11 @@
 // import { useEffect } from "react";
+import NProgress from "nprogress";
 import { ApolloProvider } from "@apollo/client";
 
 import Head from "next/head";
+import Router from "next/router";
 
+import "nprogress/nprogress.css";
 import "@styles/wp/common.css";
 import "@styles/wp/style.css";
 import "@styles/wp/theme.css";
@@ -74,6 +77,12 @@ const MyApp = ({
   //     // }
   //   }
   // }, []);
+
+
+  NProgress.configure( { showSpinner: false } );
+  Router.events.on( "routeChangeStart", () => NProgress.start() );
+  Router.events.on( "routeChangeComplete", () => NProgress.done() );
+  Router.events.on( "routeChangeError", () => NProgress.done() );
 
   return (
     <ApolloProvider client={ client }>
