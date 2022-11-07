@@ -105,6 +105,8 @@ export const GET_POSTS_SLUGS = gql`
 export const GET_POST_BY_SLUG = gql`
   query GET_POST_BY_SLUG($slug: String = "") {
     postBy(slug: $slug) {
+      slug
+      postId
       dateGmt
       hasVideo {
         hasVideo
@@ -124,10 +126,32 @@ export const GET_POST_BY_SLUG = gql`
           name
           posts {
             nodes {
-              title(format: RENDERED)
-              dateGmt
-              slug
               postId
+              dateGmt
+              hasVideo {
+                hasVideo
+              }
+              readTime {
+                readingTime
+              }
+              tags {
+                nodes {
+                  name
+                }
+              }
+              author {
+                node {
+                  name
+                  authorsImage {
+                    authorImg {
+                      uri
+                    }
+                  }
+                }
+              }
+              title(format: RENDERED)
+              excerpt(format: RENDERED)
+              slug
             }
           }
           authorsImage {

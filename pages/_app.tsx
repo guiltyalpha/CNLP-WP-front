@@ -32,7 +32,7 @@ import { MyAppProps } from "@models";
 import { App } from "@components";
 
 // import { LoggerService } from "@services";
-// import getConfig from "next/config";
+import getConfig from "next/config";
 
 const clientSideEmotionCache = createEmotionCache();
 
@@ -41,10 +41,10 @@ const MyApp = ({
   emotionCache = clientSideEmotionCache,
   pageProps
 }: MyAppProps) => {
-  // const { serverRuntimeConfig, publicRuntimeConfig } = getConfig();
-  // console.log("process.env: ", process.env);
-  // console.log("serverRuntimeConfig: ", serverRuntimeConfig);
-  // console.log("publicRuntimeConfig: ", publicRuntimeConfig);
+  const { serverRuntimeConfig, publicRuntimeConfig } = getConfig();
+  console.log("process: ", process);
+  console.log("serverRuntimeConfig: ", serverRuntimeConfig);
+  console.log("publicRuntimeConfig: ", publicRuntimeConfig);
 
   // useEffect(() => {
   //   if (process.env.NEXT_PUBLIC_ENVIRONMENT === "prod" || process.env.NEXT_PUBLIC_ENVIRONMENT === "stage") {
