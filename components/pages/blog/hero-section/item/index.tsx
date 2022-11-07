@@ -38,8 +38,8 @@ export const Item = ({
           </div>
         ) }
 
-        { data.featuredImage?.node?.mediaDetails?.sizes[1] && (
-          <div className={ st.image }>
+        <div className={ st.image }>
+          { data.featuredImage?.node?.mediaDetails?.sizes[1] ? (
             <Image
               src={ data.featuredImage.node.mediaDetails.sizes[1].sourceUrl }
               alt={ data.title }
@@ -48,8 +48,13 @@ export const Item = ({
               placeholder="empty"
               priority={ false }
             />
-          </div>
-        ) }
+          ) : (
+            <Icon
+              name="image-error"
+              size="80"
+            />
+          ) }
+        </div>
 
         <section className={ st.content }>
           <Box

@@ -26,7 +26,7 @@ export async function getStaticPaths() {
   };
 }
 
-export const getStaticProps = async ({ params }: any) => {
+export const getServerSideProps = async ({ params }: any) => {
   const { data } = await client.query({
     query: GET_AUTHOR_BY_SLUG,
     variables: {
@@ -38,7 +38,7 @@ export const getStaticProps = async ({ params }: any) => {
     props: {
       author: data.user,
     },
-    revalidate: 30,
+    revalidate: 1,
   };
 };
 

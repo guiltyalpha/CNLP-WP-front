@@ -11,7 +11,7 @@ import { AuthorSection } from "@components";
 
 import st from "@styles/pages/authors/authors.module.css";
 
-export const getStaticProps = async () => {
+export const getServerSideProps = async () => {
   const { data: authorsResponse } = await client.query({
     query: GET_AUTHORS,
   });
@@ -20,7 +20,7 @@ export const getStaticProps = async () => {
     props: {
       authors: authorsResponse.users.nodes,
     },
-    revalidate: 10,
+    revalidate: 1,
   };
 };
 

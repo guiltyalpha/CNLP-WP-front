@@ -7,8 +7,8 @@ const cache = new InMemoryCache({
 });
 
 const link = createHttpLink({
-  uri: `${ publicRuntimeConfig.NEXT_PUBLIC_BLOG_HOST }/graphql`,
-  // uri: "https://cnlp-blog-dev.mocstage.com/graphql",
+  // uri: `${ publicRuntimeConfig.NEXT_PUBLIC_BLOG_HOST }/graphql`,
+  uri: "https://cnlp-blog-dev.mocstage.com/graphql",
 });
 
 export const client = new ApolloClient({
