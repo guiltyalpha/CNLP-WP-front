@@ -11,10 +11,12 @@ const nextConfig = {
   publicRuntimeConfig: {
     NEXT_PUBLIC_BLOG_HOST: process.env.NEXT_PUBLIC_BLOG_HOST,
     NEXT_PUBLIC_BLOG_DOMEN: process.env.NEXT_PUBLIC_BLOG_DOMEN,
+    NEXT_PUBLIC_S3_BUCKET: process.env.NEXT_PUBLIC_S3_BUCKET,
   },
   env: {
     NEXT_PUBLIC_BLOG_HOST: process.env.NEXT_PUBLIC_BLOG_HOST,
     NEXT_PUBLIC_BLOG_DOMEN: process.env.NEXT_PUBLIC_BLOG_DOMEN,
+    NEXT_PUBLIC_S3_BUCKET: process.env.NEXT_PUBLIC_S3_BUCKET,
   },
   async headers() {
     return [
