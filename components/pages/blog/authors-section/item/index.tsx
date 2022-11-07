@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { IAuthorItem } from "@models";
+import { Icon } from "@components";
 
 import st from "./item.module.css";
 
@@ -21,7 +22,7 @@ export const Item = ({
           className={ st["author-image"] }
           mr={ 1.5 }
         >
-          { data.authorsImage.authorImg?.uri && (
+          { data.authorsImage.authorImg?.uri ? (
             <Image
               src={ data.authorsImage.authorImg?.uri }
               alt={ data.name }
@@ -30,6 +31,11 @@ export const Item = ({
               height="48"
               placeholder="empty"
               priority={ false}
+            />
+          ) : (
+            <Icon
+              name="image-error"
+              size="20"
             />
           ) }
         </Box>

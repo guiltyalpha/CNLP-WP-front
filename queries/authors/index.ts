@@ -14,6 +14,7 @@ export const GET_AUTHORS = gql`
         userId
         posts {
           nodes {
+            postId
             title
             slug
             dateGmt
