@@ -38,6 +38,7 @@ export const getStaticProps = async ({ params }: any) => {
     props: {
       author: data.user,
     },
+    revalidate: 30,
   };
 };
 

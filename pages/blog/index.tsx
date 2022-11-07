@@ -132,9 +132,6 @@ const Blog: NextPage<Props> = ({
     setLoaded(true);
   };
 
-  console.log("process.env: ", process.env);
-  // console.log("tags: ", tags);
-
   return (
     <>
       <Head>

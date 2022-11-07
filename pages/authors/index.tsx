@@ -19,7 +19,8 @@ export const getStaticProps = async () => {
   return {
     props: {
       authors: authorsResponse.users.nodes,
-    }
+    },
+    revalidate: 10,
   };
 };
 
