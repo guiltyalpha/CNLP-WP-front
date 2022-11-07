@@ -173,3 +173,7 @@ body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-body-
   height: 35px !important;
   transform: none !important;
 }
+
+#nprogress .bar {
+  background-color: var(--scrollbar-background-color);
+}
