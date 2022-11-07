@@ -27,7 +27,7 @@ export const AuthorSection = ({
           className={ st["author-image"] }
           mr={ 1.5 }
         >
-          { author.authorsImage?.authorImg?.uri && (
+          { author.authorsImage?.authorImg?.uri ? (
             <Image
               src={ author.authorsImage.authorImg.uri }
               alt={ author.name }
@@ -36,6 +36,11 @@ export const AuthorSection = ({
               height="80"
               placeholder="empty"
               priority={ false}
+            />
+          ) : (
+            <Icon
+              name="image-error"
+              size="30"
             />
           ) }
         </Box>
@@ -86,15 +91,18 @@ export const AuthorSection = ({
         </Box>
       ) }
 
-      { type === "info" && author.description && (
+      { type === "info" && (
         <>
           <Box
             className="c-font-16-22 c-font-color-10"
             component="p"
-            mb={ 1 }
-          >About autor</Box>
+          >About author</Box>
 
-          <p className="c-font-16-22 c-font-color">{ author.description }</p>
+          <Box
+            className="c-font-16-22 c-font-color"
+            component="p"
+            mt={ 1 }
+          >{ author.description ? author.description : "..."  }</Box>
         </>
       ) }
     </section>

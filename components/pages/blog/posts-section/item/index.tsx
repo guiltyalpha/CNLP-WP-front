@@ -55,7 +55,7 @@ export const Item = ({
               className={ st["author-image"] }
               mr={ 1 }
             >
-              { data.author.node?.authorsImage?.authorImg?.uri && (
+              { data.author.node?.authorsImage?.authorImg?.uri ? (
                 <Image
                   src={ data.author.node?.authorsImage?.authorImg?.uri }
                   alt={ data.author.node.name || "" }
@@ -64,6 +64,11 @@ export const Item = ({
                   height="24"
                   placeholder="empty"
                   priority={ false}
+                />
+              ) : (
+                <Icon
+                  name="image-error"
+                  size="10"
                 />
               ) }
             </Box>

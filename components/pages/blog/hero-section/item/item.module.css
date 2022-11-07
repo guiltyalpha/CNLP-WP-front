@@ -55,6 +55,10 @@
 .author-image {
   width: 48px;
   height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #171c1c;
   border-radius: 50%;
   background-color: #272c2c;
   overflow: hidden;

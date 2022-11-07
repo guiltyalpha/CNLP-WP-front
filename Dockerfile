@@ -15,7 +15,10 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
+ARG NEXT_PUBLIC_BLOG_HOST
+
 ENV NEXT_TELEMETRY_DISABLED 1
+ENV NEXT_PUBLIC_BLOG_HOST $NEXT_PUBLIC_BLOG_HOST
 
 RUN npm run build
 
