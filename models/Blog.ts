@@ -69,7 +69,7 @@ export interface IAuthorItem {
   }
   slug: string
   description: string
-  authorSocialLinks: {
+  authorsSocialLinks: {
     facebookUrl: string | null
     instagramUrl: string | null
     linkedinUrl: string | null

@@ -38,6 +38,7 @@
     "react-hotjar": "^5.1.0",
     "react-onesignal": "^2.0.4",
     "react-responsive-masonry": "^2.1.6",
+    "react-share": "^4.4.1",
     "stylelint": "^14.14.0",
     "stylelint-config-standard": "^29.0.0",
     "stylelint-order": "^5.0.0",

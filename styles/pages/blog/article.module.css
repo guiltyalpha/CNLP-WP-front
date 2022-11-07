@@ -29,6 +29,10 @@
   gap: 16px;
 }
 
+.button-link {
+  text-decoration: none;
+}
+
 .button {
   min-width: 135px;
   padding: 8px 12px;
@@ -174,5 +178,11 @@
     max-width: 1180px;
     margin-right: auto;
     margin-left: auto;
+  }
+}
+
+@media (min-width: 1440px) {
+  .container {
+    padding: 0 55px;
   }
 }

@@ -9,16 +9,16 @@ const nextConfig = {
     unoptimized: true,
   },
   serverRuntimeConfig: {
-    serverSecret1: process.env.SECOND_SECRET,
-    serverSecret2: process.env.NEXT_PUBLIC_SECRET,
+    serverSecret1: process.env.NEXT_PUBLIC_BLOG_HOST,
+    serverSecret2: process.env.NEXT_PUBLIC_BLOG_DOMEN,
   },
   publicRuntimeConfig: {
-    publicSecret1: process.env.SECOND_SECRET,
-    publicSecret2: process.env.NEXT_PUBLIC_SECRET,
+    publicSecret1: process.env.NEXT_PUBLIC_BLOG_HOST,
+    publicSecret2: process.env.NEXT_PUBLIC_BLOG_DOMEN,
   },
   env: {
-    NEXT_PUBLIC_SECRET1: process.env.SECOND_SECRET,
-    NEXT_PUBLIC_SECRET2: process.env.NEXT_PUBLIC_SECRET
+    NEXT_PUBLIC_SECRET1: process.env.NEXT_PUBLIC_BLOG_HOST,
+    NEXT_PUBLIC_SECRET2: process.env.NEXT_PUBLIC_BLOG_DOMEN,
   },
   async headers() {
     return [

@@ -27,15 +27,28 @@ export const AuthorsSection = ({
       >Authors</Box>
 
       <section className={ st.wrapper }>
-        { authors.length > 0 && authors.map((author: IAuthorItem) => (
-          <Item data={ author } key={ author.userId }/>
-        ) )}
+        { authors.length > 0 && (
+          <ul className={ st.authors }>
+            { authors.length > 0 && authors.slice(0, 5).map((author: IAuthorItem) => (
+              <li
+                className={ st.item }
+                key={ author.userId }
+              >
+                <Item data={ author } />
+              </li>
+            ) )}
+          </ul>
+        ) }
 
-        <footer>
+        <Box
+          className={ st.footer }
+          component="header"
+          mt={ 1.5 }
+        >
           <Link href="/authors">
             <a className={ classnames(st.link, "c-font-16-22 c-font-color-10") }>All authors <Icon style={ { transform: "rotate(90deg)" } } name="arrow-straight" size="18"/></a>
           </Link>
-        </footer>
+        </Box>
       </section>
     </section>
   );
