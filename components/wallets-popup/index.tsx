@@ -27,7 +27,7 @@ export const WalletsPopup = () => {
     <>
       { isWalletPopupOpen && isWalletPopupOpen.status && (
         <Modal
-          isOpen={ true }
+          isOpen={ isWalletPopupOpen.status }
           isCloseIcon={ false }
           handleClose={ () => {
             if(setIsWalletPopupOpen) {
@@ -35,9 +35,7 @@ export const WalletsPopup = () => {
             }
           } }
         >
-          <section
-            className={ st.wrapper }>
-
+          <section className={ st.wrapper }>
             <Box
               className={ st.button }
               onClick={ () => {

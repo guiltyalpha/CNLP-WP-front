@@ -19,7 +19,6 @@ export const AuthorSection = ({
   author,
   type,
 }: Props) => {
-
   return (
     <section className={ st.wrapper }>
       <header className={ st.author }>
@@ -52,11 +51,11 @@ export const AuthorSection = ({
           <Box mt={ 1.25 }>
             <SocialMedia
               align="left"
-              instagram={ author.authorSocialLinks?.instagramUrl }
-              twitter={ author.authorSocialLinks?.twitterUrl }
-              facebook={ author.authorSocialLinks?.facebookUrl }
-              reddit={ author.authorSocialLinks?.redditUrl }
-              linkedin={ author.authorSocialLinks?.linkedinUrl }
+              instagram={ author.authorsSocialLinks?.instagramUrl }
+              twitter={ author.authorsSocialLinks?.twitterUrl }
+              facebook={ author.authorsSocialLinks?.facebookUrl }
+              reddit={ author.authorsSocialLinks?.redditUrl }
+              linkedin={ author.authorsSocialLinks?.linkedinUrl }
               type="secondary"
             />
           </Box>
@@ -65,7 +64,7 @@ export const AuthorSection = ({
 
       { author.posts?.nodes.length > 0 && type === "links" && (
         <div className={ classnames({ [st.content]: author.posts.nodes.length > 3 }) }>
-          { author.posts?.nodes.map((post: IPostItem) => (
+          { author.posts?.nodes.slice(0, 3).map((post: IPostItem) => (
             <Link
               href={`/blog/${ post.slug }`}
               key={ post.postId }

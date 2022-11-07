@@ -2,6 +2,7 @@ import classnames from "classnames";
 import { Box } from "@mui/material";
 import type { NextPage } from "next";
 import Head from "next/head";
+import Link from "next/link";
 import { DateTime } from "luxon";
 
 import { client } from "@utils";
@@ -42,23 +43,50 @@ export const getStaticProps = async ({ params }: any) => {
     }
   });
 
+  const posts = data.postBy.author.node.posts.nodes;
+  let nextPage = null;
+  let prevPage = null;
+  let suggestedPosts = null;
+
+  if(posts && posts.length > 1) {
+    const postId = data.postBy.postId;
+    const index = posts.findIndex((post: IPostItem) => post.postId === postId);
+
+    prevPage = posts[index - 1] || null;
+    nextPage = posts[index + 1] || null;
+
+    suggestedPosts = posts.filter((post: IPostItem) => post.postId !== postId);
+  }
+
   return {
     props: {
       post: data.postBy,
+      nav: {
+        nextPage,
+        prevPage,
+      },
+      suggestedPosts,
     },
   };
 };
 
 type Props = {
   post: IPostItem
-  author: IAuthorItem
-  posts: IPostItem[]
+  nav: {
+    nextPage: {
+      slug: string
+    } | null
+    prevPage: {
+      slug: string
+    } | null
+  },
+  suggestedPosts: null | IPostItem[]
 }
 
 const Article: NextPage<Props> = ({
   post,
-  author,
-  posts,
+  nav,
+  suggestedPosts,
 }: Props) => {
   return (
     <>
@@ -101,7 +129,7 @@ const Article: NextPage<Props> = ({
             className={ classnames( st["header-share"] ) }
             ml={ { xs: 1, sm: 0 } }
           >
-            <Share />
+            <Share url={ `${ process.env.NEXT_PUBLIC_BLOG_DOMEN }/blog/${ post.slug }` } />
           </Box>
 
           <Box className={ st["header-inf"]}>
@@ -131,7 +159,7 @@ const Article: NextPage<Props> = ({
 
         <Box
           className={ st["footer-nav"]}
-          mb={ { xs: 3, sm: 5 } }
+          mb={ { xs: 3, sm: suggestedPosts ? 5 : 0 } }
         >
           { post.likes && (
             <Box
@@ -157,48 +185,62 @@ const Article: NextPage<Props> = ({
             className={ classnames( st["footer-share"] ) }
             ml={ { xs: "auto", sm: 0 } }
           >
-            <Share />
+            <Share url={ `${ process.env.NEXT_PUBLIC_BLOG_DOMEN }/blog/${ post.slug }` } />
           </Box>
         </Box>
 
         <Box
           className={ st["footer-btns"] }
-          mb={ { xs: 3, sm: 5 } }
+          mb={ { xs: 3, sm: suggestedPosts ? 5 : 0 } }
         >
-          <Button
-            className={ st.button }
-            style="secondary"
-            size="small"
-          >
-            <>
-              <Icon style={ { transform: "rotate(-90deg)" } } name="arrow-straight" size="16"/>
+          { nav.prevPage && (
+            <Link href={ `${ nav.prevPage.slug }` }>
+              <a className={ st["button-link"] }>
+                <Button
+                  className={ st.button }
+                  style="secondary"
+                  size="small"
+                >
+                  <>
+                    <Icon style={ { transform: "rotate(-90deg)" } } name="arrow-straight" size="16"/>
 
-              Previous article
-            </>
-          </Button>
+                    Previous article
+                  </>
+                </Button>
+              </a>
+            </Link>
+          ) }
 
-          <Button
-            className={ st.button }
-            style="secondary"
-            size="small"
-          >
-            <>
-              Next article
+          { nav.nextPage && (
+            <Link href={ `${ nav.nextPage.slug }` }>
+              <a className={ st["button-link"] }>
+                <Button
+                  className={ st.button }
+                  style="secondary"
+                  size="small"
+                >
+                  <>
+                    Next article
 
-              <Icon style={ { transform: "rotate(90deg)" } } name="arrow-straight" size="16"/>
-            </>
-          </Button>
+                    <Icon style={ { transform: "rotate(90deg)" } } name="arrow-straight" size="16"/>
+                  </>
+                </Button>
+              </a>
+            </Link>
+          ) }
         </Box>
 
-        <Box className={ st.posts }>
-          <Box
-            className={ classnames(st.suggest, "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color") }
-            component="h3"
-            mb={ 3 }
-          >Suggested articles</Box>
+        { suggestedPosts && suggestedPosts.length > 0 && (
+          <Box className={ st.posts }>
+            <Box
+              className={ classnames(st.suggest, "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color") }
+              component="h3"
+              mb={ 3 }
+            >Suggested articles</Box>
 
-          {/* <PostsSection data={ posts }/> */}
-        </Box>
+            <PostsSection data={ suggestedPosts }/>
+          </Box>
+        ) }
 
         <Box className={ st.right }>
           <Box
@@ -215,7 +257,7 @@ const Article: NextPage<Props> = ({
 
           <Box
             className={ classnames(st.tags) }
-            mb={ { xs: 5, md: 0 } }
+            mb={ { xs: suggestedPosts ? 5 : 0, md: 0 } }
           >
             { post.tags.nodes && post.tags.nodes.length > 0 && (
               <TagsSection
