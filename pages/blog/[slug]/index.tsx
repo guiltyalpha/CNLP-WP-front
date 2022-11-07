@@ -133,7 +133,8 @@ const Article: NextPage<Props> = ({
             className={ classnames( st["header-share"] ) }
             ml={ { xs: 1, sm: 0 } }
           >
-            <Share url={ `${ publicRuntimeConfig.NEXT_PUBLIC_BLOG_DOMEN }/blog/${ post.slug }` } />
+            {/* <Share url={ `${ publicRuntimeConfig.NEXT_PUBLIC_BLOG_DOMEN }/blog/${ post.slug }` } /> */}
+            <Share url={ `https://cnlp-front-blog-dev.mocstage.com/blog/${ post.slug }` } />
           </Box>
 
           <Box className={ st["header-inf"]}>
@@ -189,7 +190,8 @@ const Article: NextPage<Props> = ({
             className={ classnames( st["footer-share"] ) }
             ml={ { xs: "auto", sm: 0 } }
           >
-            <Share url={ `${ publicRuntimeConfig.NEXT_PUBLIC_BLOG_DOMEN }/blog/${ post.slug }` } />
+            {/* <Share url={ `${ publicRuntimeConfig.NEXT_PUBLIC_BLOG_DOMEN }/blog/${ post.slug }` } /> */}
+            <Share url={ `https://cnlp-front-blog-dev.mocstage.com/blog/${ post.slug }` } />
           </Box>
         </Box>
 

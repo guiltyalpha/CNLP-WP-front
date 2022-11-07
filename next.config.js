@@ -5,7 +5,8 @@ const nextConfig = {
   swcMinify: true,
   output: "standalone",
   images: {
-    domains: [process.env.NEXT_PUBLIC_S3_BUCKET],
+    // domains: [process.env.NEXT_PUBLIC_S3_BUCKET],
+    domains: ["https://cnlp-public-dev.s3.amazonaws.com"],
     unoptimized: true,
   },
   publicRuntimeConfig: {
