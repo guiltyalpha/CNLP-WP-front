@@ -24,58 +24,64 @@ import {
 import st from "@styles/pages/blog/article.module.css";
 
 export const getServerSideProps = async ({ params }: any) => {
-  const { data } = await client.query({
-    query: GET_POST_BY_SLUG,
-    variables: {
-      slug: params.slug,
-    }
-  });
-
-  const posts = data.postBy.author.node.posts.nodes;
-  let nextPage = null;
-  let prevPage = null;
-  let suggestedPosts: IPostItem[] | null = null;
-
-  if(posts && posts.length > 1) {
-    const postId = data.postBy.postId;
-    const index = posts.findIndex((post: IPostItem) => post.postId === postId);
-
-    prevPage = posts[index - 1] || null;
-    nextPage = posts[index + 1] || null;
-
-    suggestedPosts = posts.filter((post: IPostItem) => post.postId !== postId);
-
-    if(suggestedPosts && suggestedPosts.length > 3) {
-      const itemsLength = suggestedPosts.length;
-      const rundomPosts: IPostItem[] = [];
-
-      const arr = [];
-      while(arr.length < 3){
-        var r = Math.floor(Math.random() * itemsLength) + 1;
-
-        if(arr.indexOf(r) === -1) {
-          arr.push(r);
-        }
+  try {
+    const { data } = await client.query({
+      query: GET_POST_BY_SLUG,
+      variables: {
+        slug: params.slug,
       }
+    });
 
-      arr.forEach((index: number) => {
-        rundomPosts.push((suggestedPosts as IPostItem[])[index - 1]);
-      });
+    const posts = data.postBy.author.node.posts.nodes;
+    let nextPage = null;
+    let prevPage = null;
+    let suggestedPosts: IPostItem[] | null = null;
 
-      suggestedPosts = rundomPosts;
+    if(posts && posts.length > 1) {
+      const postId = data.postBy.postId;
+      const index = posts.findIndex((post: IPostItem) => post.postId === postId);
+
+      prevPage = posts[index - 1] || null;
+      nextPage = posts[index + 1] || null;
+
+      suggestedPosts = posts.filter((post: IPostItem) => post.postId !== postId);
+
+      if(suggestedPosts && suggestedPosts.length > 3) {
+        const itemsLength = suggestedPosts.length;
+        const rundomPosts: IPostItem[] = [];
+
+        const arr = [];
+        while(arr.length < 3){
+          var r = Math.floor(Math.random() * itemsLength) + 1;
+
+          if(arr.indexOf(r) === -1) {
+            arr.push(r);
+          }
+        }
+
+        arr.forEach((index: number) => {
+          rundomPosts.push((suggestedPosts as IPostItem[])[index - 1]);
+        });
+
+        suggestedPosts = rundomPosts;
+      }
     }
-  }
 
-  return {
-    props: {
-      post: data.postBy,
-      nav: {
-        nextPage,
-        prevPage,
+    return {
+      props: {
+        post: data.postBy,
+        nav: {
+          nextPage,
+          prevPage,
+        },
+        suggestedPosts,
       },
-      suggestedPosts,
-    },
-  };
+    };
+  } catch (error) {
+    return {
+      notFound: true,
+    };
+  }
 };
 
 type Props = {

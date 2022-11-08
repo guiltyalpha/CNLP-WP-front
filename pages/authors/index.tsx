@@ -12,15 +12,21 @@ import { AuthorSection } from "@components";
 import st from "@styles/pages/authors/authors.module.css";
 
 export const getServerSideProps = async () => {
-  const { data: authorsResponse } = await client.query({
-    query: GET_AUTHORS,
-  });
+  try {
+    const { data: authorsResponse } = await client.query({
+      query: GET_AUTHORS,
+    });
 
-  return {
-    props: {
-      authors: authorsResponse.users.nodes,
-    },
-  };
+    return {
+      props: {
+        authors: authorsResponse.users.nodes,
+      },
+    };
+  } catch (error) {
+    return {
+      notFound: true,
+    };
+  }
 };
 
 type Props = {

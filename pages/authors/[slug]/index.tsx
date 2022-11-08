@@ -19,34 +19,47 @@ import st from "@styles/pages/authors/author.module.css";
 const POSTS_PER_PAGE = 10;
 
 export const getServerSideProps = async ({ params }: any) => {
-  const { data: authorData } = await client.query({
-    query: GET_AUTHOR_BY_SLUG,
-    variables: {
-      id: params.slug,
-    }
-  });
+  try {
+    const { data: authorData } = await client.query({
+      query: GET_AUTHOR_BY_SLUG,
+      variables: {
+        id: params.slug,
+      }
+    });
 
-  const { data: authorPosts } = await client.query({
-    query: GET_POSTS_BY_AUTHOR,
-    variables: {
-      authorName: params.slug,
-      offset: 0,
-      size: POSTS_PER_PAGE,
-    }
-  });
+    const { data: authorPosts } = await client.query({
+      query: GET_POSTS_BY_AUTHOR,
+      variables: {
+        authorName: params.slug,
+        offset: 0,
+        size: POSTS_PER_PAGE,
+      }
+    });
 
-  let pages = null;
-  if(authorPosts.posts.pageInfo.offsetPagination.total && authorPosts.posts.pageInfo.offsetPagination.total > POSTS_PER_PAGE ) {
-    pages = Math.ceil(authorPosts.posts.pageInfo.offsetPagination.total / POSTS_PER_PAGE);
+    let pages = null;
+
+    if(authorPosts.posts.pageInfo.offsetPagination.total && authorPosts.posts.pageInfo.offsetPagination.total > POSTS_PER_PAGE ) {
+      pages = Math.ceil(authorPosts.posts.pageInfo.offsetPagination.total / POSTS_PER_PAGE);
+    }
+
+    if(!authorData.user) {
+      return {
+        notFound: true,
+      };
+    }
+
+    return {
+      props: {
+        author: authorData.user,
+        postsData: authorPosts.posts.nodes,
+        postsPages: pages,
+      },
+    };
+  } catch (error) {
+    return {
+      notFound: true,
+    };
   }
-
-  return {
-    props: {
-      author: authorData.user,
-      postsData: authorPosts.posts.nodes,
-      postsPages: pages,
-    },
-  };
 };
 
 type Props = {
@@ -69,8 +82,6 @@ const Author: NextPage<Props> = ({
   const fetchNextPosts = async () => {
     setLoaded(false);
     const page = currentPage + 1;
-
-    console.log(author.slug);
 
     const { data: postsResponse } = await client.query({
       query: GET_POSTS_BY_AUTHOR,
