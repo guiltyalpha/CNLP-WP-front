@@ -1,19 +1,19 @@
 import { useMemo, useState } from "react";
-import classNames from "classnames";
-import { Box } from "@mui/material";
-import { useContextSelector } from "use-context-selector";
+// import classNames from "classnames";
+// import { Box } from "@mui/material";
+// import { useContextSelector } from "use-context-selector";
 
-import { Icon, Modal } from "@components";
-import { AppContext } from "@context";
+// import { Icon, Modal } from "@components";
+// import { AppContext } from "@context";
 
-import st from "./wallets-popup.module.css";
+// import st from "./wallets-popup.module.css";
 
 export const WalletsPopup = () => {
-  const [isInstallClicked, setIsInstallClicked] = useState<boolean>(false);
+  // const [isInstallClicked, setIsInstallClicked] = useState<boolean>(false);
 
-  const connectWallet = useContextSelector(AppContext, state => state.connectWallet);
-  const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
-  const setIsWalletPopupOpen = useContextSelector(AppContext, state => state.setIsWalletPopupOpen);
+  // const connectWallet = useContextSelector(AppContext, state => state.connectWallet);
+  // const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
+  // const setIsWalletPopupOpen = useContextSelector(AppContext, state => state.setIsWalletPopupOpen);
 
   const isMetamaskInstalled = useMemo(() => {
     if (typeof window !== "undefined") {
@@ -25,7 +25,7 @@ export const WalletsPopup = () => {
 
   return (
     <>
-      { isWalletPopupOpen && isWalletPopupOpen.status && (
+      {/* { isWalletPopupOpen && isWalletPopupOpen.status && (
         <Modal
           isOpen={ isWalletPopupOpen.status }
           isCloseIcon={ false }
@@ -102,7 +102,7 @@ export const WalletsPopup = () => {
             </Box>
           </section>
         </Modal>
-      ) }
+      ) } */}
     </>
   );
 };

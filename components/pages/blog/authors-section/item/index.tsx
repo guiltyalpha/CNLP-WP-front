@@ -42,7 +42,7 @@ export const Item = ({
 
         { data.name && <p className={ classnames(st["author-text"], "c-font-16-22 c-fw-500 c-font-color") }>{ data.name }</p> }
 
-        { data.posts.nodes.length > 0 && (
+        { data.posts.nodes && data.posts.nodes.length > 0 && (
           <Box
             className="c-font-14-20 c-font-color-10"
             component="p"

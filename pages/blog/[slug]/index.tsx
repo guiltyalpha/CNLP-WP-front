@@ -162,7 +162,7 @@ const Article: NextPage<Props> = ({
         <Box
           className={ classnames(st.content, "c-font-color") }
           mb={ { xs: 3 } }
-          dangerouslySetInnerHTML={ { __html: post.content } }
+          dangerouslySetInnerHTML={ { __html: post.content || "" } }
         />
 
         <Box

@@ -10,11 +10,11 @@ import { Icon } from "@components";
 import st from "./banner.module.css";
 
 export const Banner = () => {
-  const setIsBunnerClosed = useContextSelector(AppContext, state => state.setIsBunnerClosed);
+  // const setIsBunnerClosed = useContextSelector(AppContext, state => state.setIsBunnerClosed);
 
   return (
     <section className={ st.wrapper }>
-      <div className={ st.content }>
+      {/* <div className={ st.content }>
         { bunnerData.image && (
           <div className={ st.image }>
             <picture>
@@ -50,7 +50,7 @@ export const Banner = () => {
           height="17"
           width="17"
         />
-      </button>
+      </button> */}
     </section>
   );
 };

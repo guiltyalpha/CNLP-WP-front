@@ -39,10 +39,10 @@ export const Item = ({
             </div>
           ) }
 
-          { data.featuredImage && (
+          { data.featuredImage.node?.mediaDetails?.sizes[1].sourceUrl && (
             <Image
               src={ data.featuredImage.node.mediaDetails.sizes[1].sourceUrl }
-              alt={ data.title }
+              alt={ data.title || ""}
               objectFit="cover"
               layout="fill"
               placeholder="empty"

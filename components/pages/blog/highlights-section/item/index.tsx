@@ -39,10 +39,10 @@ export const Item = ({
             </div>
           ) }
 
-          { data.featuredImage?.node?.mediaDetails?.sizes[1] && (
+          { data.featuredImage?.node?.mediaDetails?.sizes[1].sourceUrl && (
             <Image
               src={ data.featuredImage.node.mediaDetails.sizes[1].sourceUrl }
-              alt={ data.title }
+              alt={ data.title || "" }
               objectFit="cover"
               layout="fill"
               placeholder="empty"
@@ -73,7 +73,7 @@ export const Item = ({
               ) }
             </Box>
 
-            { data.author.node.name && <p className={ classnames(st["author-text"], "c-font-14-17 c-fw-500 c-font-color") }>{ data.author.node.name }</p> }
+            { data.author.node && data.author.node.name && <p className={ classnames(st["author-text"], "c-font-14-17 c-fw-500 c-font-color") }>{ data.author.node.name }</p> }
           </div>
         </div>
 

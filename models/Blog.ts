@@ -2,7 +2,7 @@ export interface IPostItem {
   postId: number
   likes: number // количество лайков в посте
   author: {
-    node: IAuthorItem
+    node: IAuthorItem | null
   }
   dateGmt: string
   readTime: {
@@ -11,32 +11,32 @@ export interface IPostItem {
   hasVideo: {
     hasVideo: boolean
   }
-  title: string
-  excerpt: string
-  content: string
+  title: string | null
+  excerpt: string | null
+  content: string | null
   featuredImage: {
     node: {
       mediaDetails: {
         sizes: [
           {
-            sourceUrl: string
+            sourceUrl: string | null
             name: "medium"
           },
           {
-            sourceUrl: string
+            sourceUrl: string | null
             name: "large"
           },
           {
-            sourceUrl: string
+            sourceUrl: string | null
             name: "thumbnail"
           },
           {
-            sourceUrl: string
+            sourceUrl: string | null
             name: "medium_large"
           }
         ]
-      }
-    }
+      } | null
+    } | null
   }
   slug: string
   tags: {
@@ -63,10 +63,10 @@ export interface IAuthorItem {
     } | null
   }
   posts: {
-    nodes: IPostItem[]
+    nodes: IPostItem[] | null
   }
   slug: string
-  description: string
+  description: string | null
   authorsSocialLinks: {
     facebookUrl: string | null
     instagramUrl: string | null

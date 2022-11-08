@@ -28,7 +28,7 @@ export const InfoCard = ({
   loading,
   onClick
 }: Props) => {
-  const theme = useContextSelector(AppContext, state => state.theme);
+  // const theme = useContextSelector(AppContext, state => state.theme);
 
   return (
     <section className={ classnames(st.wrapper, "c-wrap") }>
@@ -93,7 +93,7 @@ export const InfoCard = ({
         ) }
       </div>
 
-      { theme === "dark" && <Decor icon /> }
+      {/* { theme === "dark" && <Decor icon /> } */}
     </section>
   );
 };

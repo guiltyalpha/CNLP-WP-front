@@ -7,7 +7,7 @@ import { useRouter } from "next/router";
 
 import { Button, Icon } from "@components";
 import { AppContext } from "@context";
-import { Wallet } from "./components/wallet";
+// import { Wallet } from "./components/wallet";
 
 import st from "./header.module.css";
 

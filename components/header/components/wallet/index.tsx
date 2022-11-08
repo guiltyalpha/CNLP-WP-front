@@ -5,8 +5,12 @@ import classnames from "classnames";
 // import { useContextSelector } from "use-context-selector";
 // import { isMobile } from "react-device-detect";
 
-import { HelperService } from "@services";
-import { Button, Icon, Menu } from "@components";
+// import { HelperService } from "@services";
+import {
+  // Button,
+  Icon,
+  // Menu,
+} from "@components";
 // import { AppContext } from "@context";
 
 import st from "./wallet.module.css";
