@@ -59,8 +59,7 @@ export const getServerSideProps = async ({ params }: any) => {
       }
 
       arr.forEach((index: number) => {
-        // @ts-ignore
-        rundomPosts.push(suggestedPosts[index - 1]);
+        rundomPosts.push((suggestedPosts as IPostItem[])[index - 1]);
       });
 
       suggestedPosts = rundomPosts;
