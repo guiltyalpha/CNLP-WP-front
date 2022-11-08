@@ -40,9 +40,9 @@ const MyApp = ({
   pageProps
 }: MyAppProps) => {
   console.group("ENV: ");
-  console.log("process.env.NEXT_PUBLIC_BLOG_HOST: ", process.env.NEXT_PUBLIC_BLOG_HOST);
-  console.log("process.env.NEXT_PUBLIC_BLOG_DOMEN: ", process.env.NEXT_PUBLIC_BLOG_DOMEN);
-  console.log("process.env.NEXT_PUBLIC_S3_BUCKET: ", process.env.NEXT_PUBLIC_S3_BUCKET);
+  console.log("NEXT_PUBLIC_BLOG_HOST: ", process.env.NEXT_PUBLIC_BLOG_HOST);
+  console.log("NEXT_PUBLIC_BLOG_DOMEN: ", process.env.NEXT_PUBLIC_BLOG_DOMEN);
+  console.log("NEXT_PUBLIC_S3_BUCKET: ", process.env.NEXT_PUBLIC_S3_BUCKET);
   console.groupEnd();
 
   // useEffect(() => {

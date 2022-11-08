@@ -34,7 +34,7 @@ export const getServerSideProps = async ({ params }: any) => {
   const posts = data.postBy.author.node.posts.nodes;
   let nextPage = null;
   let prevPage = null;
-  let suggestedPosts = null;
+  let suggestedPosts: IPostItem[] | null = null;
 
   if(posts && posts.length > 1) {
     const postId = data.postBy.postId;
@@ -44,6 +44,27 @@ export const getServerSideProps = async ({ params }: any) => {
     nextPage = posts[index + 1] || null;
 
     suggestedPosts = posts.filter((post: IPostItem) => post.postId !== postId);
+
+    if(suggestedPosts && suggestedPosts.length > 3) {
+      const itemsLength = suggestedPosts.length;
+      const rundomPosts: IPostItem[] = [];
+
+      const arr = [];
+      while(arr.length < 3){
+        var r = Math.floor(Math.random() * itemsLength) + 1;
+
+        if(arr.indexOf(r) === -1) {
+          arr.push(r);
+        }
+      }
+
+      arr.forEach((index: number) => {
+        // @ts-ignore
+        rundomPosts.push(suggestedPosts[index - 1]);
+      });
+
+      suggestedPosts = rundomPosts;
+    }
   }
 
   return {
