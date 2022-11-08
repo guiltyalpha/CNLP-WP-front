@@ -182,6 +182,7 @@ export const GET_POST_BY_SLUG = gql`
       content(format: RENDERED)
       author {
         node {
+          slug
           name
           posts {
             nodes {
