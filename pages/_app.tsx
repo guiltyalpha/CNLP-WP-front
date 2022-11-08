@@ -27,7 +27,12 @@ import { CacheProvider } from "@emotion/react";
 // import { BrowserTracing } from "@sentry/tracing";
 
 import { createEmotionCache, theme, client } from "@utils";
-// import { ApiProvider, WagmiProvider, AppProvider, AnalyticsProvider } from "@context";
+import {
+  // ApiProvider,
+  // WagmiProvider,
+  AppProvider,
+  // AnalyticsProvider
+} from "@context";
 import { MyAppProps } from "@models";
 import { App } from "@components";
 
@@ -91,17 +96,17 @@ const MyApp = ({
 
         {/* <ApiProvider> */}
         {/* <WagmiProvider> */}
-        {/* <AppProvider> */}
-        {/* <AnalyticsProvider> */}
-        <ThemeProvider theme={ theme }>
-          <CssBaseline />
+        <AppProvider>
+          {/* <AnalyticsProvider> */}
+          <ThemeProvider theme={ theme }>
+            <CssBaseline />
 
-          <App>
-            <Component { ...pageProps } />
-          </App>
-        </ThemeProvider>
-        {/* </AnalyticsProvider> */}
-        {/* </AppProvider> */}
+            <App>
+              <Component { ...pageProps } />
+            </App>
+          </ThemeProvider>
+          {/* </AnalyticsProvider> */}
+        </AppProvider>
         {/* </WagmiProvider> */}
         {/* </ApiProvider> */}
       </CacheProvider>

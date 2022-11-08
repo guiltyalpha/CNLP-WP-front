@@ -20,6 +20,14 @@ export const GET_AUTHORS = gql`
             dateGmt
           }
         }
+        authorsSocialLinks {
+          facebookUrl
+          fieldGroupName
+          instagramUrl
+          linkedinUrl
+          redditUrl
+          twitterUrl
+        }
       }
       pageInfo {
         offsetPagination {
@@ -81,6 +89,14 @@ export const GET_AUTHOR_BY_SLUG = gql`
         }
       }
       description
+      authorsSocialLinks {
+        facebookUrl
+        fieldGroupName
+        instagramUrl
+        linkedinUrl
+        redditUrl
+        twitterUrl
+      }
       slug
     }
   }

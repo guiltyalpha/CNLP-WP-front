@@ -113,7 +113,7 @@ export const Item = ({
           { data.tags.nodes.length > 0 && (
             <Box
               className={ st.footer }
-              mt={ { xs: "auto", md: 0 } }
+              mt={ { xs: "auto" } }
             >
               <LabelsGroup labels={ data.tags.nodes.map(tag => tag.name ) } type="slice"/>
             </Box>

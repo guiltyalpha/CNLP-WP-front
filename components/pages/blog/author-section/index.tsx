@@ -64,7 +64,7 @@ export const AuthorSection = ({
 
       { author.posts?.nodes.length > 0 && type === "links" && (
         <div className={ classnames({ [st.content]: author.posts.nodes.length > 3 }) }>
-          { author.posts?.nodes.map((post: IPostItem) => (
+          { author.posts?.nodes.slice(0, 3).map((post: IPostItem) => (
             <Link
               href={`/blog/${ post.slug }`}
               key={ post.postId }
@@ -81,6 +81,7 @@ export const AuthorSection = ({
 
       { author.posts?.nodes.length > 3 &&  type === "links" && (
         <Box
+          className={ st.footer }
           component="footer"
           mt={ 2 }
         >

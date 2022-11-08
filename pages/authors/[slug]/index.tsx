@@ -16,7 +16,7 @@ import {
 
 import st from "@styles/pages/authors/author.module.css";
 
-const POSTS_PER_PAGE = 2;
+const POSTS_PER_PAGE = 10;
 
 export const getServerSideProps = async ({ params }: any) => {
   const { data: authorData } = await client.query({

@@ -28,7 +28,7 @@ import {
 
 import st from "@styles/pages/blog/blog.module.css";
 
-const POSTS_PER_PAGE = 3;
+const POSTS_PER_PAGE = 10;
 
 export const getServerSideProps = async (context: any) => {
   const { query } = context;
