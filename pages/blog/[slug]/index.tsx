@@ -7,10 +7,9 @@ import { DateTime } from "luxon";
 
 import { client } from "@utils";
 import {
-  IAuthorItem,
   IPostItem,
 } from "@models";
-import { GET_POSTS_SLUGS, GET_POST_BY_SLUG } from "@queries";
+import { GET_POST_BY_SLUG } from "@queries";
 
 import {
   TagsSection,
@@ -23,17 +22,6 @@ import {
 } from "@components";
 
 import st from "@styles/pages/blog/article.module.css";
-
-export async function getStaticPaths() {
-  const { data } = await client.query({
-    query: GET_POSTS_SLUGS,
-  });
-
-  return {
-    paths: data.posts.nodes.map((post: IPostItem) => ({ params: { slug: post.slug } })),
-    fallback: false,
-  };
-}
 
 export const getServerSideProps = async ({ params }: any) => {
   const { data } = await client.query({
@@ -67,7 +55,6 @@ export const getServerSideProps = async ({ params }: any) => {
       },
       suggestedPosts,
     },
-    revalidate: 1,
   };
 };
 
@@ -264,7 +251,7 @@ const Article: NextPage<Props> = ({
               <TagsSection
                 title="Article tags"
                 type="show"
-                tags={ post.tags.nodes.map((tag, it) => ({ id: it, title: tag.name, selectStatus: false })) }
+                tags={ post.tags.nodes.map((tag, it) => ({ id: it, title: tag.name, slug: tag.slug, selectStatus: false })) }
               />
             ) }
           </Box>

@@ -29,7 +29,7 @@ export const AuthorsSection = ({
       <section className={ st.wrapper }>
         { authors.length > 0 && (
           <ul className={ st.authors }>
-            { authors.length > 0 && authors.slice(0, 5).map((author: IAuthorItem) => (
+            { authors.length > 0 && authors.map((author: IAuthorItem) => (
               <li
                 className={ st.item }
                 key={ author.userId }

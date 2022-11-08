@@ -32,8 +32,6 @@ import { MyAppProps } from "@models";
 import { App } from "@components";
 
 // import { LoggerService } from "@services";
-import getConfig from "next/config";
-
 const clientSideEmotionCache = createEmotionCache();
 
 const MyApp = ({
@@ -41,10 +39,11 @@ const MyApp = ({
   emotionCache = clientSideEmotionCache,
   pageProps
 }: MyAppProps) => {
-  const { serverRuntimeConfig, publicRuntimeConfig } = getConfig();
-  console.log("process: ", process);
-  console.log("serverRuntimeConfig: ", serverRuntimeConfig);
-  console.log("publicRuntimeConfig: ", publicRuntimeConfig);
+  console.group("ENV: ");
+  console.log("process.env.NEXT_PUBLIC_BLOG_HOST: ", process.env.NEXT_PUBLIC_BLOG_HOST);
+  console.log("process.env.NEXT_PUBLIC_BLOG_DOMEN: ", process.env.NEXT_PUBLIC_BLOG_DOMEN);
+  console.log("process.env.NEXT_PUBLIC_S3_BUCKET: ", process.env.NEXT_PUBLIC_S3_BUCKET);
+  console.groupEnd();
 
   // useEffect(() => {
   //   if (process.env.NEXT_PUBLIC_ENVIRONMENT === "prod" || process.env.NEXT_PUBLIC_ENVIRONMENT === "stage") {

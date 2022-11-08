@@ -1,8 +1,8 @@
 import { gql } from "@apollo/client";
 
 export const GET_AUTHORS = gql`
-  query GET_AUTHORS {
-    users {
+  query GET_AUTHORS($offset: Int = 0, $size: Int = 10) {
+    users(where: {offsetPagination: {size: $size, offset: $offset}}) {
       nodes {
         authorsImage {
           authorImg {
@@ -19,6 +19,11 @@ export const GET_AUTHORS = gql`
             slug
             dateGmt
           }
+        }
+      }
+      pageInfo {
+        offsetPagination {
+          total
         }
       }
     }
@@ -76,6 +81,7 @@ export const GET_AUTHOR_BY_SLUG = gql`
         }
       }
       description
+      slug
     }
   }
 `;

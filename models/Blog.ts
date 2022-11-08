@@ -1,6 +1,3 @@
-import { ISocials } from "@models";
-
-// запрос за постами
 export interface IPostItem {
   postId: number
   likes: number // количество лайков в посте
@@ -45,6 +42,7 @@ export interface IPostItem {
   tags: {
     nodes: {
       name: string
+      slug: string
     }[]
   }
 }
@@ -52,10 +50,10 @@ export interface IPostItem {
 export interface ITagItem {
   id: number
   selectStatus: boolean
+  slug: string
   title: string
 }
 
-// запрос за авторами
 export interface IAuthorItem {
   userId: number
   name: string
@@ -75,5 +73,11 @@ export interface IAuthorItem {
     linkedinUrl: string | null
     redditUrl: string | null
     twitterUrl: string | null
+  }
+}
+
+export interface IPageInfo {
+  offsetPagination: {
+    total: number
   }
 }

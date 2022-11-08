@@ -5,50 +5,88 @@ import type { NextPage } from "next";
 import Head from "next/head";
 
 import { client } from "@utils";
-import { GET_AUTHORS, GET_AUTHOR_BY_SLUG } from "@queries";
-import { IAuthorItem } from "@models";
+import { GET_POSTS_BY_AUTHOR, GET_AUTHOR_BY_SLUG } from "@queries";
+import { IAuthorItem, IPostItem } from "@models";
 import {
   AuthorSection,
   PostsSection,
   Button,
+  Loader,
 } from "@components";
 
 import st from "@styles/pages/authors/author.module.css";
 
-export async function getStaticPaths() {
-  const { data } = await client.query({
-    query: GET_AUTHORS,
-  });
-
-  return {
-    paths: data.users.nodes.map((user: IAuthorItem) => ({ params: { slug: user.slug } })),
-    fallback: false,
-  };
-}
+const POSTS_PER_PAGE = 2;
 
 export const getServerSideProps = async ({ params }: any) => {
-  const { data } = await client.query({
+  const { data: authorData } = await client.query({
     query: GET_AUTHOR_BY_SLUG,
     variables: {
       id: params.slug,
     }
   });
 
+  const { data: authorPosts } = await client.query({
+    query: GET_POSTS_BY_AUTHOR,
+    variables: {
+      authorName: params.slug,
+      offset: 0,
+      size: POSTS_PER_PAGE,
+    }
+  });
+
+  let pages = null;
+  if(authorPosts.posts.pageInfo.offsetPagination.total && authorPosts.posts.pageInfo.offsetPagination.total > POSTS_PER_PAGE ) {
+    pages = Math.ceil(authorPosts.posts.pageInfo.offsetPagination.total / POSTS_PER_PAGE);
+  }
+
   return {
     props: {
-      author: data.user,
+      author: authorData.user,
+      postsData: authorPosts.posts.nodes,
+      postsPages: pages,
     },
-    revalidate: 1,
   };
 };
 
 type Props = {
   author: IAuthorItem
+  postsData: IPostItem[]
+  postsPages: number
 }
 
 const Author: NextPage<Props> = ({
   author,
+  postsData,
+  postsPages,
 }) => {
+  const [loaded, setLoaded] = useState(true);
+
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [totalPages, setTotalPages] = useState<number | null>(postsPages);
+  const [posts, setPosts] = useState<IPostItem[]>(postsData);
+
+  const fetchNextPosts = async () => {
+    setLoaded(false);
+    const page = currentPage + 1;
+
+    console.log(author.slug);
+
+    const { data: postsResponse } = await client.query({
+      query: GET_POSTS_BY_AUTHOR,
+      variables: {
+        authorName: author.slug,
+        offset: (page - 1) * POSTS_PER_PAGE,
+        size: POSTS_PER_PAGE,
+      }
+    });
+
+    setTotalPages(Math.ceil(postsResponse.posts.pageInfo.offsetPagination.total / POSTS_PER_PAGE));
+    setCurrentPage(page);
+    setPosts([...posts, ...postsResponse.posts.nodes]);
+    setLoaded(true);
+  };
+
   return (
     <>
       <Head>
@@ -84,21 +122,31 @@ const Author: NextPage<Props> = ({
           ) }
         </Box>
 
-        { author.posts.nodes.length > 0 && (
+        { posts.length > 0 && (
           <Box className={ st.footer }>
-            <PostsSection data={ author.posts.nodes }/>
+            { !loaded && (
+              <Loader backgroundColor="rgb(16 19 19 / 10%)"/>
+            ) }
 
-            {/* <Box
-              component="footer"
-              className={ st["footer-more"] }
-              mt={ 3 }
-            >
-              <Button
-                style="secondary"
+            <PostsSection data={ posts }/>
+
+            { totalPages && currentPage < totalPages && (
+              <Box
+                component="footer"
+                className={ st.footer }
+                mt={ 3 }
+                mb={ 1 }
               >
-                Show next 10
-              </Button>
-            </Box> */}
+                <Button
+                  style="secondary"
+                  onClick={ fetchNextPosts }
+                >
+                  <>
+                    Show next { POSTS_PER_PAGE }
+                  </>
+                </Button>
+              </Box>
+            ) }
           </Box>
         ) }
       </Box>

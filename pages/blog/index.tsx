@@ -1,4 +1,4 @@
-import { useEffect, useState  } from "react";
+import { useState  } from "react";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import type { NextPage } from "next";
@@ -28,6 +28,8 @@ import {
 
 import st from "@styles/pages/blog/blog.module.css";
 
+const POSTS_PER_PAGE = 3;
+
 export const getServerSideProps = async (context: any) => {
   const { query } = context;
   const { tags } = query;
@@ -37,7 +39,8 @@ export const getServerSideProps = async (context: any) => {
       query: GET_POSTS_BY_TAGS,
       variables: {
         tags,
-        perPage: 2,
+        offset: 0,
+        size: POSTS_PER_PAGE,
       }
     });
 
@@ -45,7 +48,8 @@ export const getServerSideProps = async (context: any) => {
       query: GET_POSTS_BY_CATEGORY,
       variables: {
         categoryName: "Highlighted",
-        perPage: 3,
+        offset: 0,
+        size: 3,
       }
     });
 
@@ -53,7 +57,8 @@ export const getServerSideProps = async (context: any) => {
       query: GET_POSTS_BY_CATEGORY,
       variables: {
         categoryName: "Featured",
-        perPage: 3,
+        offset: 0,
+        size: 3,
       }
     });
 
@@ -63,6 +68,10 @@ export const getServerSideProps = async (context: any) => {
 
     const { data: authorsResponse } = await client.query({
       query: GET_AUTHORS,
+      variables: {
+        offset: 0,
+        size: 5,
+      }
     });
 
     let tagsD: ITagItem[] = [];
@@ -70,9 +79,15 @@ export const getServerSideProps = async (context: any) => {
     if(tagsResponse.tags.nodes) {
       tagsD = tagsResponse.tags.nodes.map((tag: any, it: number) => ({
         id: it,
-        selectStatus: tags ? tags.toLowerCase().includes(tag.name.toLowerCase()) : false,
+        selectStatus: tags ? tags.toLowerCase().includes(tag.slug.toLowerCase()) : false,
+        slug: tag.slug,
         title: tag.name,
       }));
+    }
+
+    let pages = null;
+    if(postsResponse.posts?.pageInfo?.offsetPagination?.total && postsResponse.posts.pageInfo.offsetPagination.total > POSTS_PER_PAGE ) {
+      pages = Math.ceil(postsResponse.posts.pageInfo.offsetPagination.total / POSTS_PER_PAGE);
     }
 
     return {
@@ -80,6 +95,7 @@ export const getServerSideProps = async (context: any) => {
         authorsData: authorsResponse.users.nodes,
         postsData: postsResponse.posts.nodes,
         tagsData: tagsD,
+        postsPages: pages,
         heroItems: featuredResponse.posts.nodes,
         highlightItems: highlightResponse.posts.nodes,
       }
@@ -95,6 +111,7 @@ type Props = {
   tagsData: ITagItem[]
   heroItems: IPostItem[]
   highlightItems: IPostItem[]
+  postsPages: number
 }
 
 const Blog: NextPage<Props> = ({
@@ -103,10 +120,13 @@ const Blog: NextPage<Props> = ({
   tagsData,
   heroItems,
   highlightItems,
+  postsPages,
 }: Props) => {
   const router = useRouter();
   const [loaded, setLoaded] = useState(true);
 
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [totalPages, setTotalPages] = useState<number | null>(postsPages);
   const [posts, setPosts] = useState<IPostItem[]>(postsData);
   const [tags, setTags] = useState<ITagItem[]>(tagsData);
 
@@ -115,20 +135,48 @@ const Blog: NextPage<Props> = ({
     setLoaded(false);
 
     const activeTags = updatedTags.filter((tag: ITagItem) => (tag.selectStatus));
-    const tagsQuery = activeTags.map((tag: ITagItem) => tag.title.toLocaleLowerCase()).join(",");
+    const tagsQuery = activeTags.map((tag: ITagItem) => tag.slug.toLocaleLowerCase()).join(",");
 
     const { data: postsResponse } = await client.query({
       query: GET_POSTS_BY_TAGS,
       variables: {
         tags: tagsQuery,
-        perPage: 2,
+        offset: 0,
+        size: POSTS_PER_PAGE,
+      }
+    });
+
+    const queryString = tagsQuery.length > 0 ? `/blog?tags=${ tagsQuery }` : "/blog";
+
+    router.push(queryString, undefined, { shallow: true });
+    setTotalPages(Math.ceil(postsResponse.posts.pageInfo.offsetPagination.total / POSTS_PER_PAGE));
+    setCurrentPage(1);
+    setPosts(postsResponse.posts.nodes);
+    setLoaded(true);
+  };
+
+  const fetchNextPosts = async () => {
+    setLoaded(false);
+    const page = currentPage + 1;
+
+    const activeTags = tags.filter((tag: ITagItem) => (tag.selectStatus));
+    const tagsQuery = activeTags.map((tag: ITagItem) => tag.slug.toLocaleLowerCase()).join(",");
+
+    const { data: postsResponse } = await client.query({
+      query: GET_POSTS_BY_TAGS,
+      variables: {
+        tags: tagsQuery,
+        offset: (page - 1) * POSTS_PER_PAGE,
+        size: POSTS_PER_PAGE,
       }
     });
 
     const queryString = tagsQuery.length > 0 ? `/blog?tags=${tagsQuery}` : "/blog";
 
     router.push(queryString, undefined, { shallow: true });
-    setPosts(postsResponse.posts.nodes);
+    setTotalPages(Math.ceil(postsResponse.posts.pageInfo.offsetPagination.total / POSTS_PER_PAGE));
+    setCurrentPage(page);
+    setPosts([...posts, ...postsResponse.posts.nodes]);
     setLoaded(true);
   };
 
@@ -170,23 +218,29 @@ const Blog: NextPage<Props> = ({
                 component="section"
                 mb={ { xs: 5, md: 0 } }
               >
-                { !loaded ? (
-                  <Loader/>
-                ) : (
-                  <PostsSection data={ posts }/>
+                { !loaded && (
+                  <Loader backgroundColor="rgb(16 19 19 / 10%)"/>
                 ) }
 
-                {/* <Box
-                  component="footer"
-                  className={ st.footer }
-                  mt={ 3 }
-                >
-                  <Button
-                    style="secondary"
+                <PostsSection data={ posts }/>
+
+                { totalPages && currentPage < totalPages && (
+                  <Box
+                    component="footer"
+                    className={ st.footer }
+                    mt={ 3 }
+                    mb={ 1 }
                   >
-                    Show next 10
-                  </Button>
-                </Box> */}
+                    <Button
+                      style="secondary"
+                      onClick={ fetchNextPosts }
+                    >
+                      <>
+                        Show next { POSTS_PER_PAGE }
+                      </>
+                    </Button>
+                  </Box>
+                ) }
               </Box>
             ) }
 

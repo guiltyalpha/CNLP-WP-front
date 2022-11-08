@@ -20,7 +20,6 @@ export const getServerSideProps = async () => {
     props: {
       authors: authorsResponse.users.nodes,
     },
-    revalidate: 1,
   };
 };
 
