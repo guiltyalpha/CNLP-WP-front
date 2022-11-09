@@ -3,7 +3,6 @@ import { Box } from "@mui/material";
 
 import Link from "next/link";
 
-
 import { IAuthorItem } from "@models";
 import { Icon } from "@components";
 
@@ -32,7 +31,7 @@ export const AuthorsSection = ({
             { authors.length > 0 && authors.map((author: IAuthorItem) => (
               <li
                 className={ st.item }
-                key={ author.userId }
+                key={ author.databaseId }
               >
                 <Item data={ author } />
               </li>

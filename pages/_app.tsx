@@ -44,12 +44,12 @@ const MyApp = ({
   emotionCache = clientSideEmotionCache,
   pageProps
 }: MyAppProps) => {
-  console.group("ENV: ");
-  console.log("17:20");
-  console.log("NEXT_PUBLIC_BLOG_HOST: ", process.env.NEXT_PUBLIC_BLOG_HOST);
-  console.log("NEXT_PUBLIC_BLOG_DOMEN: ", process.env.NEXT_PUBLIC_BLOG_DOMEN);
-  console.log("NEXT_PUBLIC_S3_BUCKET: ", process.env.NEXT_PUBLIC_S3_BUCKET);
-  console.groupEnd();
+  // console.group("ENV: ");
+  // console.log("17:20");
+  // console.log("NEXT_PUBLIC_BLOG_HOST: ", process.env.NEXT_PUBLIC_BLOG_HOST);
+  // console.log("NEXT_PUBLIC_BLOG_DOMEN: ", process.env.NEXT_PUBLIC_BLOG_DOMEN);
+  // console.log("NEXT_PUBLIC_S3_BUCKET: ", process.env.NEXT_PUBLIC_S3_BUCKET);
+  // console.groupEnd();
 
   // useEffect(() => {
   //   if (process.env.NEXT_PUBLIC_ENVIRONMENT === "prod" || process.env.NEXT_PUBLIC_ENVIRONMENT === "stage") {

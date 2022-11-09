@@ -79,10 +79,10 @@ export const Item = ({
               className={ st["author-image"] }
               mr={ 1.5 }
             >
-              { data.author.node?.authorsImage?.authorImg?.uri ? (
+              { data.customAuthors.nodes && data.customAuthors.nodes[0]?.authorsImage.authorImg?.mediaDetails.sizes[3].sourceUrl ? (
                 <Image
-                  src={ data.author.node.authorsImage.authorImg.uri }
-                  alt={ data.author.node.name }
+                  src={ data.customAuthors.nodes[0]?.authorsImage.authorImg?.mediaDetails.sizes[3].sourceUrl }
+                  alt={ data.customAuthors.nodes[0]?.name || "" }
                   objectFit="cover"
                   width="48"
                   height="48"
@@ -97,8 +97,8 @@ export const Item = ({
               ) }
             </Box>
 
-            { data.author.node && data.author.node.name && (
-              <p className={ classnames(st["author-text"], "c-font-20-24 c-fw-500 c-font-color") }>{ data.author.node.name }</p>
+            { data.customAuthors.nodes && data.customAuthors.nodes[0]?.name && (
+              <p className={ classnames(st["author-text"], "c-font-20-24 c-fw-500 c-font-color") }>{ data.customAuthors.nodes[0]?.name }</p>
             ) }
           </div>
 

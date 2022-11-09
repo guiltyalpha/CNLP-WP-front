@@ -32,13 +32,28 @@ export const GET_POSTS_BY_TAGS = gql`
             slug
           }
         }
-        author {
-          node {
+        customAuthors {
+          nodes {
+            databaseId
             name
+            slug
+            description
             authorsImage {
               authorImg {
-                uri
+                mediaDetails {
+                  sizes {
+                    name
+                    sourceUrl
+                  }
+                }
               }
+            }
+            authorsSocialLinks {
+              facebookUrl
+              instagramUrl
+              redditUrl
+              linkedinUrl
+              twitterUrl
             }
           }
         }
@@ -53,8 +68,10 @@ export const GET_POSTS_BY_TAGS = gql`
 `;
 
 export const GET_POSTS_BY_AUTHOR = gql`
-  query GET_POSTS_BY_AUTHOR($authorName: String = "", $offset: Int = 0, $size: Int = 10) {
-    posts(where: {authorName: $authorName, offsetPagination: {size: $size, offset: $offset}}) {
+  query GET_POSTS_BY_AUTHOR($terms: [String] = "", $offset: Int = 0, $size: Int = 10) {
+    posts(
+      where: {offsetPagination: {offset: $offset, size: $size}, taxQuery: {taxArray: {field: SLUG, taxonomy: CUSTOMAUTHOR, terms: $terms}}}
+    ) {
       nodes {
         title(format: RENDERED)
         excerpt(format: RENDERED)
@@ -84,13 +101,28 @@ export const GET_POSTS_BY_AUTHOR = gql`
             slug
           }
         }
-        author {
-          node {
+        customAuthors {
+          nodes {
+            databaseId
             name
+            slug
+            description
             authorsImage {
               authorImg {
-                uri
+                mediaDetails {
+                  sizes {
+                    name
+                    sourceUrl
+                  }
+                }
               }
+            }
+            authorsSocialLinks {
+              facebookUrl
+              instagramUrl
+              redditUrl
+              linkedinUrl
+              twitterUrl
             }
           }
         }
@@ -136,26 +168,31 @@ export const GET_POSTS_BY_CATEGORY = gql`
             slug
           }
         }
-        author {
-          node {
+        customAuthors {
+          nodes {
+            databaseId
             name
+            slug
+            description
             authorsImage {
               authorImg {
-                uri
+                mediaDetails {
+                  sizes {
+                    name
+                    sourceUrl
+                  }
+                }
               }
+            }
+            authorsSocialLinks {
+              facebookUrl
+              instagramUrl
+              redditUrl
+              linkedinUrl
+              twitterUrl
             }
           }
         }
-      }
-    }
-  }
-`;
-
-export const GET_POSTS_SLUGS = gql`
-  query GET_POST_SLUGS {
-    posts {
-      nodes {
-        slug
       }
     }
   }
@@ -180,10 +217,29 @@ export const GET_POST_BY_SLUG = gql`
       }
       title(format: RENDERED)
       content(format: RENDERED)
-      author {
-        node {
-          slug
+      customAuthors {
+        nodes {
+          databaseId
           name
+          slug
+          description
+          authorsImage {
+            authorImg {
+              mediaDetails {
+                sizes {
+                  name
+                  sourceUrl
+                }
+              }
+            }
+          }
+          authorsSocialLinks {
+            facebookUrl
+            instagramUrl
+            redditUrl
+            linkedinUrl
+            twitterUrl
+          }
           posts {
             nodes {
               postId
@@ -199,12 +255,18 @@ export const GET_POST_BY_SLUG = gql`
                   name
                 }
               }
-              author {
-                node {
+              customAuthors {
+                nodes {
                   name
+                  slug
                   authorsImage {
                     authorImg {
-                      uri
+                      mediaDetails {
+                        sizes {
+                          name
+                          sourceUrl
+                        }
+                      }
                     }
                   }
                 }
@@ -213,20 +275,6 @@ export const GET_POST_BY_SLUG = gql`
               excerpt(format: RENDERED)
               slug
             }
-          }
-          authorsImage {
-            authorImg {
-              uri
-            }
-          }
-          description
-          authorsSocialLinks {
-            facebookUrl
-            fieldGroupName
-            instagramUrl
-            linkedinUrl
-            redditUrl
-            twitterUrl
           }
         }
       }

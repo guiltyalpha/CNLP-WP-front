@@ -22,10 +22,10 @@ export const Item = ({
           className={ st["author-image"] }
           mr={ 1.5 }
         >
-          { data.authorsImage.authorImg?.uri ? (
+          { data && data.authorsImage.authorImg?.mediaDetails.sizes[3].sourceUrl ? (
             <Image
-              src={ data.authorsImage.authorImg?.uri }
-              alt={ data.name }
+              src={ data.authorsImage.authorImg?.mediaDetails.sizes[3].sourceUrl }
+              alt={ data.name || "" }
               objectFit="cover"
               width="48"
               height="48"
@@ -42,12 +42,12 @@ export const Item = ({
 
         { data.name && <p className={ classnames(st["author-text"], "c-font-16-22 c-fw-500 c-font-color") }>{ data.name }</p> }
 
-        { data.posts.nodes && data.posts.nodes.length > 0 && (
+        { data.posts.pageInfo.offsetPagination.total && (
           <Box
             className="c-font-14-20 c-font-color-10"
             component="p"
             ml="auto"
-          >{ data.posts.nodes.length } articles</Box>
+          >{ data.posts.pageInfo.offsetPagination.total } articles</Box>
         ) }
       </a>
     </Link>

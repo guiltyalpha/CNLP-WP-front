@@ -8,7 +8,8 @@ import { useRouter } from "next/router";
 import { client } from "@utils";
 import {
   GET_POSTS_BY_TAGS,
-  GET_TAGS, GET_POSTS_BY_CATEGORY,
+  GET_TAGS,
+  GET_POSTS_BY_CATEGORY,
   GET_AUTHORS,
 } from "@queries";
 import {
@@ -44,19 +45,19 @@ export const getServerSideProps = async (context: any) => {
       }
     });
 
-    const { data: highlightResponse } = await client.query({
+    const { data: featuredResponse } = await client.query({
       query: GET_POSTS_BY_CATEGORY,
       variables: {
-        categoryName: "Highlighted",
+        categoryName: "Featured",
         offset: 0,
         size: 3,
       }
     });
 
-    const { data: featuredResponse } = await client.query({
+    const { data: highlightResponse } = await client.query({
       query: GET_POSTS_BY_CATEGORY,
       variables: {
-        categoryName: "Featured",
+        categoryName: "Highlighted",
         offset: 0,
         size: 3,
       }
@@ -68,10 +69,6 @@ export const getServerSideProps = async (context: any) => {
 
     const { data: authorsResponse } = await client.query({
       query: GET_AUTHORS,
-      variables: {
-        offset: 0,
-        size: 5,
-      }
     });
 
     let tagsD: ITagItem[] = [];
@@ -92,12 +89,12 @@ export const getServerSideProps = async (context: any) => {
 
     return {
       props: {
-        authorsData: authorsResponse.users.nodes,
         postsData: postsResponse.posts.nodes,
-        tagsData: tagsD,
         postsPages: pages,
         heroItems: featuredResponse.posts.nodes,
         highlightItems: highlightResponse.posts.nodes,
+        authorsData: authorsResponse.customAuthors.nodes,
+        tagsData: tagsD,
       }
     };
   } catch (error) {
@@ -115,19 +112,19 @@ type Props = {
 }
 
 const Blog: NextPage<Props> = ({
-  authorsData,
   postsData,
-  tagsData,
+  postsPages,
   heroItems,
   highlightItems,
-  postsPages,
+  authorsData,
+  tagsData,
 }: Props) => {
   const router = useRouter();
   const [loaded, setLoaded] = useState(true);
 
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [totalPages, setTotalPages] = useState<number | null>(postsPages);
   const [posts, setPosts] = useState<IPostItem[]>(postsData);
+  const [totalPages, setTotalPages] = useState<number | null>(postsPages);
   const [tags, setTags] = useState<ITagItem[]>(tagsData);
 
   const fetchPostsByTags = async (updatedTags: ITagItem[]) => {

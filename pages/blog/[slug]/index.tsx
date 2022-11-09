@@ -9,7 +9,7 @@ import { client } from "@utils";
 import {
   IPostItem,
 } from "@models";
-import { GET_POST_BY_SLUG } from "@queries";
+import { GET_POST_BY_SLUG, GET_POSTS_BY_TAGS } from "@queries";
 
 import {
   TagsSection,
@@ -32,7 +32,16 @@ export const getServerSideProps = async ({ params }: any) => {
       }
     });
 
-    const posts = data.postBy.author.node.posts.nodes;
+    const { data: postsResponse } = await client.query({
+      query: GET_POSTS_BY_TAGS,
+      variables: {
+        tags: "",
+        offset: 0,
+        size: 20,
+      }
+    });
+
+    const posts = postsResponse.posts.nodes;
     let nextPage = null;
     let prevPage = null;
     let suggestedPosts: IPostItem[] | null = null;
@@ -257,17 +266,17 @@ const Article: NextPage<Props> = ({
         ) }
 
         <Box className={ st.right }>
-          <Box
-            className={ st.author }
-            mb={ { xs: 5, sm: 5 } }
-          >
-            { post.author.node && (
+          { post.customAuthors.nodes && post.customAuthors.nodes[0] && (
+            <Box
+              className={ st.author }
+              mb={ { xs: 5, sm: 5 } }
+            >
               <AuthorSection
-                author={ post.author.node }
+                author={ post.customAuthors.nodes[0] }
                 type="links"
               />
-            ) }
-          </Box>
+            </Box>
+          ) }
 
           <Box
             className={ classnames(st.tags) }

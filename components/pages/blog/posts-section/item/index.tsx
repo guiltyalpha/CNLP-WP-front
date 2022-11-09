@@ -31,7 +31,7 @@ export const Item = ({
           ) }
 
           { data.hasVideo?.hasVideo && (
-            <div className={ classnames(st.video, st.icon, st["video-desctop"])  }>
+            <div className={ classnames(st.video, st.icon, st["video-desctop"]) }>
               <Icon
                 name="video"
                 size="24"
@@ -55,15 +55,15 @@ export const Item = ({
               className={ st["author-image"] }
               mr={ 1 }
             >
-              { data.author.node?.authorsImage?.authorImg?.uri ? (
+              { data.customAuthors.nodes && data.customAuthors.nodes[0]?.authorsImage.authorImg?.mediaDetails.sizes[3].sourceUrl ? (
                 <Image
-                  src={ data.author.node?.authorsImage?.authorImg?.uri }
-                  alt={ data.author.node.name || "" }
+                  src={ data.customAuthors.nodes[0]?.authorsImage.authorImg.mediaDetails.sizes[3].sourceUrl }
+                  alt={ data.customAuthors.nodes[0]?.name || "" }
                   objectFit="cover"
                   width="24"
                   height="24"
                   placeholder="empty"
-                  priority={ false}
+                  priority={ false }
                 />
               ) : (
                 <Icon
@@ -73,7 +73,9 @@ export const Item = ({
               ) }
             </Box>
 
-            { data.author.node?.name  && <p className={ classnames(st["author-text"], "c-font-14-17 c-fw-500 c-font-color") }>{ data.author.node.name  }</p> }
+            { data.customAuthors.nodes && data.customAuthors.nodes[0]?.name && (
+              <p className={ classnames(st["author-text"], "c-font-14-17 c-fw-500 c-font-color") }>{ data.customAuthors.nodes[0]?.name }</p>
+            ) }
           </div>
         </div>
 
@@ -103,7 +105,7 @@ export const Item = ({
 
             <div className={ st.soc }>
               { data.hasVideo?.hasVideo && (
-                <div className={ classnames(st.video, st["video-mobile"])  }>
+                <div className={ classnames(st.video, st["video-mobile"]) }>
                   <Icon
                     name="video"
                     size="24"
@@ -135,20 +137,27 @@ export const Item = ({
               className={ st["author-image"] }
               mr={ 1 }
             >
-              { data.author.node?.authorsImage?.authorImg?.uri && (
+              { data.customAuthors.nodes && data.customAuthors.nodes[0]?.authorsImage.authorImg?.mediaDetails.sizes[3].sourceUrl ? (
                 <Image
-                  src={ data.author.node?.authorsImage?.authorImg?.uri }
-                  alt={ data.author.node.name || "" }
+                  src={ data.customAuthors.nodes[0]?.authorsImage.authorImg.mediaDetails.sizes[3].sourceUrl }
+                  alt={ data.customAuthors.nodes[0]?.name || "" }
                   objectFit="cover"
                   width="24"
                   height="24"
                   placeholder="empty"
-                  priority={ false}
+                  priority={ false }
+                />
+              ) : (
+                <Icon
+                  name="image-error"
+                  size="10"
                 />
               ) }
             </Box>
 
-            { data.author.node?.name  && <p className={ classnames(st["author-text"], "c-font-14-17 c-fw-500 c-font-color") }>{ data.author.node.name  }</p> }
+            { data.customAuthors.nodes && data.customAuthors.nodes[0]?.name && (
+              <p className={ classnames(st["author-text"], "c-font-14-17 c-fw-500 c-font-color") }>{ data.customAuthors.nodes[0]?.name }</p>
+            ) }
           </div>
 
           { data.excerpt && (

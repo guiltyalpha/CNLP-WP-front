@@ -1,8 +1,8 @@
 export interface IPostItem {
   postId: number
   likes: number // количество лайков в посте
-  author: {
-    node: IAuthorItem | null
+  customAuthors: {
+    nodes: IAuthorItem[] | null | undefined
   }
   dateGmt: string
   readTime: {
@@ -55,24 +55,48 @@ export interface ITagItem {
 }
 
 export interface IAuthorItem {
-  userId: number
+  databaseId: number
   name: string
-  authorsImage: {
-    authorImg: {
-      uri: string | null
-    } | null
-  }
-  posts: {
-    nodes: IPostItem[] | null
-  }
   slug: string
   description: string | null
+  authorsImage: {
+    authorImg: {
+      mediaDetails: {
+        sizes: [
+          {
+            sourceUrl: string | null
+            name: "medium"
+          },
+          {
+            sourceUrl: string | null
+            name: "large"
+          },
+          {
+            sourceUrl: string | null
+            name: "thumbnail"
+          },
+          {
+            sourceUrl: string | null
+            name: "medium_large"
+          }
+        ]
+      }
+    } | null
+  }
   authorsSocialLinks: {
     facebookUrl: string | null
     instagramUrl: string | null
-    linkedinUrl: string | null
     redditUrl: string | null
+    linkedinUrl: string | null
     twitterUrl: string | null
+  }
+  posts: {
+    nodes: IPostItem[] | null
+    pageInfo: {
+      offsetPagination: {
+        total: number | null
+      }
+    }
   }
 }
 

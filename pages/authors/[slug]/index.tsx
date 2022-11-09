@@ -30,7 +30,7 @@ export const getServerSideProps = async ({ params }: any) => {
     const { data: authorPosts } = await client.query({
       query: GET_POSTS_BY_AUTHOR,
       variables: {
-        authorName: params.slug,
+        terms: params.slug,
         offset: 0,
         size: POSTS_PER_PAGE,
       }
@@ -42,7 +42,7 @@ export const getServerSideProps = async ({ params }: any) => {
       pages = Math.ceil(authorPosts.posts.pageInfo.offsetPagination.total / POSTS_PER_PAGE);
     }
 
-    if(!authorData.user) {
+    if(!authorData.customAuthor) {
       return {
         notFound: true,
       };
@@ -50,7 +50,7 @@ export const getServerSideProps = async ({ params }: any) => {
 
     return {
       props: {
-        author: authorData.user,
+        author: authorData.customAuthor,
         postsData: authorPosts.posts.nodes,
         postsPages: pages,
       },

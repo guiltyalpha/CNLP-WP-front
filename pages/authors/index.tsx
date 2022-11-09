@@ -19,7 +19,7 @@ export const getServerSideProps = async () => {
 
     return {
       props: {
-        authors: authorsResponse.users.nodes,
+        authors: authorsResponse.customAuthors.nodes,
       },
     };
   } catch (error) {
@@ -62,7 +62,7 @@ const Authors: NextPage<Props> = ({
               >
                 <Masonry gutter="12px">
                   { authors.map((author: IAuthorItem) => (
-                    <div className={ st.item } key={ author.userId }>
+                    <div className={ st.item } key={ author.databaseId }>
                       <AuthorSection
                         author={ author }
                         type="links"

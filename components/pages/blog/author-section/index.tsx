@@ -26,10 +26,10 @@ export const AuthorSection = ({
           className={ st["author-image"] }
           mr={ 1.5 }
         >
-          { author.authorsImage?.authorImg?.uri ? (
+          { author.authorsImage.authorImg?.mediaDetails.sizes[3].sourceUrl ? (
             <Image
-              src={ author.authorsImage.authorImg.uri }
-              alt={ author.name }
+              src={ author.authorsImage.authorImg?.mediaDetails.sizes[3].sourceUrl }
+              alt={ author.name || "" }
               objectFit="cover"
               width="80"
               height="80"
@@ -87,6 +87,18 @@ export const AuthorSection = ({
         >
           <Link href={`/authors/${ author.slug }`}>
             <a className={ classnames(st.link, "c-font-14-20 c-font-color-10") }>Other articles <Icon style={ { transform: "rotate(90deg)" } } name="arrow-straight" size="16"/></a>
+          </Link>
+        </Box>
+      ) }
+
+      { author.posts?.nodes && author.posts?.nodes.length < 3 &&  type === "links" && (
+        <Box
+          className={ st.footer }
+          component="footer"
+          mt={ 2 }
+        >
+          <Link href={`/authors/${ author.slug }`}>
+            <a className={ classnames(st.link, "c-font-14-20 c-font-color-10") }>Autors page <Icon style={ { transform: "rotate(90deg)" } } name="arrow-straight" size="16"/></a>
           </Link>
         </Box>
       ) }
