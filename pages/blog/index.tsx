@@ -31,6 +31,10 @@ import st from "@styles/pages/blog/blog.module.css";
 const POSTS_PER_PAGE = 10;
 
 export const getServerSideProps = async (context: any) => {
+  if (context.res) {
+    context.res.setHeader("Cache-Control", "no-store");
+  }
+
   const { query } = context;
   const { tags } = query;
 
