@@ -31,11 +31,6 @@ import st from "@styles/pages/blog/blog.module.css";
 const POSTS_PER_PAGE = 10;
 
 export const getServerSideProps = async (context: any) => {
-  context.res.setHeader(
-    "Cache-Control",
-    "public, s-maxage=10, stale-while-revalidate=59"
-  );
-
   const { query } = context;
   const { tags } = query;
 
