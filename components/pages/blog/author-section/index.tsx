@@ -11,7 +11,7 @@ import { Icon, SocialMedia } from "@components";
 import st from "./author.module.css";
 
 type Props = {
-  currentPostSlug: string
+  currentPostSlug?: string
   author: IAuthorItem
   type: "info" | "links"
 }

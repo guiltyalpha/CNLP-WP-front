@@ -118,7 +118,7 @@ const Article: NextPage<Props> = ({
         <meta name="description" content={ post.seo.metaDesc } />
         <meta name="keywords" content={ post.seo.metaKeywords } />
 
-        <meta name="author" content={ post.customAuthors?.nodes ? post.customAuthors?.nodes[0].name : "" } />
+        <meta name="author" content={ post.customAuthors?.nodes && post.customAuthors?.nodes[0] ? post.customAuthors?.nodes[0].name : "" } />
 
         <meta property="og:title" content={ post.seo.title } />
         <meta property="og:type" content={ post.seo.opengraphType } />
