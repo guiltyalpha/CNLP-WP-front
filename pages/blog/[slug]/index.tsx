@@ -200,7 +200,7 @@ const Article: NextPage<Props> = ({
           >{ post.title }</Box>
 
           <Box
-            className={ classnames("c-font-color") }
+            className={ classnames("c-font-color wp-container") }
             dangerouslySetInnerHTML={ { __html: post.content || "" } }
           />
         </Box>

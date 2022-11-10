@@ -6,9 +6,6 @@ import Head from "next/head";
 import Router from "next/router";
 
 import "nprogress/nprogress.css";
-import "@styles/wp/common.css";
-import "@styles/wp/style.css";
-import "@styles/wp/theme.css";
 
 import "lazysizes";
 import "overlayscrollbars/css/OverlayScrollbars.css";
