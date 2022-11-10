@@ -192,8 +192,18 @@ const Article: NextPage<Props> = ({
         <Box
           className={ classnames(st.content, "c-font-color") }
           mb={ { xs: 3 } }
-          dangerouslySetInnerHTML={ { __html: post.content || "" } }
-        />
+        >
+          <Box
+            component="h1"
+            className="c-font-20-24 c-sm-font-32-38 c-md-font-48-56 c-fw-500 c-font-color"
+            mb={ 2 }
+          >{ post.title }</Box>
+
+          <Box
+            className={ classnames("c-font-color") }
+            dangerouslySetInnerHTML={ { __html: post.content || "" } }
+          />
+        </Box>
 
         <Box
           className={ st["footer-nav"]}
@@ -287,6 +297,7 @@ const Article: NextPage<Props> = ({
               mb={ { xs: 5, sm: 5 } }
             >
               <AuthorSection
+                currentPostSlug={ post.slug }
                 author={ post.customAuthors.nodes[0] }
                 type="links"
               />

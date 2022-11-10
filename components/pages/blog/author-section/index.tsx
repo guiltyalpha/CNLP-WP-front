@@ -11,11 +11,13 @@ import { Icon, SocialMedia } from "@components";
 import st from "./author.module.css";
 
 type Props = {
+  currentPostSlug: string
   author: IAuthorItem
   type: "info" | "links"
 }
 
 export const AuthorSection = ({
+  currentPostSlug,
   author,
   type,
 }: Props) => {
@@ -44,7 +46,6 @@ export const AuthorSection = ({
           ) }
         </Box>
 
-
         <section className={ st.inf }>
           { author.name && <p className={ classnames(st["author-text"], "c-font-16-22 c-fw-500 c-font-color") }>{ author.name }</p> }
 
@@ -62,9 +63,12 @@ export const AuthorSection = ({
         </section>
       </header>
 
-      { author.posts?.nodes && author.posts?.nodes.length > 0 && type === "links" && (
-        <div className={ classnames({ [st.content]: author.posts.nodes.length > 3 }) }>
-          { author.posts?.nodes.slice(0, 3).map((post: IPostItem) => (
+      { author.posts?.nodes && author.posts?.nodes.length > 1 && type === "links" && (
+        <Box
+          className={ classnames({ [st.content]: author.posts.nodes.length > 3 }) }
+          mb={ 2 }
+        >
+          { author.posts?.nodes.filter((post: IPostItem) => post.slug !== currentPostSlug).slice(0, 3).map((post: IPostItem) => (
             <Link
               href={`/blog/${ post.slug }`}
               key={ post.postId }
@@ -76,14 +80,12 @@ export const AuthorSection = ({
               </a>
             </Link>
           )) }
-        </div>
+        </Box>
       ) }
 
       { author.posts?.nodes && author.posts?.nodes.length > 3 &&  type === "links" && (
         <Box
-          className={ st.footer }
           component="footer"
-          mt={ 2 }
         >
           <Link href={`/authors/${ author.slug }`}>
             <a className={ classnames(st.link, "c-font-14-20 c-font-color-10") }>Other articles <Icon style={ { transform: "rotate(90deg)" } } name="arrow-straight" size="16"/></a>
@@ -93,9 +95,7 @@ export const AuthorSection = ({
 
       { author.posts?.nodes && author.posts?.nodes.length < 3 &&  type === "links" && (
         <Box
-          className={ classnames({ [st.footer]: author.posts?.nodes && author.posts?.nodes.length > 0 }) }
           component="footer"
-          mt={ { xs: author.posts?.nodes && author.posts?.nodes.length > 0 ? 2 : 0 } }
         >
           <Link href={`/authors/${ author.slug }`}>
             <a className={ classnames(st.link, "c-font-14-20 c-font-color-10") }>Author page <Icon style={ { transform: "rotate(90deg)" } } name="arrow-straight" size="16"/></a>
