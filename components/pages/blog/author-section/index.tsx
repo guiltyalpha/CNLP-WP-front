@@ -111,10 +111,10 @@ export const AuthorSection = ({
           >About author</Box>
 
           <Box
-            className="c-font-16-22 c-font-color"
-            component="p"
+            className="c-font-color"
             mt={ 1 }
-          >{ author.description ? author.description : "..."  }</Box>
+            dangerouslySetInnerHTML={ { __html: author.description || "..." } }
+          />
         </>
       ) }
     </section>

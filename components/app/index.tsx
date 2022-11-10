@@ -9,7 +9,7 @@ import {
 // import { v4 as uuidv4 } from "uuid";
 // import { DateTime } from "luxon";
 
-import { useRouter } from "next/router";
+import Router, { useRouter } from "next/router";
 
 // import { pageName } from "@services";
 
@@ -124,13 +124,20 @@ export const App = ({
   //   }
   // }, [isWalletConnected]);
 
-  useEffect(() => {
+  Router.events.on( "routeChangeComplete", () => {
     if(scrollTo.current) {
       (scrollTo as any).current(0);
     }
+  });
 
-    // sendAnalityc();
-  }, [router.pathname]);
+  // useEffect(() => {
+  //   if(scrollTo.current) {
+  //     (scrollTo as any).current(0);
+  //   }
+
+  //   Move to global change page event -> Router.events.on( "routeChangeComplete",
+  //   sendAnalityc();
+  // }, [router.pathname]);
 
   return (
     <>
