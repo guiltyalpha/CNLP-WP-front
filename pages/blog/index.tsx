@@ -96,6 +96,27 @@ export const getServerSideProps = async (context: any) => {
       pages = Math.ceil(postsResponse.posts.pageInfo.offsetPagination.total / POSTS_PER_PAGE);
     }
 
+    let authorsData: IAuthorItem[] = [];
+
+    if(authorsResponse.customAuthors.nodes) {
+      authorsData = authorsResponse.customAuthors.nodes.sort((a: IAuthorItem, b: IAuthorItem) => {
+        const aC = a.posts.pageInfo.offsetPagination.total;
+        const bC = b.posts.pageInfo.offsetPagination.total;
+
+        // @ts-ignore
+        if (aC < bC) {
+          return 1;
+        }
+
+        // @ts-ignore
+        if (aC > bC) {
+          return -1;
+        }
+
+        return 0;
+      });
+    }
+
     return {
       props: {
         postsData: postsResponse.posts.nodes,
@@ -103,7 +124,7 @@ export const getServerSideProps = async (context: any) => {
         seoData: pageSeoResponse.pages.nodes,
         heroItems: featuredResponse.posts.nodes,
         highlightItems: highlightResponse.posts.nodes,
-        authorsData: authorsResponse.customAuthors.nodes,
+        authorsData: authorsData,
         tagsData: tagsD,
       }
     };

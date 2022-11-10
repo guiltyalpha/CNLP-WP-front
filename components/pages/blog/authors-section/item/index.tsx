@@ -47,7 +47,7 @@ export const Item = ({
             className="c-font-14-20 c-font-color-10"
             component="p"
             ml="auto"
-          >{ data.posts.pageInfo.offsetPagination.total } articles</Box>
+          >{ data.posts.pageInfo.offsetPagination.total } { data.posts.pageInfo.offsetPagination.total === 1 ? "article" : "articles" } </Box>
         ) }
       </a>
     </Link>
