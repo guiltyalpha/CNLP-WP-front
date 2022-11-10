@@ -37,13 +37,20 @@ export interface IPostItem {
         ]
       } | null
     } | null
-  }
+  } | null
   slug: string
   tags: {
     nodes: {
       name: string
       slug: string
     }[]
+  }
+  seo: {
+    title: string
+    metaDesc: string
+    metaKeywords: string
+    opengraphUrl: string
+    opengraphType: string
   }
 }
 
@@ -98,10 +105,51 @@ export interface IAuthorItem {
       }
     }
   }
+  seo: {
+    title: string
+    metaDesc: string
+    metaKeywords: string
+    opengraphUrl: string
+    opengraphType: string
+  }
 }
 
 export interface IPageInfo {
   offsetPagination: {
     total: number
   }
+}
+
+export interface IPageSEO {
+  seo: {
+    title: string
+    metaDesc: string
+    metaKeywords: string
+    opengraphUrl: string
+    opengraphType: string
+  }
+  featuredImage: {
+    node: {
+      mediaDetails: {
+        sizes: [
+          {
+            sourceUrl: string | null
+            name: "medium"
+          },
+          {
+            sourceUrl: string | null
+            name: "large"
+          },
+          {
+            sourceUrl: string | null
+            name: "thumbnail"
+          },
+          {
+            sourceUrl: string | null
+            name: "medium_large"
+          }
+        ]
+      } | null
+    } | null
+  } | null
 }

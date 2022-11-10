@@ -93,12 +93,12 @@ export const AuthorSection = ({
 
       { author.posts?.nodes && author.posts?.nodes.length < 3 &&  type === "links" && (
         <Box
-          className={ st.footer }
+          className={ classnames({ [st.footer]: author.posts?.nodes && author.posts?.nodes.length > 0 }) }
           component="footer"
-          mt={ 2 }
+          mt={ { xs: author.posts?.nodes && author.posts?.nodes.length > 0 ? 2 : 0 } }
         >
           <Link href={`/authors/${ author.slug }`}>
-            <a className={ classnames(st.link, "c-font-14-20 c-font-color-10") }>Autors page <Icon style={ { transform: "rotate(90deg)" } } name="arrow-straight" size="16"/></a>
+            <a className={ classnames(st.link, "c-font-14-20 c-font-color-10") }>Author page <Icon style={ { transform: "rotate(90deg)" } } name="arrow-straight" size="16"/></a>
           </Link>
         </Box>
       ) }

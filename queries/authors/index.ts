@@ -72,6 +72,13 @@ export const GET_AUTHOR_BY_SLUG = gql`
         redditUrl
         twitterUrl
       }
+      seo {
+        title
+        metaDesc
+        metaKeywords
+        opengraphUrl
+        opengraphType
+      }
     }
   }
 `;

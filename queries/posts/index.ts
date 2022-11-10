@@ -278,6 +278,21 @@ export const GET_POST_BY_SLUG = gql`
           }
         }
       }
+      featuredImage {
+        node {
+          mediaDetails {
+            sizes {
+              sourceUrl
+              name
+            }
+          }
+        }
+      }
+      seo {
+        title
+        metaDesc
+        metaKeywords
+      }
     }
   }
 `;
