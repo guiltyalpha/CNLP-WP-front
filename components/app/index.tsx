@@ -39,6 +39,7 @@ export const App = ({
 }: Props) => {
   const router = useRouter();
   const scrollTo = useRef(null);
+  const prevPath = useRef("");
 
   // const { address, connector } = useAccount();
 
@@ -124,17 +125,31 @@ export const App = ({
   //   }
   // }, [isWalletConnected]);
 
-  Router.events.on( "routeChangeComplete", () => {
-    if(scrollTo.current) {
-      (scrollTo as any).current(0);
+  const handleRouteStartChange = () => {
+    prevPath.current = window.location.pathname.split("/")[1];
+  };
+
+  const handleRouteCompleteChange = () => {
+    const currentLocation = window.location.pathname.split("/")[1];
+
+    if(prevPath.current === currentLocation) {
+      return;
     }
-  });
+
+    (scrollTo as any).current(0);
+  };
+
+  useEffect(() => {
+    Router.events.on("routeChangeStart", handleRouteStartChange);
+    Router.events.on("routeChangeComplete", handleRouteCompleteChange);
+
+    return () => {
+      router.events.off("routeChangeStart", handleRouteStartChange);
+      router.events.off("routeChangeComplete", handleRouteCompleteChange);
+    };
+  }, []);
 
   // useEffect(() => {
-  //   if(scrollTo.current) {
-  //     (scrollTo as any).current(0);
-  //   }
-
   //   Move to global change page event -> Router.events.on( "routeChangeComplete",
   //   sendAnalityc();
   // }, [router.pathname]);
