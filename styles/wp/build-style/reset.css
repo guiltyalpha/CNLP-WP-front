@@ -1,5 +1,6 @@
 /* stylelint-disable */
 .wp-container {
+  max-width: calc(100vw - 32px);
   display: flex;
   flex-direction: column;
 }
@@ -113,4 +114,32 @@
 .wp-block-button__link:disabled {
   background: var(--button-secondary-disabled-background-color);
   cursor: "not-allowed";
+}
+
+.wp-container .wp-block-table {
+  border: 1px solid #272A2A;
+  border-radius: 12px;
+}
+
+.wp-container .wp-block-table.is-style-regular tbody tr:nth-child(1) {
+  background: #1b2020;
+  color: rgb(255 255 255 / 41%);
+  font-size: 12px;
+  line-height: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.wp-container .wp-block-table.is-style-regular tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1)
+}
+
+.wp-container .wp-block-table.is-style-regular tbody tr:last-child {
+  border-bottom: none
+}
+
+.wp-block-table td,
+.wp-block-table th {
+  padding: 14px 20px;
+  border: none
 }

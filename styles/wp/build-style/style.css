@@ -2832,10 +2832,6 @@ pre.wp-block-verse {
   width: 100%;
 }
 
-:root {
-  /* stylelint-disable function-comma-space-after */
-  /* stylelint-enable function-comma-space-after */
-}
 :root .has-pale-pink-background-color {
   background-color: #f78da7;
 }
