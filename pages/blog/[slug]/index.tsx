@@ -241,8 +241,8 @@ const Article: NextPage<Props> = ({
           className={ st["footer-btns"] }
           mb={ { xs: 3, sm: suggestedPosts ? 5 : 0 } }
         >
-          { nav.prevPage && (
-            <Link href={ `${ nav.prevPage.slug }` }>
+          { nav.nextPage && (
+            <Link href={ `${ nav.nextPage.slug }` }>
               <a className={ st["button-link"] }>
                 <Button
                   className={ st.button }
@@ -259,8 +259,8 @@ const Article: NextPage<Props> = ({
             </Link>
           ) }
 
-          { nav.nextPage && (
-            <Link href={ `${ nav.nextPage.slug }` }>
+          { nav.prevPage && (
+            <Link href={ `${ nav.prevPage.slug }` }>
               <a className={ st["button-link"] }>
                 <Button
                   className={ st.button }
