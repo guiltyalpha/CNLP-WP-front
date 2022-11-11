@@ -10,12 +10,7 @@ export const GET_AUTHORS = gql`
         description
         authorsImage {
           authorImg {
-            mediaDetails {
-              sizes {
-                name
-                sourceUrl
-              }
-            }
+            sourceUrl(size: LARGE)
           }
         }
         authorsSocialLinks {
@@ -56,12 +51,7 @@ export const GET_AUTHOR_BY_SLUG = gql`
       description
       authorsImage {
         authorImg {
-          mediaDetails {
-            sizes {
-              name
-              sourceUrl
-            }
-          }
+          sourceUrl(size: LARGE)
         }
       }
       authorsSocialLinks {

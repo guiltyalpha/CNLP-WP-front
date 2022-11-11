@@ -45,9 +45,9 @@ export interface IAuthorItem {
   description: string | null
   authorsImage: {
     authorImg: {
-      mediaDetails: IMediaDetails | null
+      sourceUrl: string | null
     } | null
-  }
+  } | null
   authorsSocialLinks: {
     facebookUrl: string | null
     instagramUrl: string | null
@@ -91,27 +91,6 @@ export interface IPageSEO {
 
 export interface IFeaturedImage {
   node: {
-    mediaDetails: IMediaDetails | null
+    sourceUrl: string | null
   } | null
-}
-
-export interface IMediaDetails {
-  sizes: [
-    {
-      sourceUrl: string | null
-      name: "medium"
-    },
-    {
-      sourceUrl: string | null
-      name: "large"
-    },
-    {
-      sourceUrl: string | null
-      name: "thumbnail"
-    },
-    {
-      sourceUrl: string | null
-      name: "medium_large"
-    }
-  ]
 }
