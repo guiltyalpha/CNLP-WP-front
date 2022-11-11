@@ -3066,17 +3066,3 @@ pre.wp-block-verse {
   width: auto;
   z-index: 100000;
 }
-
-.wp-container {
-  display: flex;
-  flex-direction: column;
-}
-
-.wp-container p {
-  margin-bottom: 16px;
-  padding-bottom: .1px;
-}
-
-.wp-container .aligncenter {
-  align-self: center;
-}

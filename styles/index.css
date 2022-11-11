@@ -46,6 +46,7 @@
 @import url("./wp/build-style/common.css");
 @import url("./wp/build-style/style.css");
 @import url("./wp/build-style/theme.css");
+@import url("./wp/build-style/reset.css");
 
 /* default */
 @import url("./animations.css");
