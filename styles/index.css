@@ -1,0 +1,234 @@
+@import url("./wp/build-style/audio/style.css");
+@import url("./wp/build-style/button/style.css");
+@import url("./wp/build-style/buttons/style.css");
+@import url("./wp/build-style/calendar/style.css");
+@import url("./wp/build-style/categories/style.css");
+@import url("./wp/build-style/code/style.css");
+@import url("./wp/build-style/columns/style.css");
+@import url("./wp/build-style/cover/style.css");
+@import url("./wp/build-style/embed/style.css");
+@import url("./wp/build-style/file/style.css");
+@import url("./wp/build-style/gallery/style.css");
+@import url("./wp/build-style/group/style.css");
+@import url("./wp/build-style/heading/style.css");
+@import url("./wp/build-style/image/style.css");
+@import url("./wp/build-style/latest-comments/style.css");
+@import url("./wp/build-style/latest-posts/style.css");
+@import url("./wp/build-style/list/style.css");
+@import url("./wp/build-style/media-text/style.css");
+@import url("./wp/build-style/navigation/style.css");
+@import url("./wp/build-style/navigation-link/style.css");
+@import url("./wp/build-style/home-link/style.css");
+@import url("./wp/build-style/page-list/style.css");
+@import url("./wp/build-style/paragraph/style.css");
+@import url("./wp/build-style/post-author/style.css");
+@import url("./wp/build-style/post-comments/style.css");
+@import url("./wp/build-style/post-comments-form/style.css");
+@import url("./wp/build-style/post-excerpt/style.css");
+@import url("./wp/build-style/post-title/style.css");
+@import url("./wp/build-style/preformatted/style.css");
+@import url("./wp/build-style/pullquote/style.css");
+@import url("./wp/build-style/post-template/style.css");
+@import url("./wp/build-style/query-pagination/style.css");
+@import url("./wp/build-style/quote/style.css");
+@import url("./wp/build-style/rss/style.css");
+@import url("./wp/build-style/search/style.css");
+@import url("./wp/build-style/separator/style.css");
+@import url("./wp/build-style/site-logo/style.css");
+@import url("./wp/build-style/social-links/style.css");
+@import url("./wp/build-style/spacer/style.css");
+@import url("./wp/build-style/tag-cloud/style.css");
+@import url("./wp/build-style/table/style.css");
+@import url("./wp/build-style/text-columns/style.css");
+@import url("./wp/build-style/verse/style.css");
+@import url("./wp/build-style/video/style.css");
+@import url("./wp/build-style/post-featured-image/style.css");
+@import url("./wp/build-style/common.css");
+@import url("./wp/build-style/style.css");
+@import url("./wp/build-style/theme.css");
+@import url("./wp/build-style/reset.css");
+
+/* default */
+@import url("./animations.css");
+@import url("./variables.css");
+@import url("./typography.css");
+@import url("./helper.css");
+
+#start-resizable-editor-section {
+  display: none;
+}
+
+/* stylelint-disable-next-line selector-id-pattern */
+html,
+body,
+#__next {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+}
+
+body {
+  margin: 0;
+  background-color: var(--app-background-color);
+  font-family: var(--font-family-1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.os-host {
+  width: 100%;
+}
+
+.os-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.os-theme-dark > .os-scrollbar > .os-scrollbar-track > .os-scrollbar-handle,
+.os-theme-light > .os-scrollbar > .os-scrollbar-track > .os-scrollbar-handle,
+.os-theme-dark > .os-scrollbar > .os-scrollbar-track,
+.os-theme-light > .os-scrollbar > .os-scrollbar-track {
+  border-radius: 0;
+}
+
+.os-theme-dark > .os-scrollbar > .os-scrollbar-track > .os-scrollbar-handle {
+  background-color: var(--scrollbar-background-color);
+}
+
+.os-theme-dark.scroll-table > .os-scrollbar > .os-scrollbar-track > .os-scrollbar-handle {
+  width: 2px;
+  height: 4px;
+  background-color: #7e8080;
+}
+
+.os-theme-dark > .os-scrollbar:hover > .os-scrollbar-track > .os-scrollbar-handle {
+  background-color: var(--scrollbar-background-color);
+  opacity: .8;
+}
+
+.os-theme-dark.scroll-table > .os-scrollbar:hover > .os-scrollbar-track > .os-scrollbar-handle {
+  background-color: #7e8080;
+  opacity: .8;
+}
+
+.grecaptcha-badge {
+  visibility: hidden;
+}
+
+body #onesignal-slidedown-container.slide-down {
+  height: 0 !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog {
+  background: var(--header-background-color) !important;
+  box-shadow: 0 2px 6px var(--header-box-shadow-color) !important;
+  font-family: var(--font-family-1);
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-body-message {
+  color: var(--nav-menu-icon-color) !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.primary {
+  padding: 13px 24px !important;
+  min-width: auto !important;
+  white-space: nowrap !important;
+  color: var(--button-primary-text-color) !important;
+  background: var(--button-primary-background-color) !important;
+  border: 1px solid !important;
+  border-radius: 10px !important;
+  font-family: var(--font-family-1) !important;
+  font-weight: 500 !important;
+  font-size: 16px !important;
+  line-height: 20px !important;
+  border-color: transparent !important;
+  outline: none !important;
+  cursor: pointer !important;
+  transition: background-color .3s, border .3s, color .3s !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.primary:hover {
+  background: var(--button-primary-hover-background-color) !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.primary:focus {
+  background: var(--button-primary-focus-background-color) !important;
+  outline: 2px solid var(--button-primary-hover-background-color) !important;
+  outline-offset: 2px !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.primary:focus-visible {
+  outline: 2px solid var(--button-primary-hover-background-color) !important;
+  outline-offset: 2px !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.secondary {
+  padding: 13px 24px !important;
+  min-width: auto !important;
+  white-space: nowrap !important;
+  color: var(--button-secondary-text-color) !important;
+  background: var(--button-secondary-background-color) !important;
+  border: 1px solid !important;
+  font-family: var(--font-family-1) !important;
+  font-weight: 500 !important;
+  font-size: 16px !important;
+  line-height: 20px !important;
+  border-radius: 10px !important;
+  border-color: transparent !important;
+  outline: none !important;
+  cursor: pointer !important;
+  transition: background-color .3s, border .3s, color .3s !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.secondary:hover {
+  background: var(--button-secondary-hover-background-color) !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.secondary:focus {
+  background: var(--button-secondary-focus-background-color) !important;
+  outline: 2px solid var(--button-primary-hover-background-color) !important;
+  outline-offset: 2px !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.secondary:focus-visible {
+  outline: 2px solid var(--button-primary-hover-background-color) !important;
+  outline-offset: 2px !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-body {
+  margin-bottom: 20px !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-body-icon {
+  width: auto !important;
+  height: auto !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-body-icon img {
+  position: relative !important;
+  top: initial !important;
+  left: initial !important;
+  width: 35px !important;
+  height: 35px !important;
+  transform: none !important;
+}
+
+#nprogress .bar {
+  background-color: var(--scrollbar-background-color);
+}

@@ -1,0 +1,38 @@
+.wrapper {
+  padding: 16px;
+  background-color: #222727;
+  border-radius: 16px;
+}
+
+.authors {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #2d3232;
+}
+
+.item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.footer {
+  padding-top: 12px;
+  border-top: 1px solid #2d3232;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.link svg {
+  margin-left: 10px;
+}

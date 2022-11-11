@@ -1,0 +1,99 @@
+export type TLoyaltyTaskType = "fulfilled" | "visitLink" | "referralLink"  | "suggestion" | "followTwitter" | "mentionTwitter" | "tweetTwitter" | "reTweetTwitter" | "joinDiscord" | "roleDiscord" | "email";
+export type TLoyaltyTaskTitle = "Quest" | "Visit site" | "Refer friend" | "Suggestions" | "Social interaction";
+export type TTabs = "Tasks" | "Scoreboard";
+export type TStatus = "active" | "done" | "expired";
+
+export interface ILoyaltyTaskPoints {
+  total: number
+  earned: number
+  available: number
+}
+
+export interface ILoyaltyTask {
+  id: number
+  title: string
+  description: string
+  size: number
+  type: TLoyaltyTaskType
+  startAt: string | null
+  endAt: string | null
+  status: TStatus
+  points: number
+  body: {
+    link?: string
+    redirectLink?: string
+    mentionUserId?: string
+    mentionUserName?: string
+    email?: string
+    description?: string | null
+    suggestionDescription?: string
+    answer?: string
+    completedAt: string | number | undefined | null
+  }
+}
+
+export enum ELoyaltyTaskTitle {
+  "fulfilled" = "Quest",
+  "visitLink" = "Visit site",
+  "referralLink" = "Refer friend",
+  "suggestion" = "Suggestions",
+  "email" = "Suggestions",
+  "followTwitter" = "Social interaction",
+  "mentionTwitter" = "Social interaction",
+  "tweetTwitter" = "Social interaction",
+  "reTweetTwitter" = "Social interaction",
+  "joinDiscord" = "Social interaction",
+  "roleDiscord" = "Social interaction",
+}
+
+export enum ELoyaltyTaskSize {
+  "Quest" = 58,
+  "Suggestions" = 93,
+  "Social interaction" = 125,
+  "Refer friend" = 90,
+  "Visit site" = 70,
+}
+
+export interface ILoyaltyProjects {
+  participated: ILoyaltyProject[]
+  all: ILoyaltyProject[]
+  taskTypes: TLoyaltyTaskTitle[]
+}
+
+export interface ILoyaltyProject {
+  id: number
+  previewImage: string
+  backgroundImage: string
+  projectName: string
+  shortDescription: string
+  projectDescription: string
+  startAt: string
+  endAt: string
+  linkTitle: string
+  loyaltyTasks: ILoyaltyTask[]
+  taskTypes: TLoyaltyTaskType[]
+  media: any
+  bucket: string
+  tasks: {
+    total: number
+    done: number
+  }
+  points: ILoyaltyTaskPoints
+}
+
+export interface IUserInfo {
+  completedProjectTasksCount: number
+  earnedPoints: number
+  projectTasksCount: number
+  wallet: string
+}
+
+export interface IScore {
+  id: number
+  place: number
+  wallet: string
+  earnedPoints: number
+  projectTasksCount: number
+  completedProjectTasksCount: number
+  userInfo: IUserInfo | null
+}
