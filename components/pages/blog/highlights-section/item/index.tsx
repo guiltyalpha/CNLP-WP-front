@@ -39,9 +39,9 @@ export const Item = ({
             </div>
           ) }
 
-          { data.featuredImage?.node?.mediaDetails?.sizes[1].sourceUrl && (
+          { data.featuredImage?.node?.sourceUrl && (
             <Image
-              src={ data.featuredImage.node.mediaDetails.sizes[1].sourceUrl }
+              src={ data.featuredImage?.node?.sourceUrl }
               alt={ data.title || "" }
               objectFit="cover"
               layout="fill"
@@ -55,9 +55,9 @@ export const Item = ({
               className={ st["author-image"] }
               mr={ 1 }
             >
-              { data.customAuthors.nodes && data.customAuthors.nodes[0]?.authorsImage.authorImg?.mediaDetails?.sizes[3].sourceUrl ? (
+              { data.customAuthors.nodes && data.customAuthors.nodes[0]?.authorsImage?.authorImg?.sourceUrl ? (
                 <Image
-                  src={ data.customAuthors.nodes && data.customAuthors.nodes[0]?.authorsImage.authorImg?.mediaDetails.sizes[3].sourceUrl }
+                  src={ data.customAuthors.nodes && data.customAuthors.nodes[0]?.authorsImage?.authorImg?.sourceUrl }
                   alt={ data.customAuthors.nodes[0]?.name || "" }
                   objectFit="cover"
                   width="24"

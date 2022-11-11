@@ -55,14 +55,14 @@ const Authors: NextPage<Props> = ({
 
         <meta property="og:title" content={ seoData[0].seo.title } />
         <meta property="og:type" content="article" />
-        <meta property="og:image" content={ seoData[0].featuredImage?.node?.mediaDetails?.sizes[0].sourceUrl || "" } />
+        <meta property="og:image" content={ seoData[0].featuredImage?.node?.sourceUrl || "" } />
         <meta property="og:url" content={ seoData[0].seo.opengraphUrl } />
         <meta property="og:description" content={ seoData[0].seo.metaDesc } />
 
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content={ seoData[0].seo.title } />
         <meta name="twitter:description" content={ seoData[0].seo.metaDesc } />
-        <meta name="twitter:image" content={ seoData[0].featuredImage?.node?.mediaDetails?.sizes[0].sourceUrl || "" } />
+        <meta name="twitter:image" content={ seoData[0].featuredImage?.node?.sourceUrl || "" } />
 
         <link rel="icon" href="/favicon.ico" />
       </Head>

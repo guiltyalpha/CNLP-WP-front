@@ -122,14 +122,14 @@ const Article: NextPage<Props> = ({
 
         <meta property="og:title" content={ post.seo.title } />
         <meta property="og:type" content={ post.seo.opengraphType } />
-        <meta property="og:image" content={ post.featuredImage?.node?.mediaDetails?.sizes[0].sourceUrl || "" } />
+        <meta property="og:image" content={ post.featuredImage?.node?.sourceUrl|| "" } />
         <meta property="og:url" content={ post.seo.opengraphUrl } />
         <meta property="og:description" content={ post.seo.metaDesc } />
 
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content={ post.seo.title } />
         <meta name="twitter:description" content={ post.seo.metaDesc } />
-        <meta name="twitter:image" content={ post.featuredImage?.node?.mediaDetails?.sizes[0].sourceUrl || "" } />
+        <meta name="twitter:image" content={ post.featuredImage?.node?.sourceUrl || "" } />
 
         <link rel="icon" href="/favicon.ico" />
       </Head>
