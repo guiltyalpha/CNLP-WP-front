@@ -23,7 +23,7 @@ export const Item = ({
         { data.likes && (
           <div className={ st.like }>
             <Like
-              id="2"
+              id={ data.postId }
               likes={ data.likes }
             />
           </div>
@@ -79,7 +79,7 @@ export const Item = ({
               className={ st["author-image"] }
               mr={ 1.5 }
             >
-              { data.customAuthors.nodes && data.customAuthors.nodes[0]?.authorsImage.authorImg?.mediaDetails.sizes[3].sourceUrl ? (
+              { data.customAuthors.nodes && data.customAuthors.nodes[0]?.authorsImage.authorImg?.mediaDetails?.sizes[3].sourceUrl ? (
                 <Image
                   src={ data.customAuthors.nodes[0]?.authorsImage.authorImg?.mediaDetails.sizes[3].sourceUrl }
                   alt={ data.customAuthors.nodes[0]?.name || "" }

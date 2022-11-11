@@ -57,6 +57,7 @@ export const GET_POSTS_BY_TAGS = gql`
             }
           }
         }
+        likes
       }
       pageInfo {
         offsetPagination {
@@ -145,6 +146,7 @@ export const GET_POSTS_BY_CATEGORY = gql`
         content(format: RENDERED)
         postId
         slug
+        likes
         dateGmt
         readTime {
           readingTime
@@ -202,6 +204,7 @@ export const GET_POST_BY_SLUG = gql`
   query GET_POST_BY_SLUG($slug: String = "") {
     postBy(slug: $slug) {
       slug
+      likes
       postId
       dateGmt
       hasVideo {

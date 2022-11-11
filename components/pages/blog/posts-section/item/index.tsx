@@ -24,7 +24,7 @@ export const Item = ({
           { data.likes && (
             <div className={ classnames(st.like, st.icon, st["like-desctop"]) }>
               <Like
-                id="2"
+                id={ data.postId }
                 likes={ data.likes }
               />
             </div>
@@ -55,7 +55,7 @@ export const Item = ({
               className={ st["author-image"] }
               mr={ 1 }
             >
-              { data.customAuthors.nodes && data.customAuthors.nodes[0]?.authorsImage.authorImg?.mediaDetails.sizes[3].sourceUrl ? (
+              { data.customAuthors.nodes && data.customAuthors.nodes[0]?.authorsImage.authorImg?.mediaDetails?.sizes[3].sourceUrl ? (
                 <Image
                   src={ data.customAuthors.nodes[0]?.authorsImage.authorImg.mediaDetails.sizes[3].sourceUrl }
                   alt={ data.customAuthors.nodes[0]?.name || "" }
@@ -116,7 +116,7 @@ export const Item = ({
               { data.likes && (
                 <div className={ classnames(st.like, st["like-mobile"]) }>
                   <Like
-                    id="2"
+                    id={ data.postId }
                     likes={ data.likes }
                   />
                 </div>
@@ -137,7 +137,7 @@ export const Item = ({
               className={ st["author-image"] }
               mr={ 1 }
             >
-              { data.customAuthors.nodes && data.customAuthors.nodes[0]?.authorsImage.authorImg?.mediaDetails.sizes[3].sourceUrl ? (
+              { data.customAuthors.nodes && data.customAuthors.nodes[0]?.authorsImage.authorImg?.mediaDetails?.sizes[3].sourceUrl ? (
                 <Image
                   src={ data.customAuthors.nodes[0]?.authorsImage.authorImg.mediaDetails.sizes[3].sourceUrl }
                   alt={ data.customAuthors.nodes[0]?.name || "" }

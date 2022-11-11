@@ -109,14 +109,14 @@ const Author: NextPage<Props> = ({
 
         <meta property="og:title" content={ author.seo.title } />
         <meta property="og:type" content={ author.seo.opengraphType }/>
-        <meta property="og:image" content={ author.authorsImage.authorImg?.mediaDetails.sizes[0].sourceUrl || "" } />
+        <meta property="og:image" content={ author.authorsImage.authorImg?.mediaDetails?.sizes[0].sourceUrl || "" } />
         <meta property="og:url" content={ author.seo.opengraphUrl } />
         <meta property="og:description" content={ author.seo.metaDesc } />
 
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content={ author.seo.title } />
         <meta name="twitter:description" content={ author.seo.metaDesc } />
-        <meta name="twitter:image" content={ author.authorsImage.authorImg?.mediaDetails.sizes[0].sourceUrl || "" } />
+        <meta name="twitter:image" content={ author.authorsImage.authorImg?.mediaDetails?.sizes[0].sourceUrl || "" } />
 
         <link rel="icon" href="/favicon.ico" />
       </Head>

@@ -149,7 +149,7 @@ const Article: NextPage<Props> = ({
               mr={ { xs: 1, sm: 0 } }
             >
               <Like
-                id="2"
+                id={ post.postId }
                 likes={ post.likes }
               />
             </Box>
@@ -215,7 +215,7 @@ const Article: NextPage<Props> = ({
               mr={ { xs: 1, sm: 0 } }
             >
               <Like
-                id="2"
+                id={ post.postId }
                 likes={ post.likes }
               />
             </Box>

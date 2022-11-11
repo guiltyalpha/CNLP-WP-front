@@ -1,6 +1,6 @@
 export interface IPostItem {
   postId: number
-  likes: number // количество лайков в посте
+  likes: string // количество лайков в посте
   customAuthors: {
     nodes: IAuthorItem[] | null | undefined
   }
@@ -14,30 +14,7 @@ export interface IPostItem {
   title: string | null
   excerpt: string | null
   content: string | null
-  featuredImage: {
-    node: {
-      mediaDetails: {
-        sizes: [
-          {
-            sourceUrl: string | null
-            name: "medium"
-          },
-          {
-            sourceUrl: string | null
-            name: "large"
-          },
-          {
-            sourceUrl: string | null
-            name: "thumbnail"
-          },
-          {
-            sourceUrl: string | null
-            name: "medium_large"
-          }
-        ]
-      } | null
-    } | null
-  } | null
+  featuredImage: IFeaturedImage | null
   slug: string
   tags: {
     nodes: {
@@ -68,26 +45,7 @@ export interface IAuthorItem {
   description: string | null
   authorsImage: {
     authorImg: {
-      mediaDetails: {
-        sizes: [
-          {
-            sourceUrl: string | null
-            name: "medium"
-          },
-          {
-            sourceUrl: string | null
-            name: "large"
-          },
-          {
-            sourceUrl: string | null
-            name: "thumbnail"
-          },
-          {
-            sourceUrl: string | null
-            name: "medium_large"
-          }
-        ]
-      }
+      mediaDetails: IMediaDetails | null
     } | null
   }
   authorsSocialLinks: {
@@ -128,28 +86,32 @@ export interface IPageSEO {
     opengraphUrl: string
     opengraphType: string
   }
-  featuredImage: {
-    node: {
-      mediaDetails: {
-        sizes: [
-          {
-            sourceUrl: string | null
-            name: "medium"
-          },
-          {
-            sourceUrl: string | null
-            name: "large"
-          },
-          {
-            sourceUrl: string | null
-            name: "thumbnail"
-          },
-          {
-            sourceUrl: string | null
-            name: "medium_large"
-          }
-        ]
-      } | null
-    } | null
+  featuredImage: IFeaturedImage | null
+}
+
+export interface IFeaturedImage {
+  node: {
+    mediaDetails: IMediaDetails | null
   } | null
+}
+
+export interface IMediaDetails {
+  sizes: [
+    {
+      sourceUrl: string | null
+      name: "medium"
+    },
+    {
+      sourceUrl: string | null
+      name: "large"
+    },
+    {
+      sourceUrl: string | null
+      name: "thumbnail"
+    },
+    {
+      sourceUrl: string | null
+      name: "medium_large"
+    }
+  ]
 }

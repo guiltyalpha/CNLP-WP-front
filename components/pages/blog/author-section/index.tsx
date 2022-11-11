@@ -28,7 +28,7 @@ export const AuthorSection = ({
           className={ st["author-image"] }
           mr={ 1.5 }
         >
-          { author.authorsImage.authorImg?.mediaDetails.sizes[3].sourceUrl ? (
+          { author.authorsImage.authorImg?.mediaDetails?.sizes[3].sourceUrl ? (
             <Image
               src={ author.authorsImage.authorImg?.mediaDetails.sizes[3].sourceUrl }
               alt={ author.name || "" }

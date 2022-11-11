@@ -25,7 +25,7 @@ import { CacheProvider } from "@emotion/react";
 
 import { createEmotionCache, theme, client } from "@utils";
 import {
-  // ApiProvider,
+  ApiProvider,
   // WagmiProvider,
   AppProvider,
   // AnalyticsProvider
@@ -92,21 +92,21 @@ const MyApp = ({
           <meta name="viewport" content="initial-scale=1, width=device-width" />
         </Head>
 
-        {/* <ApiProvider> */}
-        {/* <WagmiProvider> */}
-        <AppProvider>
-          {/* <AnalyticsProvider> */}
-          <ThemeProvider theme={ theme }>
-            <CssBaseline />
+        <ApiProvider>
+          {/* <WagmiProvider> */}
+          <AppProvider>
+            {/* <AnalyticsProvider> */}
+            <ThemeProvider theme={ theme }>
+              <CssBaseline />
 
-            <App>
-              <Component { ...pageProps } />
-            </App>
-          </ThemeProvider>
-          {/* </AnalyticsProvider> */}
-        </AppProvider>
-        {/* </WagmiProvider> */}
-        {/* </ApiProvider> */}
+              <App>
+                <Component { ...pageProps } />
+              </App>
+            </ThemeProvider>
+            {/* </AnalyticsProvider> */}
+          </AppProvider>
+          {/* </WagmiProvider> */}
+        </ApiProvider>
       </CacheProvider>
     </ApolloProvider>
   );
