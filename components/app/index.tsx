@@ -40,6 +40,7 @@ export const App = ({
   const router = useRouter();
   const scrollTo = useRef(null);
   const prevPath = useRef("");
+  const prevSubPath = useRef("");
 
   // const { address, connector } = useAccount();
 
@@ -127,10 +128,16 @@ export const App = ({
 
   const handleRouteStartChange = () => {
     prevPath.current = window.location.pathname.split("/")[1];
+    prevSubPath.current = window.location.pathname.split("/")[2];
   };
 
   const handleRouteCompleteChange = () => {
     const currentLocation = window.location.pathname.split("/")[1];
+    const currentSubLocation = window.location.pathname.split("/")[2];
+
+    if(prevSubPath.current !== currentSubLocation) {
+      (scrollTo as any).current(0);
+    }
 
     if(prevPath.current === currentLocation) {
       return;
