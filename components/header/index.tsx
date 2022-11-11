@@ -57,7 +57,7 @@ export const Header = () => {
               style="checked"
               size="small"
               target="_self"
-              href="https://alphaguilty.io/loyalty"
+              href={ `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/loyalty` }
             >
               <Box sx={ { display: "flex", alignItems: "center" } }>
                 <Icon
