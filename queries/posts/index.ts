@@ -79,6 +79,7 @@ export const GET_POSTS_BY_AUTHOR = gql`
         content(format: RENDERED)
         postId
         slug
+        likes
         dateGmt
         readTime {
           readingTime
