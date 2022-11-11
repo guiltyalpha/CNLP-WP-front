@@ -1,0 +1,23 @@
+version: 0.2
+
+env:
+  variables:
+    REPO_URI: "730249492631.dkr.ecr.us-east-1.amazonaws.com"
+    AWS_DEFAULT_REGION: "us-east-1"
+
+phases:
+  pre_build:
+    commands:
+      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin 730249492631.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com 
+      - IMAGE_TAG=$CODEBUILD_BUILD_NUMBER
+  build:
+    commands:
+      - aws s3 cp $S3_SOURCE/wp-frontend.env ./
+      - set -o allexport; . ./wp-frontend.env; set +o allexport
+      - docker build --build-arg NEXT_PUBLIC_S3_BUCKET=$NEXT_PUBLIC_S3_BUCKET --build-arg NEXT_PUBLIC_BLOG_DOMEN=$NEXT_PUBLIC_BLOG_DOMEN --build-arg NEXT_PUBLIC_BLOG_HOST=$NEXT_PUBLIC_BLOG_HOST --build-arg NEXT_PUBLIC_MAIN_SITE_DOMEN=$NEXT_PUBLIC_MAIN_SITE_DOMEN -t $REPO_URI/$REPO_NAME:latest .
+      - docker tag $REPO_URI/$REPO_NAME:latest $REPO_URI/$REPO_NAME:$IMAGE_TAG
+      - docker push $REPO_URI/$REPO_NAME:latest
+      - docker push $REPO_URI/$REPO_NAME:$IMAGE_TAG
+      - printf '[{"name":"main","imageUri":"%s"}]' $REPO_URI/$REPO_NAME:$IMAGE_TAG > imagedefinitions.json
+artifacts:
+  files: imagedefinitions.json

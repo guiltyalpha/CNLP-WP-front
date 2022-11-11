@@ -1,7 +1,62 @@
+@import url("./wp/build-style/audio/style.css");
+@import url("./wp/build-style/button/style.css");
+@import url("./wp/build-style/buttons/style.css");
+@import url("./wp/build-style/calendar/style.css");
+@import url("./wp/build-style/categories/style.css");
+@import url("./wp/build-style/code/style.css");
+@import url("./wp/build-style/columns/style.css");
+@import url("./wp/build-style/cover/style.css");
+@import url("./wp/build-style/embed/style.css");
+@import url("./wp/build-style/file/style.css");
+@import url("./wp/build-style/gallery/style.css");
+@import url("./wp/build-style/group/style.css");
+@import url("./wp/build-style/heading/style.css");
+@import url("./wp/build-style/image/style.css");
+@import url("./wp/build-style/latest-comments/style.css");
+@import url("./wp/build-style/latest-posts/style.css");
+@import url("./wp/build-style/list/style.css");
+@import url("./wp/build-style/media-text/style.css");
+@import url("./wp/build-style/navigation/style.css");
+@import url("./wp/build-style/navigation-link/style.css");
+@import url("./wp/build-style/home-link/style.css");
+@import url("./wp/build-style/page-list/style.css");
+@import url("./wp/build-style/paragraph/style.css");
+@import url("./wp/build-style/post-author/style.css");
+@import url("./wp/build-style/post-comments/style.css");
+@import url("./wp/build-style/post-comments-form/style.css");
+@import url("./wp/build-style/post-excerpt/style.css");
+@import url("./wp/build-style/post-title/style.css");
+@import url("./wp/build-style/preformatted/style.css");
+@import url("./wp/build-style/pullquote/style.css");
+@import url("./wp/build-style/post-template/style.css");
+@import url("./wp/build-style/query-pagination/style.css");
+@import url("./wp/build-style/quote/style.css");
+@import url("./wp/build-style/rss/style.css");
+@import url("./wp/build-style/search/style.css");
+@import url("./wp/build-style/separator/style.css");
+@import url("./wp/build-style/site-logo/style.css");
+@import url("./wp/build-style/social-links/style.css");
+@import url("./wp/build-style/spacer/style.css");
+@import url("./wp/build-style/tag-cloud/style.css");
+@import url("./wp/build-style/table/style.css");
+@import url("./wp/build-style/text-columns/style.css");
+@import url("./wp/build-style/verse/style.css");
+@import url("./wp/build-style/video/style.css");
+@import url("./wp/build-style/post-featured-image/style.css");
+@import url("./wp/build-style/common.css");
+@import url("./wp/build-style/style.css");
+@import url("./wp/build-style/theme.css");
+@import url("./wp/build-style/reset.css");
+
+/* default */
 @import url("./animations.css");
 @import url("./variables.css");
 @import url("./typography.css");
 @import url("./helper.css");
+
+#start-resizable-editor-section {
+  display: none;
+}
 
 /* stylelint-disable-next-line selector-id-pattern */
 html,

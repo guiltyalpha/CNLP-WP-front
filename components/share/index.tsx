@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 import {
@@ -97,7 +97,7 @@ export const Share = ({
                 size="24"
               />
 
-              <span>Share on Facebook</span>
+              <span>Share on Twitter</span>
             </TwitterShareButton>
 
             <FacebookShareButton className={ st.icon } url={ url }>

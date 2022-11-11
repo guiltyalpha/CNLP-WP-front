@@ -7,7 +7,7 @@ import { useRouter } from "next/router";
 
 import { Button, Icon } from "@components";
 import { AppContext } from "@context";
-import { Wallet } from "./components/wallet";
+// import { Wallet } from "./components/wallet";
 
 import st from "./header.module.css";
 
@@ -57,7 +57,7 @@ export const Header = () => {
               style="checked"
               size="small"
               target="_self"
-              href="https://alphaguilty.io/loyalty"
+              href={ `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/loyalty` }
             >
               <Box sx={ { display: "flex", alignItems: "center" } }>
                 <Icon

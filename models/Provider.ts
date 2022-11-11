@@ -39,8 +39,6 @@ export interface IWalletData {
   network: INetworkData
 }
 
-// sdsdasdd
-
 export interface IWalletTokenData {
   status?: LoadingStatus
   balance: number

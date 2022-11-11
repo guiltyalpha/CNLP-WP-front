@@ -4,21 +4,10 @@ const nextConfig = {
   reactStrictMode: false,
   swcMinify: true,
   output: "standalone",
+  // generateEtags: false,
   images: {
-    domains: ["cnlp-public-dev.s3.amazonaws.com"],
+    domains: [process.env.NEXT_PUBLIC_S3_BUCKET],
     unoptimized: true,
-  },
-  serverRuntimeConfig: {
-    serverSecret1: process.env.NEXT_PUBLIC_BLOG_HOST,
-    serverSecret2: process.env.NEXT_PUBLIC_BLOG_DOMEN,
-  },
-  publicRuntimeConfig: {
-    publicSecret1: process.env.NEXT_PUBLIC_BLOG_HOST,
-    publicSecret2: process.env.NEXT_PUBLIC_BLOG_DOMEN,
-  },
-  env: {
-    NEXT_PUBLIC_SECRET1: process.env.NEXT_PUBLIC_BLOG_HOST,
-    NEXT_PUBLIC_SECRET2: process.env.NEXT_PUBLIC_BLOG_DOMEN,
   },
   async headers() {
     return [

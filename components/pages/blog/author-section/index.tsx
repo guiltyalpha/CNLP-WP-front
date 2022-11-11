@@ -11,11 +11,13 @@ import { Icon, SocialMedia } from "@components";
 import st from "./author.module.css";
 
 type Props = {
+  currentPostSlug?: string
   author: IAuthorItem
   type: "info" | "links"
 }
 
 export const AuthorSection = ({
+  currentPostSlug,
   author,
   type,
 }: Props) => {
@@ -26,10 +28,10 @@ export const AuthorSection = ({
           className={ st["author-image"] }
           mr={ 1.5 }
         >
-          { author.authorsImage?.authorImg?.uri ? (
+          { author.authorsImage.authorImg?.mediaDetails?.sizes[3].sourceUrl ? (
             <Image
-              src={ author.authorsImage.authorImg.uri }
-              alt={ author.name }
+              src={ author.authorsImage.authorImg?.mediaDetails.sizes[3].sourceUrl }
+              alt={ author.name || "" }
               objectFit="cover"
               width="80"
               height="80"
@@ -43,7 +45,6 @@ export const AuthorSection = ({
             />
           ) }
         </Box>
-
 
         <section className={ st.inf }>
           { author.name && <p className={ classnames(st["author-text"], "c-font-16-22 c-fw-500 c-font-color") }>{ author.name }</p> }
@@ -62,9 +63,12 @@ export const AuthorSection = ({
         </section>
       </header>
 
-      { author.posts?.nodes.length > 0 && type === "links" && (
-        <div className={ classnames({ [st.content]: author.posts.nodes.length > 3 }) }>
-          { author.posts?.nodes.slice(0, 3).map((post: IPostItem) => (
+      { author.posts?.nodes && author.posts?.nodes.length >= 1 && type === "links" && (
+        <Box
+          className={ st.content }
+          mb={ 2 }
+        >
+          { author.posts?.nodes.filter((post: IPostItem) => post.slug !== currentPostSlug).slice(0, 3).map((post: IPostItem) => (
             <Link
               href={`/blog/${ post.slug }`}
               key={ post.postId }
@@ -76,16 +80,25 @@ export const AuthorSection = ({
               </a>
             </Link>
           )) }
-        </div>
+        </Box>
       ) }
 
-      { author.posts?.nodes.length > 3 &&  type === "links" && (
+      { author.posts?.nodes && author.posts?.nodes.length > 3 &&  type === "links" && (
         <Box
           component="footer"
-          mt={ 2 }
         >
           <Link href={`/authors/${ author.slug }`}>
             <a className={ classnames(st.link, "c-font-14-20 c-font-color-10") }>Other articles <Icon style={ { transform: "rotate(90deg)" } } name="arrow-straight" size="16"/></a>
+          </Link>
+        </Box>
+      ) }
+
+      { author.posts?.nodes && author.posts?.nodes.length <= 3 &&  type === "links" && (
+        <Box
+          component="footer"
+        >
+          <Link href={`/authors/${ author.slug }`}>
+            <a className={ classnames(st.link, "c-font-14-20 c-font-color-10") }>Author page <Icon style={ { transform: "rotate(90deg)" } } name="arrow-straight" size="16"/></a>
           </Link>
         </Box>
       ) }
@@ -98,10 +111,10 @@ export const AuthorSection = ({
           >About author</Box>
 
           <Box
-            className="c-font-16-22 c-font-color"
-            component="p"
+            className="c-font-color"
             mt={ 1 }
-          >{ author.description ? author.description : "..."  }</Box>
+            dangerouslySetInnerHTML={ { __html: author.description || "..." } }
+          />
         </>
       ) }
     </section>

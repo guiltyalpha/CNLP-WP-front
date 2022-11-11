@@ -1,11 +1,8 @@
-import { ISocials } from "@models";
-
-// запрос за постами
 export interface IPostItem {
   postId: number
-  likes: number // количество лайков в посте
-  author: {
-    node: IAuthorItem
+  likes: string // количество лайков в посте
+  customAuthors: {
+    nodes: IAuthorItem[] | null | undefined
   }
   dateGmt: string
   readTime: {
@@ -14,66 +11,107 @@ export interface IPostItem {
   hasVideo: {
     hasVideo: boolean
   }
-  title: string
-  excerpt: string
-  content: string
-  featuredImage: {
-    node: {
-      mediaDetails: {
-        sizes: [
-          {
-            sourceUrl: string
-            name: "medium"
-          },
-          {
-            sourceUrl: string
-            name: "large"
-          },
-          {
-            sourceUrl: string
-            name: "thumbnail"
-          },
-          {
-            sourceUrl: string
-            name: "medium_large"
-          }
-        ]
-      }
-    }
-  }
+  title: string | null
+  excerpt: string | null
+  content: string | null
+  featuredImage: IFeaturedImage | null
   slug: string
   tags: {
     nodes: {
       name: string
+      slug: string
     }[]
+  }
+  seo: {
+    title: string
+    metaDesc: string
+    metaKeywords: string
+    opengraphUrl: string
+    opengraphType: string
   }
 }
 
 export interface ITagItem {
   id: number
   selectStatus: boolean
+  slug: string
   title: string
 }
 
-// запрос за авторами
 export interface IAuthorItem {
-  userId: number
+  databaseId: number
   name: string
+  slug: string
+  description: string | null
   authorsImage: {
     authorImg: {
-      uri: string | null
+      mediaDetails: IMediaDetails | null
     } | null
   }
-  posts: {
-    nodes: IPostItem[]
-  }
-  slug: string
-  description: string
   authorsSocialLinks: {
     facebookUrl: string | null
     instagramUrl: string | null
-    linkedinUrl: string | null
     redditUrl: string | null
+    linkedinUrl: string | null
     twitterUrl: string | null
   }
+  posts: {
+    nodes: IPostItem[] | null
+    pageInfo: {
+      offsetPagination: {
+        total: number | null
+      }
+    }
+  }
+  seo: {
+    title: string
+    metaDesc: string
+    metaKeywords: string
+    opengraphUrl: string
+    opengraphType: string
+  }
+}
+
+export interface IPageInfo {
+  offsetPagination: {
+    total: number
+  }
+}
+
+export interface IPageSEO {
+  seo: {
+    title: string
+    metaDesc: string
+    metaKeywords: string
+    opengraphUrl: string
+    opengraphType: string
+  }
+  featuredImage: IFeaturedImage | null
+}
+
+export interface IFeaturedImage {
+  node: {
+    mediaDetails: IMediaDetails | null
+  } | null
+}
+
+export interface IMediaDetails {
+  sizes: [
+    {
+      sourceUrl: string | null
+      name: "medium"
+    },
+    {
+      sourceUrl: string | null
+      name: "large"
+    },
+    {
+      sourceUrl: string | null
+      name: "thumbnail"
+    },
+    {
+      sourceUrl: string | null
+      name: "medium_large"
+    }
+  ]
 }

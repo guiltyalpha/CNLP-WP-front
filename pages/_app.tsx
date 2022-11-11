@@ -6,9 +6,6 @@ import Head from "next/head";
 import Router from "next/router";
 
 import "nprogress/nprogress.css";
-import "@styles/wp/common.css";
-import "@styles/wp/style.css";
-import "@styles/wp/theme.css";
 
 import "lazysizes";
 import "overlayscrollbars/css/OverlayScrollbars.css";
@@ -27,13 +24,16 @@ import { CacheProvider } from "@emotion/react";
 // import { BrowserTracing } from "@sentry/tracing";
 
 import { createEmotionCache, theme, client } from "@utils";
-// import { ApiProvider, WagmiProvider, AppProvider, AnalyticsProvider } from "@context";
+import {
+  ApiProvider,
+  // WagmiProvider,
+  AppProvider,
+  // AnalyticsProvider
+} from "@context";
 import { MyAppProps } from "@models";
 import { App } from "@components";
 
 // import { LoggerService } from "@services";
-import getConfig from "next/config";
-
 const clientSideEmotionCache = createEmotionCache();
 
 const MyApp = ({
@@ -41,10 +41,12 @@ const MyApp = ({
   emotionCache = clientSideEmotionCache,
   pageProps
 }: MyAppProps) => {
-  const { serverRuntimeConfig, publicRuntimeConfig } = getConfig();
-  console.log("process: ", process);
-  console.log("serverRuntimeConfig: ", serverRuntimeConfig);
-  console.log("publicRuntimeConfig: ", publicRuntimeConfig);
+  // console.group("ENV: ");
+  // console.log("17:20");
+  // console.log("NEXT_PUBLIC_BLOG_HOST: ", process.env.NEXT_PUBLIC_BLOG_HOST);
+  // console.log("NEXT_PUBLIC_BLOG_DOMEN: ", process.env.NEXT_PUBLIC_BLOG_DOMEN);
+  // console.log("NEXT_PUBLIC_S3_BUCKET: ", process.env.NEXT_PUBLIC_S3_BUCKET);
+  // console.groupEnd();
 
   // useEffect(() => {
   //   if (process.env.NEXT_PUBLIC_ENVIRONMENT === "prod" || process.env.NEXT_PUBLIC_ENVIRONMENT === "stage") {
@@ -90,21 +92,21 @@ const MyApp = ({
           <meta name="viewport" content="initial-scale=1, width=device-width" />
         </Head>
 
-        {/* <ApiProvider> */}
-        {/* <WagmiProvider> */}
-        {/* <AppProvider> */}
-        {/* <AnalyticsProvider> */}
-        <ThemeProvider theme={ theme }>
-          <CssBaseline />
+        <ApiProvider>
+          {/* <WagmiProvider> */}
+          <AppProvider>
+            {/* <AnalyticsProvider> */}
+            <ThemeProvider theme={ theme }>
+              <CssBaseline />
 
-          <App>
-            <Component { ...pageProps } />
-          </App>
-        </ThemeProvider>
-        {/* </AnalyticsProvider> */}
-        {/* </AppProvider> */}
-        {/* </WagmiProvider> */}
-        {/* </ApiProvider> */}
+              <App>
+                <Component { ...pageProps } />
+              </App>
+            </ThemeProvider>
+            {/* </AnalyticsProvider> */}
+          </AppProvider>
+          {/* </WagmiProvider> */}
+        </ApiProvider>
       </CacheProvider>
     </ApolloProvider>
   );

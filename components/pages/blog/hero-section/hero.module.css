@@ -51,27 +51,28 @@
   align-items: center;
 }
 
-.list :global(.splide__pagination li) {
-  width: 100%;
-  margin: 0 2px !important;
-  padding: 6px 0;
-  max-width: 75px;
-  display: flex !important;
+.list :global(.splide__pagination__page) {
+  width: 75px;
+  height: 10px;
+  margin: 0 2px;
+  padding: 0;
+  display: flex;
+  justify-content: center;
   align-items: center;
+  background-color: transparent;
+  border: 2px solid transparent;
   cursor: pointer;
 }
 
-.list :global(.splide__pagination__page) {
+.list :global(.splide__pagination__page)::after {
+  content: "";
   width: 100%;
   height: 2px;
-  content: "";
-  display: inline-block;
   background-color: var(--hero-section-slider-pagination-color);
-  border: none;
   opacity: .3;
 }
 
-.list :global(.splide__pagination__page.is-active) {
+.list :global(.splide__pagination__page.is-active)::after {
   opacity: 1;
 }
 

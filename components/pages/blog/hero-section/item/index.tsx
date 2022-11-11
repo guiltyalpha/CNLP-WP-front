@@ -23,7 +23,7 @@ export const Item = ({
         { data.likes && (
           <div className={ st.like }>
             <Like
-              id="2"
+              id={ data.postId }
               likes={ data.likes }
             />
           </div>
@@ -38,18 +38,23 @@ export const Item = ({
           </div>
         ) }
 
-        { data.featuredImage?.node?.mediaDetails?.sizes[1] && (
-          <div className={ st.image }>
+        <div className={ st.image }>
+          { data.featuredImage?.node?.mediaDetails?.sizes[1].sourceUrl ? (
             <Image
               src={ data.featuredImage.node.mediaDetails.sizes[1].sourceUrl }
-              alt={ data.title }
+              alt={ data.title || "" }
               objectFit="cover"
               layout="fill"
               placeholder="empty"
               priority={ false }
             />
-          </div>
-        ) }
+          ) : (
+            <Icon
+              name="image-error"
+              size="80"
+            />
+          ) }
+        </div>
 
         <section className={ st.content }>
           <Box
@@ -74,10 +79,10 @@ export const Item = ({
               className={ st["author-image"] }
               mr={ 1.5 }
             >
-              { data.author.node?.authorsImage?.authorImg?.uri ? (
+              { data.customAuthors.nodes && data.customAuthors.nodes[0]?.authorsImage.authorImg?.mediaDetails?.sizes[3].sourceUrl ? (
                 <Image
-                  src={ data.author.node.authorsImage.authorImg.uri }
-                  alt={ data.author.node.name }
+                  src={ data.customAuthors.nodes[0]?.authorsImage.authorImg?.mediaDetails.sizes[3].sourceUrl }
+                  alt={ data.customAuthors.nodes[0]?.name || "" }
                   objectFit="cover"
                   width="48"
                   height="48"
@@ -92,8 +97,8 @@ export const Item = ({
               ) }
             </Box>
 
-            { data.author.node.name && (
-              <p className={ classnames(st["author-text"], "c-font-20-24 c-fw-500 c-font-color") }>{ data.author.node.name }</p>
+            { data.customAuthors.nodes && data.customAuthors.nodes[0]?.name && (
+              <p className={ classnames(st["author-text"], "c-font-20-24 c-fw-500 c-font-color") }>{ data.customAuthors.nodes[0]?.name }</p>
             ) }
           </div>
 

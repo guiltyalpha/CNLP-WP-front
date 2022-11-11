@@ -1,15 +1,15 @@
-import { useMemo } from "react";
-import { isMobile } from "react-device-detect";
-import { Box } from "@mui/material";
-import classnames from "classnames";
+// import { useMemo } from "react";
+// import { isMobile } from "react-device-detect";
+// import { Box } from "@mui/material";
+// import classnames from "classnames";
 // import { useContextSelector } from "use-context-selector";
 // import { useSwitchNetwork, useAccount } from "wagmi";
 
-import { HelperService } from "@services";
+// import { HelperService } from "@services";
 // import { AppContext } from "@context";
-import { Button, Icon } from "@components";
+// import { Button, Icon } from "@components";
 
-import st from "./wallet.module.css";
+// import st from "./wallet.module.css";
 
 export const Wallet = () => {
   // const { address } = useAccount();

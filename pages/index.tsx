@@ -10,8 +10,6 @@ const Home: NextPage = () => {
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <h1>Home</h1>
-
       {/* <Image src="/vercel.svg" alt="Vercel Logo" width={ 72 } height={ 16 } /> */}
     </>
   );

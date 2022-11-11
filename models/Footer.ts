@@ -11,14 +11,14 @@ export interface IMenuLink {
 export const PRODUCTS_LINKS: IMenuLink[] = [
   {
     id: 1,
-    path: "https://alphaguilty.io/launcher",
+    path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/launcher`,
     title: "Launcher",
     disabled: false,
     type: "self",
   },
   {
     id: 4,
-    path: "https://alphaguilty.io/dashboard",
+    path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/dashboard`,
     title: "Dashboard",
     disabled: isMobile,
     type: "self",

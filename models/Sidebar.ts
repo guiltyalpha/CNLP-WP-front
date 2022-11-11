@@ -26,7 +26,7 @@ export enum EPATH_IDS {
 export const MENU: IMenuItem[] = [
   {
     id: EPATH_IDS.HOME,
-    path: "https://alphaguilty.io/",
+    path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }`,
     icon: "menu-home",
     title: "Home",
     type: "self",
@@ -35,7 +35,7 @@ export const MENU: IMenuItem[] = [
   },
   {
     id: EPATH_IDS.LOYALTY,
-    path: "https://alphaguilty.io/loyalty",
+    path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/loyalty`,
     icon: "menu-loyalty",
     title: "AlphaLoyalty",
     type: "self",
@@ -84,7 +84,7 @@ export const MENU: IMenuItem[] = [
   },
   {
     id: EPATH_IDS.LAUNCHPAD,
-    path: "https://alphaguilty.io/launcher",
+    path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/launcher`,
     icon: "menu-launchpad",
     title: "Launcher",
     status: "active",
@@ -93,7 +93,7 @@ export const MENU: IMenuItem[] = [
   },
   {
     id: EPATH_IDS.DASHBOARD,
-    path: "https://alphaguilty.io/dashboard",
+    path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/dashboard`,
     icon: "menu-dashboard",
     type: "self",
     status: "active",
@@ -132,7 +132,7 @@ export const MENU: IMenuItem[] = [
     sublist: [
       {
         id: 1,
-        path: "https://alphaguilty.io/online-meetup",
+        path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/online-meetup`,
         title: "Online meetup",
         type: "self",
         status: "active",
@@ -175,7 +175,7 @@ export const MENU: IMenuItem[] = [
     sublist: [
       {
         id: 1,
-        path: "https://alphaguilty.io/terms-and-condition",
+        path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/terms-and-condition`,
         title: "Terms and Conditions",
         type: "self",
         status: "active",
@@ -183,7 +183,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 2,
-        path: "https://alphaguilty.io/privacy-policy",
+        path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/privacy-policy`,
         title: "Privacy Policy",
         type: "self",
         status: "active",

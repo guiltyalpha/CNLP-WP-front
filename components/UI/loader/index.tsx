@@ -1,12 +1,18 @@
 import { Backdrop, CircularProgress } from "@mui/material";
 
-export const Loader = () => {
+type Props = {
+  backgroundColor?: string
+}
+
+export const Loader = ({
+  backgroundColor,
+}: Props) => {
   return (
     <>
       <Backdrop
         sx={ {
           color: "var(--scrollbar-background-color)",
-          backgroundColor: "var(--app-background-color)",
+          backgroundColor: backgroundColor,
           position: "absolute",
           zIndex: (theme) => theme.zIndex.drawer + 1,
         } }
@@ -18,3 +24,7 @@ export const Loader = () => {
     </>
   );
 };
+
+Loader.defaultProps = {
+  backgroundColor: "var(--app-background-color)",
+} as Partial<Props>;

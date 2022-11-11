@@ -7,6 +7,7 @@
 }
 
 .footer {
+  position: relative;
   grid-area: footer;
 }
 

@@ -2,23 +2,46 @@ import { gql } from "@apollo/client";
 
 export const GET_AUTHORS = gql`
   query GET_AUTHORS {
-    users {
+    customAuthors {
       nodes {
-        authorsImage {
-          authorImg {
-            uri
-          }
-        }
+        databaseId
         name
         slug
-        userId
+        description
+        authorsImage {
+          authorImg {
+            mediaDetails {
+              sizes {
+                name
+                sourceUrl
+              }
+            }
+          }
+        }
+        authorsSocialLinks {
+          facebookUrl
+          instagramUrl
+          redditUrl
+          linkedinUrl
+          twitterUrl
+        }
         posts {
           nodes {
             postId
-            title
             slug
+            title
             dateGmt
           }
+          pageInfo {
+            offsetPagination {
+              total
+            }
+          }
+        }
+      }
+      pageInfo {
+        offsetPagination {
+          total
         }
       }
     }
@@ -27,55 +50,35 @@ export const GET_AUTHORS = gql`
 
 export const GET_AUTHOR_BY_SLUG = gql`
   query GET_AUTHOR($id: ID = "") {
-    user(id: $id, idType: SLUG) {
+    customAuthor(id: $id, idType: SLUG) {
+      name
+      slug
+      description
       authorsImage {
         authorImg {
-          uri
+          mediaDetails {
+            sizes {
+              name
+              sourceUrl
+            }
+          }
         }
       }
-      name
-      posts {
-        nodes {
-          title
-          slug
-          tags {
-            nodes {
-              name
-            }
-          }
-          readTime {
-            readingTime
-          }
-          postId
-          hasVideo {
-            hasVideo
-          }
-          featuredImage {
-            node {
-              mediaDetails {
-                sizes {
-                  sourceUrl
-                  name
-                }
-              }
-            }
-          }
-          dateGmt
-          author {
-            node {
-              authorsImage {
-                authorImg {
-                  uri
-                }
-              }
-              name
-              slug
-            }
-          }
-          excerpt(format: RENDERED)
-        }
+      authorsSocialLinks {
+        facebookUrl
+        fieldGroupName
+        instagramUrl
+        linkedinUrl
+        redditUrl
+        twitterUrl
       }
-      description
+      seo {
+        title
+        metaDesc
+        metaKeywords
+        opengraphUrl
+        opengraphType
+      }
     }
   }
 `;
