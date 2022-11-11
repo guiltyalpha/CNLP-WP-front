@@ -10,6 +10,11 @@
   padding-bottom: .1px;
 }
 
+.wp-container img {
+  max-width: 100%;
+  height: auto;
+}
+
 .wp-container .wp-block-embed.aligncenter {
   align-self: center;
 }
