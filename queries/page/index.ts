@@ -12,12 +12,7 @@ export const GET_PAGE_SEO = gql`
         }
         featuredImage {
           node {
-            mediaDetails {
-              sizes {
-                sourceUrl
-                name
-              }
-            }
+            sourceUrl(size: LARGE)
           }
         }
       }

@@ -22,9 +22,9 @@ export const Item = ({
           className={ st["author-image"] }
           mr={ 1.5 }
         >
-          { data && data.authorsImage.authorImg?.mediaDetails?.sizes[3].sourceUrl ? (
+          { data && data.authorsImage?.authorImg?.sourceUrl ? (
             <Image
-              src={ data.authorsImage.authorImg?.mediaDetails.sizes[3].sourceUrl }
+              src={ data.authorsImage?.authorImg?.sourceUrl }
               alt={ data.name || "" }
               objectFit="cover"
               width="48"

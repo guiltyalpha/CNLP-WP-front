@@ -18,12 +18,7 @@ export const GET_POSTS_BY_TAGS = gql`
         }
         featuredImage {
           node {
-            mediaDetails {
-              sizes {
-                sourceUrl
-                name
-              }
-            }
+            sourceUrl(size: LARGE)
           }
         }
         tags {
@@ -89,12 +84,7 @@ export const GET_POSTS_BY_AUTHOR = gql`
         }
         featuredImage {
           node {
-            mediaDetails {
-              sizes {
-                sourceUrl
-                name
-              }
-            }
+            sourceUrl(size: LARGE)
           }
         }
         tags {
@@ -157,12 +147,7 @@ export const GET_POSTS_BY_CATEGORY = gql`
         }
         featuredImage {
           node {
-            mediaDetails {
-              sizes {
-                sourceUrl
-                name
-              }
-            }
+            sourceUrl(size: LARGE)
           }
         }
         tags {
@@ -284,12 +269,7 @@ export const GET_POST_BY_SLUG = gql`
       }
       featuredImage {
         node {
-          mediaDetails {
-            sizes {
-              sourceUrl
-              name
-            }
-          }
+          sourceUrl(size: LARGE)
         }
       }
       seo {
