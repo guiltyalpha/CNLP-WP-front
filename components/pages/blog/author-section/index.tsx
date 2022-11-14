@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";
@@ -21,6 +22,14 @@ export const AuthorSection = ({
   author,
   type,
 }: Props) => {
+  const subPosts = useMemo(() => {
+    if(author.posts?.nodes) {
+      return author.posts?.nodes.filter((post: IPostItem) => post.slug !== currentPostSlug);
+    }
+
+    return [];
+  }, [author]);
+
   return (
     <section className={ st.wrapper }>
       <header className={ st.author }>
@@ -57,18 +66,20 @@ export const AuthorSection = ({
               facebook={ author.authorsSocialLinks?.facebookUrl }
               reddit={ author.authorsSocialLinks?.redditUrl }
               linkedin={ author.authorsSocialLinks?.linkedinUrl }
+              discord={ author.authorsSocialLinks?.discordUrl }
+              medium={ author.authorsSocialLinks?.mediumUrl }
               type="secondary"
             />
           </Box>
         </section>
       </header>
 
-      { author.posts?.nodes && author.posts?.nodes.length >= 1 && type === "links" && (
+      { subPosts.length >= 1 && type === "links" && (
         <Box
           className={ st.content }
           mb={ 2 }
         >
-          { author.posts?.nodes.filter((post: IPostItem) => post.slug !== currentPostSlug).slice(0, 3).map((post: IPostItem) => (
+          { subPosts.slice(0, 3).map((post: IPostItem) => (
             <Link
               href={`/blog/${ post.slug }`}
               key={ post.postId }
@@ -83,7 +94,7 @@ export const AuthorSection = ({
         </Box>
       ) }
 
-      { author.posts?.nodes && author.posts?.nodes.length > 3 &&  type === "links" && (
+      { subPosts.length > 3 &&  type === "links" && (
         <Box
           component="footer"
         >
@@ -93,7 +104,7 @@ export const AuthorSection = ({
         </Box>
       ) }
 
-      { author.posts?.nodes && author.posts?.nodes.length <= 3 &&  type === "links" && (
+      { subPosts.length <= 3 &&  type === "links" && (
         <Box
           component="footer"
         >

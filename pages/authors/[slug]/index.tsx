@@ -12,6 +12,7 @@ import {
   PostsSection,
   Button,
   Loader,
+  BreadCrumbs,
 } from "@components";
 
 import st from "@styles/pages/authors/author.module.css";
@@ -98,6 +99,24 @@ const Author: NextPage<Props> = ({
     setLoaded(true);
   };
 
+  const links = [
+    {
+      id: 1,
+      title: "Blog",
+      link: "/blog",
+    },
+    {
+      id: 2,
+      title: "Authors",
+      link: "/authors",
+    },
+    {
+      id: 3,
+      title: author.name,
+      link: "/authors",
+    },
+  ];
+
   return (
     <>
       <Head>
@@ -132,9 +151,16 @@ const Author: NextPage<Props> = ({
             mb={ { xs: 1.5 } }
           >
             <Box
+              className={ st["header-breadcrumbs"] }
+              mb={ 2 }
+            >
+              <BreadCrumbs links={ links }/>
+            </Box>
+
+            <Box
               component="h1"
               className="c-font-20-24 c-sm-font-32-38 c-md-font-48-56 c-fw-500 c-font-color"
-            >{ `${author.name}'` }s articles</Box>
+            >{ `${ author.name }'` }s articles</Box>
           </Box>
 
           <Box

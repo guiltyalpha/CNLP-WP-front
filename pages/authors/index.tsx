@@ -1,4 +1,3 @@
-import classnames from "classnames";
 import { Box } from "@mui/material";
 import type { NextPage } from "next";
 import Head from "next/head";
@@ -7,7 +6,7 @@ import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
 import { client } from "@utils";
 import { GET_AUTHORS, GET_PAGE_SEO } from "@queries";
 import { IAuthorItem, IPageSEO } from "@models";
-import { AuthorSection } from "@components";
+import { AuthorSection, BreadCrumbs } from "@components";
 
 import st from "@styles/pages/authors/authors.module.css";
 
@@ -46,6 +45,19 @@ const Authors: NextPage<Props> = ({
   authors,
   seoData,
 }: Props) => {
+  const links = [
+    {
+      id: 1,
+      title: "Blog",
+      link: "/blog",
+    },
+    {
+      id: 2,
+      title: "Authors",
+      link: "/authors",
+    },
+  ];
+
   return (
     <>
       <Head>
@@ -73,6 +85,13 @@ const Authors: NextPage<Props> = ({
             mt={ { xs: 3, sm: 5 } }
             mb={ 5 }
           >
+            <Box
+              className={ st["header-breadcrumbs"] }
+              mb={ 2 }
+            >
+              <BreadCrumbs links={ links }/>
+            </Box>
+
             <Box
               component="h1"
               className="c-font-20-24 c-sm-font-32-38 c-md-font-48-56 c-fw-500 c-font-color"
