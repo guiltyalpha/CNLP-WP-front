@@ -1,5 +1,65 @@
 import { gql } from "@apollo/client";
 
+export const GET_POSTS = gql`
+  query GET_POSTS {
+    posts {
+      nodes {
+        title(format: RENDERED)
+        excerpt(format: RENDERED)
+        content(format: RENDERED)
+        postId
+        slug
+        dateGmt
+        readTime {
+          readingTime
+        }
+        hasVideo {
+          hasVideo
+        }
+        featuredImage {
+          node {
+            sourceUrl(size: LARGE)
+          }
+        }
+        tags {
+          nodes {
+            name
+            slug
+          }
+        }
+        customAuthors {
+          nodes {
+            databaseId
+            name
+            slug
+            description
+            authorsImage {
+              authorImg {
+                sourceUrl(size: LARGE)
+              }
+            }
+            authorsSocialLinks {
+              facebookUrl
+              instagramUrl
+              redditUrl
+              linkedinUrl
+              twitterUrl
+              discordUrl
+              mediumUrl
+            }
+          }
+        }
+        likes
+      }
+      pageInfo {
+        offsetPagination {
+          total
+        }
+      }
+    }
+  }
+`;
+
 export const GET_POSTS_BY_TAGS = gql`
   query GET_POSTS_BY_TAGS($tags: String = "", $offset: Int = 0, $size: Int = 10) {
     posts(where: {tag: $tags, offsetPagination: {size: $size, offset: $offset}}) {
@@ -44,6 +104,8 @@ export const GET_POSTS_BY_TAGS = gql`
               redditUrl
               linkedinUrl
               twitterUrl
+              discordUrl
+              mediumUrl
             }
           }
         }
@@ -105,6 +167,8 @@ export const GET_POSTS_BY_AUTHOR = gql`
               redditUrl
               linkedinUrl
               twitterUrl
+              discordUrl
+              mediumUrl
             }
           }
         }
@@ -163,6 +227,8 @@ export const GET_POSTS_BY_CATEGORY = gql`
               redditUrl
               linkedinUrl
               twitterUrl
+              discordUrl
+              mediumUrl
             }
           }
         }
@@ -208,6 +274,8 @@ export const GET_POST_BY_SLUG = gql`
             redditUrl
             linkedinUrl
             twitterUrl
+            discordUrl
+            mediumUrl
           }
           posts {
             nodes {

@@ -19,6 +19,8 @@ export const GET_AUTHORS = gql`
           redditUrl
           linkedinUrl
           twitterUrl
+          discordUrl
+          mediumUrl
         }
         posts {
           nodes {
@@ -61,6 +63,8 @@ export const GET_AUTHOR_BY_SLUG = gql`
         linkedinUrl
         redditUrl
         twitterUrl
+        discordUrl
+        mediumUrl
       }
       seo {
         title

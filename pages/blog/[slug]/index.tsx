@@ -9,12 +9,13 @@ import { client } from "@utils";
 import {
   IPostItem,
 } from "@models";
-import { GET_POST_BY_SLUG, GET_POSTS_BY_TAGS } from "@queries";
+import { GET_POST_BY_SLUG, GET_POSTS } from "@queries";
 
 import {
   TagsSection,
   AuthorSection,
   PostsSection,
+  BreadCrumbs,
   Like,
   Button,
   Icon,
@@ -33,12 +34,7 @@ export const getServerSideProps = async ({ params }: any) => {
     });
 
     const { data: postsResponse } = await client.query({
-      query: GET_POSTS_BY_TAGS,
-      variables: {
-        tags: "",
-        offset: 0,
-        size: 20,
-      }
+      query: GET_POSTS,
     });
 
     const posts = postsResponse.posts.nodes;
@@ -111,6 +107,29 @@ const Article: NextPage<Props> = ({
   nav,
   suggestedPosts,
 }: Props) => {
+  const links = [
+    {
+      id: 1,
+      title: "Blog",
+      link: "/blog",
+    },
+    {
+      id: 2,
+      title: "Authors",
+      link: "/authors",
+    },
+    {
+      id: 3,
+      title: post.customAuthors?.nodes && post.customAuthors?.nodes[0] ? post.customAuthors?.nodes[0].name : "",
+      link: `/authors/${ post.customAuthors?.nodes && post.customAuthors?.nodes[0] ? post.customAuthors?.nodes[0].slug : "" }`,
+    },
+    {
+      id: 4,
+      title: post.title,
+      link: `/blog/${ post.slug }`,
+    },
+  ];
+
   return (
     <>
       <Head>
@@ -144,6 +163,13 @@ const Article: NextPage<Props> = ({
             className={ st.header }
             mb={ { xs: 3 } }
           >
+            <Box
+              className={ classnames( st["header-breadcrumbs"] ) }
+              mb={ 2.5 }
+            >
+              <BreadCrumbs links={ links }/>
+            </Box>
+
             { post.likes && (
               <Box
                 className={ classnames( st["header-like"] ) }

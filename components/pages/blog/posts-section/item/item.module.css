@@ -72,6 +72,7 @@
 .author-image {
   width: 24px;
   height: 24px;
+  min-width: 24px;
   display: flex;
   justify-content: center;
   align-items: center;

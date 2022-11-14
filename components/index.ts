@@ -5,6 +5,7 @@ export { Subscription } from "./subscription";
 export { LabelsGroup } from "./labels-group";
 export { SocialMedia } from "./social-media";
 export { CookiePopup } from "./cookie-popup";
+export { BreadCrumbs } from "./breadcrumbs";
 // export { ProgressBar } from "./progress-bar";
 // export { ProjectCard } from "./project-card";
 // export { TimeStatus } from "./time-status";

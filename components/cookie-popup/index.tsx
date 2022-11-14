@@ -39,10 +39,7 @@ export const CookiePopup = () => {
                 mr={ 1 }
               >By using this website you agree with our</Box>
 
-              <Link
-                // underline="hover"
-                href="/privacy-policy"
-              >
+              <Link href={ `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/privacy-policy` }>
                 <a>
                   privacy policy
                 </a>

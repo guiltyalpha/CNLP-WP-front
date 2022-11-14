@@ -54,6 +54,8 @@ export interface IAuthorItem {
     redditUrl: string | null
     linkedinUrl: string | null
     twitterUrl: string | null
+    discordUrl: string | null
+    mediumUrl: string | null
   }
   posts: {
     nodes: IPostItem[] | null
