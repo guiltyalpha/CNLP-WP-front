@@ -10,13 +10,14 @@ type Props = {
   links: ILink[]
 }
 
-
 export const BreadCrumbs = ({
   links,
 }: Props) => {
   return (
-    <div>
-      lol
-    </div>
+    <ul className={ st.wrapper }>
+      { links.map((link: ILink) => (
+        <li key={ link.id }>{ link.title }</li>
+      )) }
+    </ul>
   );
 };
