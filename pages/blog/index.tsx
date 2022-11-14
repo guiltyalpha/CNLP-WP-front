@@ -231,87 +231,89 @@ const Blog: NextPage<Props> = ({
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <section className={ classnames(st.wrapper, "c-wrap") }>
-        <Box
-          mt={ { xs: 3, sm: 5 } }
-          mb={ 5 }
-        >
+      <section className={ st.wrapper }>
+        <div className="c-wrap">
           <Box
-            component="h1"
-            className="c-font-20-24 c-sm-font-32-38 c-md-font-48-56 c-fw-500 c-font-color"
-            mb={ 3 }
-          >Blog</Box>
+            mt={ { xs: 3, sm: 5 } }
+            mb={ 5 }
+          >
+            <Box
+              component="h1"
+              className="c-font-20-24 c-sm-font-32-38 c-md-font-48-56 c-fw-500 c-font-color"
+              mb={ 3 }
+            >Blog</Box>
 
-          { heroItems && heroItems.length > 0 && (
-            <Box mb={ 5 }>
-              <HeroSection data={ heroItems }/>
-            </Box>
-          ) }
+            { heroItems && heroItems.length > 0 && (
+              <Box mb={ 5 }>
+                <HeroSection data={ heroItems }/>
+              </Box>
+            ) }
 
-          { highlightItems && highlightItems.length > 0 && (
-            <Box mb={ 5 } mr={ { xs: -2, sm: -3, md: 0 } }>
-              <HighlightsSection data={ highlightItems }/>
-            </Box>
-          ) }
+            { highlightItems && highlightItems.length > 0 && (
+              <Box mb={ 5 } mr={ { xs: -2, sm: -3, md: 0 } }>
+                <HighlightsSection data={ highlightItems }/>
+              </Box>
+            ) }
 
-          <section className={ st["posts-wrapp"] }>
-            { postsData && postsData.length > 0 && (
-              <Box
-                className={ st.posts }
-                component="section"
-                mb={ { xs: 5, md: 0 } }
-              >
-                { !loaded && (
-                  <Loader backgroundColor="rgb(16 19 19 / 10%)"/>
-                ) }
+            <section className={ st["posts-wrapp"] }>
+              { postsData && postsData.length > 0 && (
+                <Box
+                  className={ st.posts }
+                  component="section"
+                  mb={ { xs: 5, md: 0 } }
+                >
+                  { !loaded && (
+                    <Loader backgroundColor="rgb(16 19 19 / 10%)"/>
+                  ) }
 
-                <PostsSection data={ posts }/>
+                  <PostsSection data={ posts }/>
 
-                { totalPages && currentPage < totalPages && (
-                  <Box
-                    component="footer"
-                    className={ st.footer }
-                    mt={ 3 }
-                    mb={ 1 }
-                  >
-                    <Button
-                      style="secondary"
-                      onClick={ fetchNextPosts }
+                  { totalPages && currentPage < totalPages && (
+                    <Box
+                      component="footer"
+                      className={ st.footer }
+                      mt={ 3 }
+                      mb={ 1 }
                     >
-                      <>
-                        Show next { POSTS_PER_PAGE }
-                      </>
-                    </Button>
-                  </Box>
-                ) }
-              </Box>
-            ) }
+                      <Button
+                        style="secondary"
+                        onClick={ fetchNextPosts }
+                      >
+                        <>
+                          Show next { POSTS_PER_PAGE }
+                        </>
+                      </Button>
+                    </Box>
+                  ) }
+                </Box>
+              ) }
 
-            { tags.length > 0 && (
-              <Box
-                className={ st.tags }
-                component="section"
-                mb={ { xs: 3 } }
-              >
-                <TagsSection
-                  title="Tags"
-                  type="active"
-                  tags={ tags }
-                  setActiveTags={ fetchPostsByTags }
-                />
-              </Box>
-            ) }
+              { tags.length > 0 && (
+                <Box
+                  className={ st.tags }
+                  component="section"
+                  mb={ { xs: 3 } }
+                >
+                  <TagsSection
+                    title="Tags"
+                    type="active"
+                    tags={ tags }
+                    setActiveTags={ fetchPostsByTags }
+                  />
+                </Box>
+              ) }
 
-            { authorsData.length > 0 && (
-              <Box
-                className={ st.authors }
-                component="section"
-              >
-                <AuthorsSection authors={ authorsData }/>
-              </Box>
-            ) }
-          </section>
-        </Box>
+              { authorsData.length > 0 && (
+                <Box
+                  className={ st.authors }
+                  component="section"
+                >
+                  <AuthorsSection authors={ authorsData }/>
+                </Box>
+              ) }
+            </section>
+          </Box>
+        </div>
       </section>
     </>
   );

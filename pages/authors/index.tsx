@@ -67,36 +67,38 @@ const Authors: NextPage<Props> = ({
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <section className={ classnames(st.wrapper, "c-wrap") }>
-        <Box
-          mt={ { xs: 3, sm: 5 } }
-          mb={ 5 }
-        >
+      <section className={ st.wrapper }>
+        <div className="c-wrap">
           <Box
-            component="h1"
-            className="c-font-20-24 c-sm-font-32-38 c-md-font-48-56 c-fw-500 c-font-color"
-            mb={ 3 }
-          >Authors</Box>
+            mt={ { xs: 3, sm: 5 } }
+            mb={ 5 }
+          >
+            <Box
+              component="h1"
+              className="c-font-20-24 c-sm-font-32-38 c-md-font-48-56 c-fw-500 c-font-color"
+              mb={ 3 }
+            >Authors</Box>
 
-          { authors.length > 0 && (
-            <section className={ st.content }>
-              <ResponsiveMasonry
-                columnsCountBreakPoints={ { 350: 1, 750: 2, 900: 3 } }
-              >
-                <Masonry gutter="12px">
-                  { authors.map((author: IAuthorItem) => (
-                    <div className={ st.item } key={ author.databaseId }>
-                      <AuthorSection
-                        author={ author }
-                        type="links"
-                      />
-                    </div>
-                  )) }
-                </Masonry>
-              </ResponsiveMasonry>
-            </section>
-          ) }
-        </Box>
+            { authors.length > 0 && (
+              <section className={ st.content }>
+                <ResponsiveMasonry
+                  columnsCountBreakPoints={ { 350: 1, 750: 2, 900: 3 } }
+                >
+                  <Masonry gutter="12px">
+                    { authors.map((author: IAuthorItem) => (
+                      <div className={ st.item } key={ author.databaseId }>
+                        <AuthorSection
+                          author={ author }
+                          type="links"
+                        />
+                      </div>
+                    )) }
+                  </Masonry>
+                </ResponsiveMasonry>
+              </section>
+            ) }
+          </Box>
+        </div>
       </section>
     </>
   );
