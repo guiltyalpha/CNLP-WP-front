@@ -44,6 +44,8 @@ export const GET_POSTS_BY_TAGS = gql`
               redditUrl
               linkedinUrl
               twitterUrl
+              discordUrl
+              mediumUrl
             }
           }
         }
@@ -105,6 +107,8 @@ export const GET_POSTS_BY_AUTHOR = gql`
               redditUrl
               linkedinUrl
               twitterUrl
+              discordUrl
+              mediumUrl
             }
           }
         }
@@ -163,6 +167,8 @@ export const GET_POSTS_BY_CATEGORY = gql`
               redditUrl
               linkedinUrl
               twitterUrl
+              discordUrl
+              mediumUrl
             }
           }
         }
@@ -208,6 +214,8 @@ export const GET_POST_BY_SLUG = gql`
             redditUrl
             linkedinUrl
             twitterUrl
+            discordUrl
+            mediumUrl
           }
           posts {
             nodes {

@@ -66,6 +66,8 @@ export const AuthorSection = ({
               facebook={ author.authorsSocialLinks?.facebookUrl }
               reddit={ author.authorsSocialLinks?.redditUrl }
               linkedin={ author.authorsSocialLinks?.linkedinUrl }
+              discord={ author.authorsSocialLinks?.discordUrl }
+              medium={ author.authorsSocialLinks?.mediumUrl }
               type="secondary"
             />
           </Box>
