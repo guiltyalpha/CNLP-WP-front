@@ -1,3 +1,11 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  background-image: url("/images/background-other-m.png");
+  background-repeat: repeat-y;
+  background-size: cover;
+}
+
 .header {
   grid-area: header;
   display: flex;
@@ -117,6 +125,12 @@
 }
 
 @media (min-width: 768px) {
+  .wrapper {
+    background-image: url("/images/background-other.png");
+    background-position: 65% -45%;
+    background-size: auto;
+  }
+
   .container {
     grid-template-areas:
       "header header"

@@ -121,61 +121,63 @@ const Author: NextPage<Props> = ({
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <Box
-        className={ classnames(st.container) }
-        mt={ 5 }
-        mb={ 5 }
-      >
+      <div className={ st.wrapper }>
         <Box
-          className={ classnames( st.header ) }
-          mb={ { xs: 1.5 } }
+          className={ classnames(st.container) }
+          mt={ 5 }
+          mb={ 5 }
         >
           <Box
-            component="h1"
-            className="c-font-20-24 c-sm-font-32-38 c-md-font-48-56 c-fw-500 c-font-color"
-          >{ `${author.name}'` }s articles</Box>
-        </Box>
+            className={ classnames( st.header ) }
+            mb={ { xs: 1.5 } }
+          >
+            <Box
+              component="h1"
+              className="c-font-20-24 c-sm-font-32-38 c-md-font-48-56 c-fw-500 c-font-color"
+            >{ `${author.name}'` }s articles</Box>
+          </Box>
 
-        <Box
-          className={ classnames( st.sticky ) }
-          mb={ { xs: 5 } }
-        >
-          { author && (
-            <AuthorSection
-              author={ author }
-              type="info"
-            />
-          ) }
-        </Box>
-
-        { posts.length > 0 && (
-          <Box className={ st.footer }>
-            { !loaded && (
-              <Loader backgroundColor="rgb(16 19 19 / 10%)"/>
-            ) }
-
-            <PostsSection data={ posts }/>
-
-            { totalPages && currentPage < totalPages && (
-              <Box
-                component="footer"
-                className={ st.footer }
-                mt={ 3 }
-                mb={ 1 }
-              >
-                <Button
-                  style="secondary"
-                  onClick={ fetchNextPosts }
-                >
-                  <>
-                    Show next { POSTS_PER_PAGE }
-                  </>
-                </Button>
-              </Box>
+          <Box
+            className={ classnames( st.sticky ) }
+            mb={ { xs: 5 } }
+          >
+            { author && (
+              <AuthorSection
+                author={ author }
+                type="info"
+              />
             ) }
           </Box>
-        ) }
-      </Box>
+
+          { posts.length > 0 && (
+            <Box className={ st.footer }>
+              { !loaded && (
+                <Loader backgroundColor="rgb(16 19 19 / 10%)"/>
+              ) }
+
+              <PostsSection data={ posts }/>
+
+              { totalPages && currentPage < totalPages && (
+                <Box
+                  component="footer"
+                  className={ st.footer }
+                  mt={ 3 }
+                  mb={ 1 }
+                >
+                  <Button
+                    style="secondary"
+                    onClick={ fetchNextPosts }
+                  >
+                    <>
+                      Show next { POSTS_PER_PAGE }
+                    </>
+                  </Button>
+                </Box>
+              ) }
+            </Box>
+          ) }
+        </Box>
+      </div>
     </>
   );
 };
