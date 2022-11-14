@@ -1,5 +1,8 @@
 .wrapper {
   flex: 1;
+  background-image: url("/images/background-other-m.png");
+  background-repeat: repeat-y;
+  background-size: cover;
 }
 
 .posts {
@@ -27,6 +30,15 @@
 .footer {
   display: flex;
   justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .wrapper {
+    flex: 1;
+    background-image: url("/images/background-other.png");
+    background-size: auto;
+    background-position: 65% -45%;
+  }
 }
 
 @media (min-width: 1024px) {

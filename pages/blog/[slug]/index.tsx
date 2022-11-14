@@ -134,190 +134,192 @@ const Article: NextPage<Props> = ({
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <Box
-        className={ classnames(st.container) }
-        mt={ 5 }
-        mb={ 5 }
-      >
+      <div className={ st.wrapper }>
         <Box
-          className={ st.header }
-          mb={ { xs: 3 } }
+          className={ classnames(st.container) }
+          mt={ 5 }
+          mb={ 5 }
         >
-          { post.likes && (
-            <Box
-              className={ classnames( st["header-like"] ) }
-              mr={ { xs: 1, sm: 0 } }
-            >
-              <Like
-                id={ post.postId }
-                likes={ post.likes }
-              />
-            </Box>
-          ) }
-
-          { post.likes && (
-            <Box
-              className={ classnames( st.decor, st["decor-first"], "c-font-24-24 c-font-color-11") }
-              component="span"
-              mx={ 1 }
-            ></Box>
-          ) }
-
           <Box
-            className={ classnames( st["header-share"] ) }
-            ml={ { xs: 1, sm: 0 } }
+            className={ st.header }
+            mb={ { xs: 3 } }
           >
-            <Share url={ `${ process.env.NEXT_PUBLIC_BLOG_DOMEN }/blog/${ post.slug }` } />
-          </Box>
-
-          <Box className={ st["header-inf"]}>
-            { post.dateGmt && (
-              <p className="c-sm-font-16-22 c-font-color">{ DateTime.fromISO(`${ post.dateGmt }`).toUTC().toFormat("MMM dd, y") }</p>
+            { post.likes && (
+              <Box
+                className={ classnames( st["header-like"] ) }
+                mr={ { xs: 1, sm: 0 } }
+              >
+                <Like
+                  id={ post.postId }
+                  likes={ post.likes }
+                />
+              </Box>
             ) }
 
-            { post.dateGmt && post.readTime.readingTime && (
+            { post.likes && (
               <Box
-                className={ classnames(st.decor, "c-font-24-24 c-font-color-11") }
+                className={ classnames( st.decor, st["decor-first"], "c-font-24-24 c-font-color-11") }
                 component="span"
                 mx={ 1 }
               ></Box>
             ) }
 
-            { post.readTime.readingTime && (
-              <p className="c-sm-font-16-22 c-font-color">Read { post.readTime.readingTime } min.</p>
+            <Box
+              className={ classnames( st["header-share"] ) }
+              ml={ { xs: 1, sm: 0 } }
+            >
+              <Share url={ `${ process.env.NEXT_PUBLIC_BLOG_DOMEN }/blog/${ post.slug }` } />
+            </Box>
+
+            <Box className={ st["header-inf"]}>
+              { post.dateGmt && (
+                <p className="c-sm-font-16-22 c-font-color">{ DateTime.fromISO(`${ post.dateGmt }`).toUTC().toFormat("MMM dd, y") }</p>
+              ) }
+
+              { post.dateGmt && post.readTime.readingTime && (
+                <Box
+                  className={ classnames(st.decor, "c-font-24-24 c-font-color-11") }
+                  component="span"
+                  mx={ 1 }
+                ></Box>
+              ) }
+
+              { post.readTime.readingTime && (
+                <p className="c-sm-font-16-22 c-font-color">Read { post.readTime.readingTime } min.</p>
+              ) }
+            </Box>
+          </Box>
+
+          <Box
+            className={ classnames(st.content, "c-font-color") }
+            mb={ { xs: 3 } }
+          >
+            <Box
+              component="h1"
+              className="c-font-20-24 c-sm-font-32-38 c-md-font-48-56 c-fw-500 c-font-color"
+              mb={ 2 }
+            >{ post.title }</Box>
+
+            <Box
+              className={ classnames("c-font-color wp-container") }
+              dangerouslySetInnerHTML={ { __html: post.content || "" } }
+            />
+          </Box>
+
+          <Box
+            className={ st["footer-nav"]}
+            mb={ { xs: 3, sm: suggestedPosts ? 5 : 0 } }
+          >
+            { post.likes && (
+              <Box
+                className={ classnames( st["footer-like"] ) }
+                mr={ { xs: 1, sm: 0 } }
+              >
+                <Like
+                  id={ post.postId }
+                  likes={ post.likes }
+                />
+              </Box>
+            ) }
+
+            { post.likes && (
+              <Box
+                className={ classnames( st.decor, st["decor-first"], "c-font-24-24 c-font-color-11") }
+                component="span"
+                mx={ 1 }
+              ></Box>
+            ) }
+
+            <Box
+              className={ classnames( st["footer-share"] ) }
+              ml={ { xs: "auto", sm: 0 } }
+            >
+              <Share url={ `${ process.env.NEXT_PUBLIC_BLOG_DOMEN }/blog/${ post.slug }` } />
+            </Box>
+          </Box>
+
+          <Box
+            className={ st["footer-btns"] }
+            mb={ { xs: 3, sm: suggestedPosts ? 5 : 0 } }
+          >
+            { nav.nextPage && (
+              <Link href={ `${ nav.nextPage.slug }` }>
+                <a className={ st["button-link"] }>
+                  <Button
+                    className={ st.button }
+                    style="secondary"
+                    size="small"
+                  >
+                    <>
+                      <Icon style={ { transform: "rotate(-90deg)" } } name="arrow-straight" size="16"/>
+
+                      Previous article
+                    </>
+                  </Button>
+                </a>
+              </Link>
+            ) }
+
+            { nav.prevPage && (
+              <Link href={ `${ nav.prevPage.slug }` }>
+                <a className={ st["button-link"] }>
+                  <Button
+                    className={ st.button }
+                    style="secondary"
+                    size="small"
+                  >
+                    <>
+                      Next article
+
+                      <Icon style={ { transform: "rotate(90deg)" } } name="arrow-straight" size="16"/>
+                    </>
+                  </Button>
+                </a>
+              </Link>
             ) }
           </Box>
-        </Box>
 
-        <Box
-          className={ classnames(st.content, "c-font-color") }
-          mb={ { xs: 3 } }
-        >
-          <Box
-            component="h1"
-            className="c-font-20-24 c-sm-font-32-38 c-md-font-48-56 c-fw-500 c-font-color"
-            mb={ 2 }
-          >{ post.title }</Box>
+          { suggestedPosts && suggestedPosts.length > 0 && (
+            <Box className={ st.posts }>
+              <Box
+                className={ classnames(st.suggest, "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color") }
+                component="h3"
+                mb={ 3 }
+              >Suggested articles</Box>
 
-          <Box
-            className={ classnames("c-font-color wp-container") }
-            dangerouslySetInnerHTML={ { __html: post.content || "" } }
-          />
-        </Box>
-
-        <Box
-          className={ st["footer-nav"]}
-          mb={ { xs: 3, sm: suggestedPosts ? 5 : 0 } }
-        >
-          { post.likes && (
-            <Box
-              className={ classnames( st["footer-like"] ) }
-              mr={ { xs: 1, sm: 0 } }
-            >
-              <Like
-                id={ post.postId }
-                likes={ post.likes }
-              />
+              <PostsSection data={ suggestedPosts }/>
             </Box>
           ) }
 
-          { post.likes && (
-            <Box
-              className={ classnames( st.decor, st["decor-first"], "c-font-24-24 c-font-color-11") }
-              component="span"
-              mx={ 1 }
-            ></Box>
-          ) }
-
-          <Box
-            className={ classnames( st["footer-share"] ) }
-            ml={ { xs: "auto", sm: 0 } }
-          >
-            <Share url={ `${ process.env.NEXT_PUBLIC_BLOG_DOMEN }/blog/${ post.slug }` } />
-          </Box>
-        </Box>
-
-        <Box
-          className={ st["footer-btns"] }
-          mb={ { xs: 3, sm: suggestedPosts ? 5 : 0 } }
-        >
-          { nav.nextPage && (
-            <Link href={ `${ nav.nextPage.slug }` }>
-              <a className={ st["button-link"] }>
-                <Button
-                  className={ st.button }
-                  style="secondary"
-                  size="small"
-                >
-                  <>
-                    <Icon style={ { transform: "rotate(-90deg)" } } name="arrow-straight" size="16"/>
-
-                    Previous article
-                  </>
-                </Button>
-              </a>
-            </Link>
-          ) }
-
-          { nav.prevPage && (
-            <Link href={ `${ nav.prevPage.slug }` }>
-              <a className={ st["button-link"] }>
-                <Button
-                  className={ st.button }
-                  style="secondary"
-                  size="small"
-                >
-                  <>
-                    Next article
-
-                    <Icon style={ { transform: "rotate(90deg)" } } name="arrow-straight" size="16"/>
-                  </>
-                </Button>
-              </a>
-            </Link>
-          ) }
-        </Box>
-
-        { suggestedPosts && suggestedPosts.length > 0 && (
-          <Box className={ st.posts }>
-            <Box
-              className={ classnames(st.suggest, "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color") }
-              component="h3"
-              mb={ 3 }
-            >Suggested articles</Box>
-
-            <PostsSection data={ suggestedPosts }/>
-          </Box>
-        ) }
-
-        <Box className={ st.right }>
-          { post.customAuthors.nodes && post.customAuthors.nodes[0] && (
-            <Box
-              className={ st.author }
-              mb={ { xs: 5, sm: 5 } }
-            >
-              <AuthorSection
-                currentPostSlug={ post.slug }
-                author={ post.customAuthors.nodes[0] }
-                type="links"
-              />
-            </Box>
-          ) }
-
-          <Box
-            className={ classnames(st.tags) }
-            mb={ { xs: suggestedPosts ? 5 : 0, md: 0 } }
-          >
-            { post.tags.nodes && post.tags.nodes.length > 0 && (
-              <TagsSection
-                title="Article tags"
-                type="show"
-                tags={ post.tags.nodes.map((tag, it) => ({ id: it, title: tag.name, slug: tag.slug, selectStatus: false })) }
-              />
+          <Box className={ st.right }>
+            { post.customAuthors.nodes && post.customAuthors.nodes[0] && (
+              <Box
+                className={ st.author }
+                mb={ { xs: 5, sm: 5 } }
+              >
+                <AuthorSection
+                  currentPostSlug={ post.slug }
+                  author={ post.customAuthors.nodes[0] }
+                  type="links"
+                />
+              </Box>
             ) }
+
+            <Box
+              className={ classnames(st.tags) }
+              mb={ { xs: suggestedPosts ? 5 : 0, md: 0 } }
+            >
+              { post.tags.nodes && post.tags.nodes.length > 0 && (
+                <TagsSection
+                  title="Article tags"
+                  type="show"
+                  tags={ post.tags.nodes.map((tag, it) => ({ id: it, title: tag.name, slug: tag.slug, selectStatus: false })) }
+                />
+              ) }
+            </Box>
           </Box>
         </Box>
-      </Box>
+      </div>
     </>
   );
 };

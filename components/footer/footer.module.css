@@ -1,5 +1,6 @@
 .footer-wrapper {
   margin-bottom: 1px;
+  background-color: var(--footer-background-color);
   box-shadow: 0 0 6px var(--header-box-shadow-color);
 }
 
@@ -11,7 +12,6 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 20px;
-  background-color: var(--footer-background-color);
 }
 
 .bl1 {

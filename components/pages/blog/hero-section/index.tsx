@@ -19,6 +19,8 @@ export const HeroSection = ({
 }: Props) => {
   const slider = useRef(null);
 
+  console.log(data);
+
   return (
     <Box
       component="section"
