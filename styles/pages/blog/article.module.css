@@ -132,6 +132,7 @@
   }
 
   .container {
+    padding: 0 24px;
     grid-template-areas:
       "header header"
       "content content"
