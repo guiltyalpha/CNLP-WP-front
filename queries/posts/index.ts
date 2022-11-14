@@ -35,12 +35,7 @@ export const GET_POSTS_BY_TAGS = gql`
             description
             authorsImage {
               authorImg {
-                mediaDetails {
-                  sizes {
-                    name
-                    sourceUrl
-                  }
-                }
+                sourceUrl(size: LARGE)
               }
             }
             authorsSocialLinks {
@@ -101,12 +96,7 @@ export const GET_POSTS_BY_AUTHOR = gql`
             description
             authorsImage {
               authorImg {
-                mediaDetails {
-                  sizes {
-                    name
-                    sourceUrl
-                  }
-                }
+                sourceUrl(size: LARGE)
               }
             }
             authorsSocialLinks {
@@ -164,12 +154,7 @@ export const GET_POSTS_BY_CATEGORY = gql`
             description
             authorsImage {
               authorImg {
-                mediaDetails {
-                  sizes {
-                    name
-                    sourceUrl
-                  }
-                }
+                sourceUrl(size: LARGE)
               }
             }
             authorsSocialLinks {
@@ -214,12 +199,7 @@ export const GET_POST_BY_SLUG = gql`
           description
           authorsImage {
             authorImg {
-              mediaDetails {
-                sizes {
-                  name
-                  sourceUrl
-                }
-              }
+              sourceUrl(size: LARGE)
             }
           }
           authorsSocialLinks {
