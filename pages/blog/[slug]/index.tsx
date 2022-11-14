@@ -1,9 +1,11 @@
+import { useState, useEffect } from "react";
 import classnames from "classnames";
-import { Box } from "@mui/material";
+import { Box, CircularProgress } from "@mui/material";
 import type { NextPage } from "next";
 import Head from "next/head";
 import Link from "next/link";
 import { DateTime } from "luxon";
+import Router from "next/router";
 
 import { client } from "@utils";
 import {
@@ -24,7 +26,7 @@ import {
 
 import st from "@styles/pages/blog/article.module.css";
 
-export const getServerSideProps = async ({ params }: any) => {
+export const getServerSideProps = async ({ params, res }: any) => {
   try {
     const { data } = await client.query({
       query: GET_POST_BY_SLUG,
@@ -107,6 +109,8 @@ const Article: NextPage<Props> = ({
   nav,
   suggestedPosts,
 }: Props) => {
+  const [loaded, setLoaded] = useState<boolean>(true);
+
   const links = [
     {
       id: 1,
@@ -129,6 +133,16 @@ const Article: NextPage<Props> = ({
       link: `/blog/${ post.slug }`,
     },
   ];
+
+  useEffect(() => {
+    Router.events.on( "routeChangeStart", () => setLoaded(false) );
+    Router.events.on( "routeChangeComplete", () => setLoaded(true) );
+
+    return () => {
+      Router.events.off( "routeChangeStart", () => setLoaded(false) );
+      Router.events.off( "routeChangeError", () => setLoaded(true) );
+    };
+  }, []);
 
   return (
     <>
@@ -170,15 +184,21 @@ const Article: NextPage<Props> = ({
               <BreadCrumbs links={ links }/>
             </Box>
 
-            { post.likes && (
+            { post.likes && post.postId && (
               <Box
                 className={ classnames( st["header-like"] ) }
                 mr={ { xs: 1, sm: 0 } }
               >
-                <Like
-                  id={ post.postId }
-                  likes={ post.likes }
-                />
+                { loaded ? (
+                  <Like
+                    id={ post.postId }
+                    likes={ post.likes }
+                  />
+                ) : (
+                  <Box mr={ 2 }>
+                    <CircularProgress color="inherit" size={ 20 } />
+                  </Box>
+                ) }
               </Box>
             ) }
 
@@ -236,15 +256,21 @@ const Article: NextPage<Props> = ({
             className={ st["footer-nav"]}
             mb={ { xs: 3, sm: suggestedPosts ? 5 : 0 } }
           >
-            { post.likes && (
+            { post.likes && post.postId && (
               <Box
                 className={ classnames( st["footer-like"] ) }
                 mr={ { xs: 1, sm: 0 } }
               >
-                <Like
-                  id={ post.postId }
-                  likes={ post.likes }
-                />
+                { loaded ? (
+                  <Like
+                    id={ post.postId }
+                    likes={ post.likes }
+                  />
+                ) : (
+                  <Box mr={ 2 }>
+                    <CircularProgress color="inherit" size={ 20 } />
+                  </Box>
+                ) }
               </Box>
             ) }
 

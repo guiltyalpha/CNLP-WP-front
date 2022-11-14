@@ -9,6 +9,7 @@
 .header {
   grid-area: header;
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
 }
 
@@ -90,7 +91,18 @@
 }
 
 .header-like {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   order: 1;
+}
+
+.header-like > div,
+.footer-like > div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
 }
 
 .header-inf {
@@ -182,10 +194,6 @@
       "footer-nav footer-btns right"
       "posts posts right";
     grid-template-columns: 1fr 1fr 350px;
-  }
-
-  .header {
-    align-items: flex-start;
   }
 
   .right {
