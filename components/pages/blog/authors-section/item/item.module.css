@@ -18,6 +18,10 @@
   overflow: hidden;
 }
 
+.author-image img {
+  border-radius: 50%;
+}
+
 .author-text {
   max-width: 50px;
 }
