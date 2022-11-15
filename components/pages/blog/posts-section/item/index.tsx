@@ -39,7 +39,7 @@ export const Item = ({
             </div>
           ) }
 
-          { data.featuredImage?.node?.sourceUrl && (
+          { data.featuredImage?.node?.sourceUrl ? (
             <Image
               src={ data.featuredImage.node.sourceUrl }
               alt={ data.title || ""}
@@ -47,6 +47,11 @@ export const Item = ({
               layout="fill"
               placeholder="empty"
               priority={ false }
+            />
+          ) : (
+            <Icon
+              name="image-error"
+              size="50"
             />
           ) }
 
