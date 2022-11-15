@@ -248,10 +248,10 @@ const Article: NextPage<Props> = ({
               mb={ 2 }
             >{ post.title }</Box>
 
-            {/* <Box
+            <Box
               className={ classnames("c-font-color wp-container") }
               dangerouslySetInnerHTML={ { __html: post.content || "" } }
-            /> */}
+            />
           </Box>
 
           <Box
