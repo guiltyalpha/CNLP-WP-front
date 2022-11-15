@@ -74,20 +74,22 @@
 }
 
 @supports ((display: -webkit-box) or (-webkit-box-orient: vertical) or (-webkit-line-clamp: 2)) {
-  .title {
+  .title p {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     text-overflow: ellipsis;
     overflow: hidden;
+    max-height: 48px;
   }
 
-  .text {
+  .text p {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     text-overflow: ellipsis;
     overflow: hidden;
+    max-height: 44px;
   }
 }
 
@@ -115,6 +117,8 @@
       "info footer";
     column-gap: 24px;
     grid-template-columns: 1fr 240px;
+    /* stylelint-disable-next-line declaration-block-no-redundant-longhand-properties */
+    grid-template-rows: auto auto 1fr;
     border-radius: 6px;
     overflow: hidden;
   }
@@ -152,6 +156,7 @@
 
   .header {
     grid-area: header;
+    margin-bottom: 16px;
   }
 
   .info {
