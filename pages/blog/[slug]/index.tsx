@@ -35,13 +35,6 @@ export const getServerSideProps = async ({ params, res }: any) => {
       }
     });
 
-    let nextPage = null;
-    let prevPage = null;
-
-    // const index = posts.findIndex((post: IPostItem) => post.postId === postId);
-    // prevPage = posts[index - 1] || null;
-    // nextPage = posts[index + 1] || null;
-
     const { data: postsResponse } = await client.query({
       query: GET_POSTS,
     });
@@ -79,10 +72,6 @@ export const getServerSideProps = async ({ params, res }: any) => {
     return {
       props: {
         post: data.postBy,
-        nav: {
-          nextPage,
-          prevPage,
-        },
         suggestedPosts,
       },
     };
@@ -95,20 +84,11 @@ export const getServerSideProps = async ({ params, res }: any) => {
 
 type Props = {
   post: IPostItem
-  nav: {
-    nextPage: {
-      slug: string
-    } | null
-    prevPage: {
-      slug: string
-    } | null
-  },
   suggestedPosts: null | IPostItem[]
 }
 
 const Article: NextPage<Props> = ({
   post,
-  nav,
   suggestedPosts,
 }: Props) => {
   const [loaded, setLoaded] = useState<boolean>(true);
@@ -296,8 +276,8 @@ const Article: NextPage<Props> = ({
             className={ st["footer-btns"] }
             mb={ { xs: 3, sm: suggestedPosts ? 5 : 0 } }
           >
-            { nav.nextPage && (
-              <Link href={ `${ nav.nextPage.slug }` }>
+            { post.previous && (
+              <Link href={ `${ post.previous.slug }` }>
                 <a className={ st["button-link"] }>
                   <Button
                     className={ st.button }
@@ -314,8 +294,8 @@ const Article: NextPage<Props> = ({
               </Link>
             ) }
 
-            { nav.prevPage && (
-              <Link href={ `${ nav.prevPage.slug }` }>
+            { post.next && (
+              <Link href={ `${ post.next.slug }` }>
                 <a className={ st["button-link"] }>
                   <Button
                     className={ st.button }
