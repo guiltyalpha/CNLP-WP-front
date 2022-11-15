@@ -68,19 +68,14 @@
   overflow: hidden;
 }
 
-.title,
-.text {
-  word-break: break-word;
-}
-
 @supports ((display: -webkit-box) or (-webkit-box-orient: vertical) or (-webkit-line-clamp: 2)) {
   .title {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     text-overflow: ellipsis;
+    max-height: 44px;
     overflow: hidden;
-    max-height: 48px;
   }
 
   .text p {
@@ -88,8 +83,8 @@
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     text-overflow: ellipsis;
+    max-height: 39px;
     overflow: hidden;
-    max-height: 44px;
   }
 }
 
@@ -169,5 +164,13 @@
     display: flex;
     align-items: flex-end;
     grid-area: footer;
+  }
+
+  .title {
+    max-height: 76px;
+  }
+
+  .text p {
+    max-height: 42px;
   }
 }
