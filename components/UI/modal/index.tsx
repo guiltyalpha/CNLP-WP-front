@@ -7,12 +7,12 @@ import { Icon } from "../icon";
 
 const BootstrapDialog = styled(Dialog)(() => ({
   "& .MuiPaper-root": {
-    margin: "0",
+    margin: "16px",
     borderRadius: "0",
     backgroundColor: "transparent",
   },
   "& .MuiDialogContent-root": {
-    padding: "16px",
+    padding: "0",
   },
 }));
 

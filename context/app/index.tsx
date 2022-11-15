@@ -20,6 +20,7 @@ export interface IAppContext {
   // theme: TThemne
   // isBunnerClosed: boolean
   isMenuOpen: boolean
+  isSubscriptionPopupOpen: boolean
   // isWalletPopupOpen: IWaleltPopup
   // isWalletConnected: boolean
   // isWalletConnectLoading: boolean
@@ -28,6 +29,7 @@ export interface IAppContext {
   // setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>
   // setIsWalletPopupOpen: React.Dispatch<React.SetStateAction<IWaleltPopup>>
   setIsMenuOpen: React.Dispatch<React.SetStateAction<boolean>>
+  setIsSubscriptionPopupOpen: React.Dispatch<React.SetStateAction<boolean>>
   // setIsWalletConnected: React.Dispatch<React.SetStateAction<boolean>>
   // setIsWalletConnectLoading: React.Dispatch<React.SetStateAction<boolean>>
   // connectWallet: (chianId: string | number | null, connector: TWallet) => void
@@ -52,6 +54,7 @@ export const AppProvider = ({ children }: any) => {
   //   status: false,
   //   chainId: null
   // });
+  const [isSubscriptionPopupOpen, setIsSubscriptionPopupOpen] = useState<boolean>(false);
   // const [isWalletConnected, setIsWalletConnected] = useState<boolean>(false);
   // const [isWalletConnectLoading, setIsWalletConnectLoading] = useState<boolean>(false);
   // const [isWalletHasSignMessage, setIsWalletHasSignMessage] = useState<boolean>(false);
@@ -207,6 +210,7 @@ export const AppProvider = ({ children }: any) => {
     // theme,
     // isBunnerClosed,
     isMenuOpen,
+    isSubscriptionPopupOpen,
     // isWalletPopupOpen,
     // isWalletConnected,
     // isWalletConnectLoading,
@@ -215,6 +219,7 @@ export const AppProvider = ({ children }: any) => {
     // setIsBunnerClosed,
     // setIsWalletPopupOpen,
     setIsMenuOpen,
+    setIsSubscriptionPopupOpen,
     // setIsWalletConnected,
     // setIsWalletConnectLoading,
     // connectWallet,

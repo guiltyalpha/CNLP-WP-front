@@ -61,13 +61,13 @@ export const AuthorSection = ({
           <Box mt={ 1.25 }>
             <SocialMedia
               align="left"
-              instagram={ author.authorsSocialLinks?.instagramUrl }
-              twitter={ author.authorsSocialLinks?.twitterUrl }
-              facebook={ author.authorsSocialLinks?.facebookUrl }
-              reddit={ author.authorsSocialLinks?.redditUrl }
-              linkedin={ author.authorsSocialLinks?.linkedinUrl }
-              discord={ author.authorsSocialLinks?.discordUrl }
-              medium={ author.authorsSocialLinks?.mediumUrl }
+              instagram={ author.authorsSocialLinks?.instagramUrl || null }
+              twitter={ author.authorsSocialLinks?.twitterUrl || null }
+              facebook={ author.authorsSocialLinks?.facebookUrl || null }
+              reddit={ author.authorsSocialLinks?.redditUrl || null }
+              linkedin={ author.authorsSocialLinks?.linkedinUrl || null }
+              discord={ author.authorsSocialLinks?.discordUrl || null }
+              medium={ author.authorsSocialLinks?.mediumUrl || null }
               type="secondary"
             />
           </Box>

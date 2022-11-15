@@ -145,7 +145,7 @@
     bottom: 0;
     left: 0;
     height: auto;
-    align-items: initial;
+    align-items: center;
     aspect-ratio: initial;
   }
 
