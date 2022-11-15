@@ -23,6 +23,7 @@ import {
   Footer,
   // Banner,
   CookiePopup,
+  SubscriptionPopup,
   // WalletsPopup,
 } from "@components";
 
@@ -169,6 +170,7 @@ export const App = ({
       <div className={ st.wrapper }>
         {/* { !isBunnerClosed && dayX && <Banner /> } */}
         {/* <WalletsPopup /> */}
+        <SubscriptionPopup />
 
         <Header />
 
