@@ -1,9 +1,11 @@
+import { useState, useEffect } from "react";
 import classnames from "classnames";
-import { Box } from "@mui/material";
+import { Box, CircularProgress } from "@mui/material";
 import type { NextPage } from "next";
 import Head from "next/head";
 import Link from "next/link";
 import { DateTime } from "luxon";
+import Router from "next/router";
 
 import { client } from "@utils";
 import {
@@ -24,7 +26,7 @@ import {
 
 import st from "@styles/pages/blog/article.module.css";
 
-export const getServerSideProps = async ({ params }: any) => {
+export const getServerSideProps = async ({ params, res }: any) => {
   try {
     const { data } = await client.query({
       query: GET_POST_BY_SLUG,
@@ -38,16 +40,11 @@ export const getServerSideProps = async ({ params }: any) => {
     });
 
     const posts = postsResponse.posts.nodes;
-    let nextPage = null;
-    let prevPage = null;
+
     let suggestedPosts: IPostItem[] | null = null;
 
     if(posts && posts.length > 1) {
       const postId = data.postBy.postId;
-      const index = posts.findIndex((post: IPostItem) => post.postId === postId);
-
-      prevPage = posts[index - 1] || null;
-      nextPage = posts[index + 1] || null;
 
       suggestedPosts = posts.filter((post: IPostItem) => post.postId !== postId);
 
@@ -75,10 +72,6 @@ export const getServerSideProps = async ({ params }: any) => {
     return {
       props: {
         post: data.postBy,
-        nav: {
-          nextPage,
-          prevPage,
-        },
         suggestedPosts,
       },
     };
@@ -91,22 +84,15 @@ export const getServerSideProps = async ({ params }: any) => {
 
 type Props = {
   post: IPostItem
-  nav: {
-    nextPage: {
-      slug: string
-    } | null
-    prevPage: {
-      slug: string
-    } | null
-  },
   suggestedPosts: null | IPostItem[]
 }
 
 const Article: NextPage<Props> = ({
   post,
-  nav,
   suggestedPosts,
 }: Props) => {
+  const [loaded, setLoaded] = useState<boolean>(true);
+
   const links = [
     {
       id: 1,
@@ -120,7 +106,7 @@ const Article: NextPage<Props> = ({
     },
     {
       id: 3,
-      title: post.customAuthors?.nodes && post.customAuthors?.nodes[0] ? post.customAuthors?.nodes[0].name : "",
+      title: post.customAuthors?.nodes && post.customAuthors?.nodes[0] ? post.customAuthors?.nodes[0].name : "No author",
       link: `/authors/${ post.customAuthors?.nodes && post.customAuthors?.nodes[0] ? post.customAuthors?.nodes[0].slug : "" }`,
     },
     {
@@ -129,6 +115,16 @@ const Article: NextPage<Props> = ({
       link: `/blog/${ post.slug }`,
     },
   ];
+
+  useEffect(() => {
+    Router.events.on( "routeChangeStart", () => setLoaded(false) );
+    Router.events.on( "routeChangeComplete", () => setLoaded(true) );
+
+    return () => {
+      Router.events.off( "routeChangeStart", () => setLoaded(false) );
+      Router.events.off( "routeChangeError", () => setLoaded(true) );
+    };
+  }, []);
 
   return (
     <>
@@ -165,20 +161,26 @@ const Article: NextPage<Props> = ({
           >
             <Box
               className={ classnames( st["header-breadcrumbs"] ) }
-              mb={ 2.5 }
+              mb={ 3 }
             >
               <BreadCrumbs links={ links }/>
             </Box>
 
-            { post.likes && (
+            { post.likes && post.postId && (
               <Box
                 className={ classnames( st["header-like"] ) }
                 mr={ { xs: 1, sm: 0 } }
               >
-                <Like
-                  id={ post.postId }
-                  likes={ post.likes }
-                />
+                { loaded ? (
+                  <Like
+                    id={ post.postId }
+                    likes={ post.likes }
+                  />
+                ) : (
+                  <Box mr={ 2 }>
+                    <CircularProgress color="inherit" size={ 20 } />
+                  </Box>
+                ) }
               </Box>
             ) }
 
@@ -222,7 +224,7 @@ const Article: NextPage<Props> = ({
           >
             <Box
               component="h1"
-              className="c-font-20-24 c-sm-font-32-38 c-md-font-48-56 c-fw-500 c-font-color"
+              className="c-font-32-38 c-md-font-48-56 c-fw-500 c-font-color"
               mb={ 2 }
             >{ post.title }</Box>
 
@@ -236,15 +238,21 @@ const Article: NextPage<Props> = ({
             className={ st["footer-nav"]}
             mb={ { xs: 3, sm: suggestedPosts ? 5 : 0 } }
           >
-            { post.likes && (
+            { post.likes && post.postId && (
               <Box
                 className={ classnames( st["footer-like"] ) }
                 mr={ { xs: 1, sm: 0 } }
               >
-                <Like
-                  id={ post.postId }
-                  likes={ post.likes }
-                />
+                { loaded ? (
+                  <Like
+                    id={ post.postId }
+                    likes={ post.likes }
+                  />
+                ) : (
+                  <Box mr={ 2 }>
+                    <CircularProgress color="inherit" size={ 20 } />
+                  </Box>
+                ) }
               </Box>
             ) }
 
@@ -268,8 +276,8 @@ const Article: NextPage<Props> = ({
             className={ st["footer-btns"] }
             mb={ { xs: 3, sm: suggestedPosts ? 5 : 0 } }
           >
-            { nav.nextPage && (
-              <Link href={ `${ nav.nextPage.slug }` }>
+            { post.previous && (
+              <Link href={ `${ post.previous.slug }` }>
                 <a className={ st["button-link"] }>
                   <Button
                     className={ st.button }
@@ -286,8 +294,8 @@ const Article: NextPage<Props> = ({
               </Link>
             ) }
 
-            { nav.prevPage && (
-              <Link href={ `${ nav.prevPage.slug }` }>
+            { post.next && (
+              <Link href={ `${ post.next.slug }` }>
                 <a className={ st["button-link"] }>
                   <Button
                     className={ st.button }
@@ -331,18 +339,28 @@ const Article: NextPage<Props> = ({
               </Box>
             ) }
 
-            <Box
-              className={ classnames(st.tags) }
-              mb={ { xs: suggestedPosts ? 5 : 0, md: 0 } }
-            >
-              { post.tags.nodes && post.tags.nodes.length > 0 && (
-                <TagsSection
-                  title="Article tags"
-                  type="show"
-                  tags={ post.tags.nodes.map((tag, it) => ({ id: it, title: tag.name, slug: tag.slug, selectStatus: false })) }
-                />
-              ) }
-            </Box>
+            { post.tags.nodes && post.tags.nodes.length > 0 && (
+              <Box
+                className={ classnames(st.tags) }
+                mb={ { xs: suggestedPosts ? 5 : 0, md: 0 } }
+              >
+                <Box className={ st["tags-desctop"] }>
+                  <TagsSection
+                    title="Article tags"
+                    type="show"
+                    tags={ post.tags.nodes.map((tag, it) => ({ id: it, title: tag.name, slug: tag.slug, selectStatus: false })) }
+                  />
+                </Box>
+
+                <Box className={ st["tags-mobile"] }>
+                  <TagsSection
+                    title="Article tags"
+                    type="show-slide"
+                    tags={ post.tags.nodes.map((tag, it) => ({ id: it, title: tag.name, slug: tag.slug, selectStatus: false })) }
+                  />
+                </Box>
+              </Box>
+            ) }
           </Box>
         </Box>
       </div>

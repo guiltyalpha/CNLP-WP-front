@@ -244,6 +244,12 @@ export const GET_POST_BY_SLUG = gql`
       likes
       postId
       dateGmt
+      previous {
+        slug
+      }
+      next {
+        slug
+      }
       hasVideo {
         hasVideo
       }
