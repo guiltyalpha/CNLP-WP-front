@@ -6,6 +6,10 @@
   background-size: cover;
 }
 
+.header-breadcrumbs {
+  grid-area: breadcrumbs;
+}
+
 .header {
   grid-area: header;
 }
@@ -25,6 +29,7 @@
   padding: 0 16px;
   display: grid;
   grid-template-areas:
+    "breadcrumbs"
     "sticky"
     "header"
     "footer";
@@ -45,6 +50,7 @@
   .container {
     padding: 0 24px;
     grid-template-areas:
+      "breadcrumbs"
       "header"
       "sticky"
       "footer";
@@ -55,6 +61,7 @@
   .container {
     display: grid;
     grid-template-areas:
+      "breadcrumbs breadcrumbs"
       "header header"
       "footer sticky";
     column-gap: 30px;

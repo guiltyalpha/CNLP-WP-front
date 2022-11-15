@@ -181,7 +181,7 @@ const Article: NextPage<Props> = ({
           >
             <Box
               className={ classnames( st["header-breadcrumbs"] ) }
-              mb={ 2.5 }
+              mb={ 3 }
             >
               <BreadCrumbs links={ links }/>
             </Box>

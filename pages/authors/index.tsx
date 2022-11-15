@@ -87,7 +87,7 @@ const Authors: NextPage<Props> = ({
           >
             <Box
               className={ st["header-breadcrumbs"] }
-              mb={ 2 }
+              mb={ 3 }
             >
               <BreadCrumbs links={ links }/>
             </Box>

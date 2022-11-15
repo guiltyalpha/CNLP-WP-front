@@ -147,16 +147,16 @@ const Author: NextPage<Props> = ({
           mb={ 5 }
         >
           <Box
+            className={ st["header-breadcrumbs"] }
+            mb={ 3 }
+          >
+            <BreadCrumbs links={ links }/>
+          </Box>
+
+          <Box
             className={ classnames( st.header ) }
             mb={ { xs: 1.5 } }
           >
-            <Box
-              className={ st["header-breadcrumbs"] }
-              mb={ 2 }
-            >
-              <BreadCrumbs links={ links }/>
-            </Box>
-
             <Box
               component="h1"
               className="c-font-32-38 c-md-font-48-56 c-fw-500 c-font-color"
