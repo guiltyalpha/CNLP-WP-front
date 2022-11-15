@@ -292,14 +292,25 @@ const Blog: NextPage<Props> = ({
                 <Box
                   className={ st.tags }
                   component="section"
-                  mb={ { xs: 3 } }
+                  mb={ { xs: 1.5 } }
                 >
-                  <TagsSection
-                    title="Tags"
-                    type="active"
-                    tags={ tags }
-                    setActiveTags={ fetchPostsByTags }
-                  />
+                  <Box className={ st["tags-desctop"] }>
+                    <TagsSection
+                      title="Tags"
+                      type="active"
+                      tags={ tags }
+                      setActiveTags={ fetchPostsByTags }
+                    />
+                  </Box>
+
+                  <Box className={ st["tags-mobile"] }>
+                    <TagsSection
+                      title="Tags"
+                      type="active-slide"
+                      tags={ tags }
+                      setActiveTags={ fetchPostsByTags }
+                    />
+                  </Box>
                 </Box>
               ) }
 

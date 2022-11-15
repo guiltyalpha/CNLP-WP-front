@@ -4,6 +4,28 @@
   flex-wrap: wrap;
 }
 
+.tags-wrapp.active-slide,
+.tags-wrapp.show-slide {
+  margin-right: -16px;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.active-slide,
+.show-slide {
+  max-width: calc(100vw - 16px);
+  height: 38px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.active-slide .tag,
+.show-slide .tag {
+  white-space: nowrap;
+}
+
 .tag {
   padding: 4px 10px;
   display: inline-flex;

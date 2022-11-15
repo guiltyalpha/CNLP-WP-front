@@ -104,7 +104,7 @@ export const Item = ({
 
           <Box
             className={ st.info }
-            mb={ { xs: 2, md: 0 } }
+            mb={ { xs: 2, sm: 0 } }
           >
             { data.title && (
               <Box
@@ -117,7 +117,7 @@ export const Item = ({
             { data.excerpt && (
               <Box
                 className={ classnames(st.text, "c-font-14-20 c-md-font-16-22 c-font-color") }
-                mb={ 2 }
+                mb={ { xs: 2, sm: 0 } }
                 dangerouslySetInnerHTML={ { __html: data.excerpt } }
               />
             ) }

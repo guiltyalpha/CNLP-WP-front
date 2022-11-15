@@ -89,11 +89,13 @@ export const Item = ({
                 <p className="c-font-12-16">{ DateTime.fromISO(`${ data.dateGmt }`).toUTC().toFormat("MMM dd, y") }</p>
               ) }
 
-              <Box
-                className={ classnames( st.decor, "c-font-24-24 c-font-color-11") }
-                component="span"
-                mx={ 1 }
-              ></Box>
+              { data.dateGmt && data.readTime?.readingTime && (
+                <Box
+                  className={ classnames( st.decor, "c-font-24-24 c-font-color-11") }
+                  component="span"
+                  mx={ 1 }
+                ></Box>
+              ) }
 
               { data.readTime?.readingTime && (
                 <Box

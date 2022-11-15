@@ -131,6 +131,10 @@
   align-items: flex-start;
 }
 
+.tags-desctop {
+  display: none;
+}
+
 @media (min-width: 360px) {
   .button {
     min-width: 147px;
@@ -198,6 +202,14 @@
 
   .right {
     align-self: flex-start;
+  }
+
+  .tags-desctop {
+    display: block;
+  }
+
+  .tags-mobile {
+    display: none;
   }
 }
 

@@ -35,21 +35,23 @@ export const getServerSideProps = async ({ params, res }: any) => {
       }
     });
 
+    let nextPage = null;
+    let prevPage = null;
+
+    // const index = posts.findIndex((post: IPostItem) => post.postId === postId);
+    // prevPage = posts[index - 1] || null;
+    // nextPage = posts[index + 1] || null;
+
     const { data: postsResponse } = await client.query({
       query: GET_POSTS,
     });
 
     const posts = postsResponse.posts.nodes;
-    let nextPage = null;
-    let prevPage = null;
+
     let suggestedPosts: IPostItem[] | null = null;
 
     if(posts && posts.length > 1) {
       const postId = data.postBy.postId;
-      const index = posts.findIndex((post: IPostItem) => post.postId === postId);
-
-      prevPage = posts[index - 1] || null;
-      nextPage = posts[index + 1] || null;
 
       suggestedPosts = posts.filter((post: IPostItem) => post.postId !== postId);
 
@@ -124,7 +126,7 @@ const Article: NextPage<Props> = ({
     },
     {
       id: 3,
-      title: post.customAuthors?.nodes && post.customAuthors?.nodes[0] ? post.customAuthors?.nodes[0].name : "",
+      title: post.customAuthors?.nodes && post.customAuthors?.nodes[0] ? post.customAuthors?.nodes[0].name : "No author",
       link: `/authors/${ post.customAuthors?.nodes && post.customAuthors?.nodes[0] ? post.customAuthors?.nodes[0].slug : "" }`,
     },
     {
@@ -242,14 +244,14 @@ const Article: NextPage<Props> = ({
           >
             <Box
               component="h1"
-              className="c-font-20-24 c-sm-font-32-38 c-md-font-48-56 c-fw-500 c-font-color"
+              className="c-font-32-38 c-md-font-48-56 c-fw-500 c-font-color"
               mb={ 2 }
             >{ post.title }</Box>
 
-            <Box
+            {/* <Box
               className={ classnames("c-font-color wp-container") }
               dangerouslySetInnerHTML={ { __html: post.content || "" } }
-            />
+            /> */}
           </Box>
 
           <Box
@@ -357,18 +359,28 @@ const Article: NextPage<Props> = ({
               </Box>
             ) }
 
-            <Box
-              className={ classnames(st.tags) }
-              mb={ { xs: suggestedPosts ? 5 : 0, md: 0 } }
-            >
-              { post.tags.nodes && post.tags.nodes.length > 0 && (
-                <TagsSection
-                  title="Article tags"
-                  type="show"
-                  tags={ post.tags.nodes.map((tag, it) => ({ id: it, title: tag.name, slug: tag.slug, selectStatus: false })) }
-                />
-              ) }
-            </Box>
+            { post.tags.nodes && post.tags.nodes.length > 0 && (
+              <Box
+                className={ classnames(st.tags) }
+                mb={ { xs: suggestedPosts ? 5 : 0, md: 0 } }
+              >
+                <Box className={ st["tags-desctop"] }>
+                  <TagsSection
+                    title="Article tags"
+                    type="show"
+                    tags={ post.tags.nodes.map((tag, it) => ({ id: it, title: tag.name, slug: tag.slug, selectStatus: false })) }
+                  />
+                </Box>
+
+                <Box className={ st["tags-mobile"] }>
+                  <TagsSection
+                    title="Article tags"
+                    type="show-slide"
+                    tags={ post.tags.nodes.map((tag, it) => ({ id: it, title: tag.name, slug: tag.slug, selectStatus: false })) }
+                  />
+                </Box>
+              </Box>
+            ) }
           </Box>
         </Box>
       </div>

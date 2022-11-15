@@ -32,12 +32,24 @@
   justify-content: center;
 }
 
+.tags-desctop {
+  display: none;
+}
+
 @media (min-width: 768px) {
   .wrapper {
     flex: 1;
     background-image: url("/images/background-other.png");
     background-size: auto;
     background-position: 65% -45%;
+  }
+
+  .tags-desctop {
+    display: block;
+  }
+
+  .tags-mobile {
+    display: none;
   }
 }
 
