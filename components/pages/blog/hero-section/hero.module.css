@@ -76,6 +76,10 @@
   opacity: 1;
 }
 
+.list :global(.splide__slide) {
+  display: flex;
+}
+
 @media (min-width: 768px) {
   .list :global(.splide__pagination) {
     margin-top: 18px;

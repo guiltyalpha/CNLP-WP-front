@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Box, CircularProgress } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
@@ -17,68 +17,49 @@ export const Like = ({
   id,
   likes
 }: Props) => {
+  const localLikes = useRef(likes);
+  const localId = useRef(id);
+
   const [isLiked, setIsLiked] = useState<boolean>(false);
-  const [isLoaded, setIsLoaded] = useState<boolean>(false);
-  const [localLikes, setLocalLikes] = useState<string>(likes);
+  const [isLoaded, setIsLoaded] = useState<boolean>(true);
 
   const postBlogArticleLike = useContextSelector(ApiContext, state => state.postBlogArticleLike);
 
-  const handleClick = () => {
-    const likedIds = localStorage.getItem("likedIds");
-
-    if(!likedIds) {
-      handleLike("like", likedIds);
-
-      return;
-    }
-
-    const isLiked = likedIds.includes(`,${id},`);
-
-    if(isLiked) {
-      handleLike("dislike", likedIds);
-
-      return;
-    }
-
-    handleLike("like", likedIds);
-  };
-
-  const handleLike = async (type: "like" | "dislike", likedIds: string | null) => {
+  const handleClick = async () => {
     if(!postBlogArticleLike) {
       return;
     }
 
+    let likedIds;
+
+    if(!localStorage.getItem("likedIds")) {
+      await localStorage.setItem("likedIds", "");
+    }
+
+
+    likedIds = localStorage.getItem("likedIds") || "";
+
+    const isLiked = likedIds.includes(`${localId.current},`);
+    const actionType = isLiked ? "dislike" : "like";
+
     setIsLoaded(false);
 
     try {
-      await postBlogArticleLike(id, type);
+      await postBlogArticleLike(id, actionType);
 
-      if(!likedIds) {
-        localStorage.setItem("likedIds", `,${id},`);
+      const newVal = actionType === "like" ? +localLikes.current + 1 : +localLikes.current - 1;
 
-        const event = new StorageEvent("storage", {
-          key: "updateLike",
-          newValue: `${id},${+localLikes + 1},${true}`,
-        });
-
-        window.dispatchEvent( event );
-
-        return;
-      }
-
-      const newVal = type === "like" ? +localLikes + 1 : +localLikes - 1;
-
-      if(type === "like") {
-        const updatesString = `${likedIds},${id},`;
-        localStorage.setItem("likedIds", updatesString);
+      if(actionType === "like") {
+        const updatesString = `${likedIds}${localId.current},`;
+        await localStorage.setItem("likedIds", updatesString);
       } else {
-        const updatesString = likedIds.replace(`,${id},`, "");
-        localStorage.setItem("likedIds", updatesString);
+        const updatesString = likedIds.replace(`${localId.current},`, "");
+        await localStorage.setItem("likedIds", updatesString);
       }
 
       const event = new StorageEvent("storage", {
         key: "updateLike",
-        newValue: `${id},${newVal},${type === "like"}`,
+        newValue: `${localId.current},${newVal},${actionType === "like"}`,
       });
 
       window.dispatchEvent( event );
@@ -101,8 +82,8 @@ export const Like = ({
 
     const info = newValue.split(",");
 
-    if(+info[0] === id) {
-      setLocalLikes(info[1]);
+    if(+info[0] === localId.current) {
+      localLikes.current = info[1];
       setIsLiked(info[2] === "true");
     }
   };
@@ -111,23 +92,12 @@ export const Like = ({
     const likedIds = localStorage.getItem("likedIds");
 
     if(!likedIds) {
-      setIsLiked(false);
-      setIsLoaded(true);
-
       return;
     }
 
-    const isLiked = likedIds.includes(`,${id},`);
+    const isLiked = likedIds.includes(`${localId.current},`);
 
-    if(isLiked) {
-      setIsLiked(true);
-      setIsLoaded(true);
-
-      return;
-    }
-
-    setIsLiked(false);
-    setIsLoaded(true);
+    setIsLiked(isLiked);
   }, []);
 
   useEffect(() => {
@@ -146,26 +116,28 @@ export const Like = ({
         e.stopPropagation();
       } }
     >
-      { !isLoaded && (
-        <CircularProgress color="inherit" size={ 16 } />
-      ) }
+      <div className={ st["icon-wrapper"] }>
+        { !isLoaded && (
+          <CircularProgress color="inherit" size={ 24 } />
+        ) }
 
-      { isLoaded && (
-        <Icon
-          className={ classnames({ [st.active]: isLiked }, st.icon) }
-          name="like"
-          height="24"
-          width="24"
-          onClick={ handleClick }
-        />
-      ) }
+        { isLoaded && (
+          <Icon
+            className={ classnames({ [st.active]: isLiked }, st.icon) }
+            name="like"
+            height="24"
+            width="24"
+            onClick={ handleClick }
+          />
+        ) }
+      </div>
 
       <Box
         component="p"
         ml={ .5 }
         className="c-font-14-20"
       >
-        { localLikes }
+        { localLikes.current }
       </Box>
     </div>
   );

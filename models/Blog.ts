@@ -4,6 +4,12 @@ export interface IPostItem {
   customAuthors: {
     nodes: IAuthorItem[] | null | undefined
   }
+  previous: {
+    slug: string
+  } | null
+  next: {
+    slug: string
+  } | null
   dateGmt: string
   readTime: {
     readingTime: number | null
