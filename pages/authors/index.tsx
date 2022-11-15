@@ -94,7 +94,7 @@ const Authors: NextPage<Props> = ({
 
             <Box
               component="h1"
-              className="c-font-20-24 c-sm-font-32-38 c-md-font-48-56 c-fw-500 c-font-color"
+              className="c-font-32-38 c-md-font-48-56 c-fw-500 c-font-color"
               mb={ 3 }
             >Authors</Box>
 
