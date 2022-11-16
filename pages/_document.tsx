@@ -1,29 +1,12 @@
-import crypto from "crypto";
 import Document, { Html, Head, Main, NextScript } from "next/document";
 import createEmotionServer from "@emotion/server/create-instance";
 import { createEmotionCache, theme } from "@utils";
 
-const cspHashOf = (text: any) => {
-  const hash = crypto.createHash("sha256");
-  hash.update(text);
-
-  return `'sha256-${hash.digest("base64")}'`;
-};
-
 export default class MyDocument extends Document {
   render() {
-    let csp = `
-      connect-src 'self' https://jsonip.com/ ${ process.env.NEXT_PUBLIC_BLOG_HOST };
-      img-src 'self' data: http://0.gravatar.com/ https://secure.gravatar.com/ ${ process.env.NEXT_PUBLIC_BLOG_HOST };
-      manifest-src 'self';
-      script-src 'unsafe-eval' 'self' ${cspHashOf(NextScript.getInlineScriptSource(this.props))};
-      font-src 'self' data: fonts.gstatic.com;
-    `;
-
     return (
       <Html lang="en">
         <Head>
-          <meta httpEquiv="Content-Security-Policy" content={ csp } />
           <meta name="theme-color" content={ theme.palette.primary.main } />
 
           <link rel="preconnect" href="https://fonts.googleapis.com"/>

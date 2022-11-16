@@ -11,7 +11,7 @@ export { Loader } from "./loader";
 // export { Image } from "./image";
 export { Modal } from "./modal";
 export { Icons } from "./icons";
-// export { Input } from "./input";
+export { Input } from "./input";
 // export { Tabs } from "./tabs";
 export { Menu } from "./menu";
 // export { Link } from "./link";

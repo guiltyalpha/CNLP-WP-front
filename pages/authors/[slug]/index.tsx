@@ -183,7 +183,7 @@ const Author: NextPage<Props> = ({
 
               <PostsSection data={ posts }/>
 
-              { totalPages && currentPage < totalPages && (
+              { totalPages !== null && currentPage < totalPages && (
                 <Box
                   component="footer"
                   className={ st.footer }

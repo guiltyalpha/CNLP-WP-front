@@ -1,15 +1,64 @@
+import { useState, useRef } from "react";
 import classnames from "classnames";
 import { Box } from "@mui/material";
+import ReCAPTCHA from "react-google-recaptcha";
 import { useContextSelector } from "use-context-selector";
+import { FormikProps, useFormik } from "formik";
+import * as yup from "yup";
 
-import { Icon, Modal } from "@components";
-import { AppContext } from "@context";
+import { Icon, Modal, Input, Button } from "@components";
+import { AppContext, ApiContext } from "@context";
 
 import st from "./subscription-popup.module.css";
 
+interface FormFields {
+  email: string
+}
+
 export const SubscriptionPopup = () => {
+  const [submitting, setSubmitting] = useState<boolean>(false);
+
   const isSubscriptionPopupOpen = useContextSelector(AppContext, state => state.isSubscriptionPopupOpen);
   const setIsSubscriptionPopupOpen = useContextSelector(AppContext, state => state.setIsSubscriptionPopupOpen);
+  const postSubscription = useContextSelector(ApiContext, state => state.postSubscription);
+
+  const recaptchaRef = useRef<ReCAPTCHA>();
+
+  const initialValues: FormFields = {
+    email: "",
+  };
+
+  const validationSchema = yup.object({
+    // eslint-disable-next-line no-useless-escape
+    email: yup.string().required("Required").matches(/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/, "The email address you've entered is invalid"),
+  });
+
+  const sendForm = async (values: FormFields) => {
+    if(!postSubscription) {
+      return;
+    }
+
+    setSubmitting(true);
+
+    try {
+      const token = await (recaptchaRef as any).current.executeAsync();
+      (recaptchaRef as any).current.reset();
+
+      await postSubscription({ email: values.email, reCaptchaToken: token });
+    } catch (error) {
+      console.log(error);
+      // handle error
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const formik: FormikProps<FormFields> = useFormik({
+    initialValues,
+    validateOnBlur: true,
+    validationSchema: validationSchema,
+    onSubmit: sendForm,
+  });
 
   return (
     <Modal
@@ -40,6 +89,16 @@ export const SubscriptionPopup = () => {
         </header>
 
         <Box className={ st.content }>
+          { process.env.NEXT_PUBLIC_APP_RECAPTCHA_INVISIBLE_PUBLIC && (
+            // @ts-ignore
+            <ReCAPTCHA
+              // @ts-ignore
+              ref={ recaptchaRef }
+              size="invisible"
+              sitekey={ process.env.NEXT_PUBLIC_APP_RECAPTCHA_INVISIBLE_PUBLIC }
+            />
+          ) }
+
           <Box
             className="c-font-32-38 c-fw-500 c-font-color"
             component="p"
@@ -53,7 +112,36 @@ export const SubscriptionPopup = () => {
             mb={ 5 }
           >Blog news & updates in your inbox.</Box>
 
-          <p>Form</p>
+          <form
+            autoComplete="off"
+            onSubmit={ (e) => {
+              e.preventDefault();
+              formik.handleSubmit();
+            } }
+          >
+            <Input
+              className="c-full-width"
+              placeholder="Email address"
+              name="email"
+              value={ formik.values.email }
+              error={ (formik.touched.email && Boolean(formik.errors.email)) }
+              errortext={ formik.errors.email }
+              onChange={ (e: any) => {
+                formik.setTouched({ ...formik.touched, email: true });
+                formik.handleChange(e);
+              } }
+            />
+
+            <Button
+              className={ st.button }
+              loading={ submitting }
+              style="primary"
+              type="submit"
+              disabled={ !formik.isValid }
+            >
+              Subscribe
+            </Button>
+          </form>
         </Box>
       </section>
     </Modal>
