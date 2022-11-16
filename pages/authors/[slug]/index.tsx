@@ -87,7 +87,7 @@ const Author: NextPage<Props> = ({
     const { data: postsResponse } = await client.query({
       query: GET_POSTS_BY_AUTHOR,
       variables: {
-        authorName: author.slug,
+        terms: author.slug,
         offset: (page - 1) * POSTS_PER_PAGE,
         size: POSTS_PER_PAGE,
       }
@@ -186,7 +186,7 @@ const Author: NextPage<Props> = ({
               { totalPages !== null && currentPage < totalPages && (
                 <Box
                   component="footer"
-                  className={ st.footer }
+                  className={ st["footer-more"] }
                   mt={ 3 }
                   mb={ 1 }
                 >
