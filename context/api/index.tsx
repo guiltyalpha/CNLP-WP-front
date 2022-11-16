@@ -86,11 +86,13 @@ export interface IApiContext {
   updateBearer: (token: string) => void
 
   postBlogArticleLike: (id: number, type: "like" | "dislike") => Promise<AxiosResponse<any>>
+
+  postSubscription: (body: { email: string, reCaptchaToken: string }) => Promise<AxiosResponse<any>>
 }
 
 export const ApiProvider = ({ children }: any) => {
-  const [apiHost] = useState<ApiService | null>(process.env.NEXT_PUBLIC_API_HOST
-    ? new ApiService(process.env.NEXT_PUBLIC_API_HOST)
+  const [apiHost] = useState<ApiService | null>(process.env.NEXT_PUBLIC_APP_API_HOST
+    ? new ApiService(process.env.NEXT_PUBLIC_APP_API_HOST)
     : null
   );
 
@@ -424,11 +426,19 @@ export const ApiProvider = ({ children }: any) => {
     }
   };
 
-
   // Blog
   const postBlogArticleLike = (id: number, type: "like" | "dislike"): Promise<AxiosResponse<any>> => {
     if(apiBlog) {
       return apiBlog.post(`/wp-json/likes/update_post_likes?postID=${ id }&type=${ type }`);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  // Subscription
+  const postSubscription = (body: { email: string, reCaptchaToken: string }): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.post("/email", body);
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -488,6 +498,8 @@ export const ApiProvider = ({ children }: any) => {
     updateBearer,
 
     postBlogArticleLike,
+
+    postSubscription,
   };
 
   return (

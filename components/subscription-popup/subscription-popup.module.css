@@ -1,8 +1,8 @@
 .wrapper {
   position: relative;
-  width: 100%;
+  width: calc(100vw - 32px);
   max-width: 640px;
-  padding: 18px;
+  padding: 20px;
   background-color: #131616;
   background-image: url("/images/subscription-decor.png");
   background-repeat: no-repeat;
