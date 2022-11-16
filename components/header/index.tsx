@@ -19,7 +19,7 @@ export const Header = () => {
 
   return (
     <header className={ st.header }>
-      <Link href="/">
+      <Link href={ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN || "" }>
         <a className={ st.logo }>
           <Icon
             name="logo"

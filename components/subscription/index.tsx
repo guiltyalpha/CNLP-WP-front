@@ -3,8 +3,8 @@ import classnames from "classnames";
 import ReCAPTCHA from "react-google-recaptcha";
 import { useContextSelector } from "use-context-selector";
 
-import { AnalyticsContext } from "@context";
-import { ApiService, pageName } from "@services";
+import { AnalyticsContext, ApiContext } from "@context";
+import { pageName } from "@services";
 import { Icon } from "@components";
 
 import st from "./subscription.module.css";
@@ -17,6 +17,7 @@ export const Subscription = () => {
 
   const analyticsData = useContextSelector(AnalyticsContext, state => state.analyticsData);
   const sendAnalyticsData = useContextSelector(AnalyticsContext, state => state.sendAnalyticsData);
+  const postSubscription = useContextSelector(ApiContext, state => state.postSubscription);
 
   const recaptchaRef = useRef<ReCAPTCHA>();
 
@@ -32,22 +33,22 @@ export const Subscription = () => {
   };
 
   const submit = async () => {
+    if(!postSubscription) {
+      return;
+    }
+
     try {
       setIsLoaded(false);
       const token = await (recaptchaRef as any).current.executeAsync();
       (recaptchaRef as any).current.reset();
 
-      if(process.env.REACT_APP_API_HOST) {
-        const api = new ApiService(process.env.REACT_APP_API_HOST);
+      await postSubscription({ email: email, reCaptchaToken: token });
 
-        await api.post("/email", { email: email, reCaptchaToken: token });
-
-        if(sendAnalyticsData) {
-          sendAnalyticsData({ ...analyticsData, type: "Email Subscription", currentPageName: pageName(location.pathname), email: email });
-        }
-
-        setIsSuccess(true);
+      if(sendAnalyticsData) {
+        sendAnalyticsData({ ...analyticsData, type: "Email Subscription", currentPageName: pageName(location.pathname), email: email });
       }
+
+      setIsSuccess(true);
     } catch (error) {
       setIsError(true);
     } finally {
@@ -64,12 +65,12 @@ export const Subscription = () => {
   return (
     <div className={ st.wrapper }>
       <div className={ st["input-wrapper"] }>
-        { process.env.REACT_APP_RECAPTCHA_INVISIBLE_PUBLIC && (
+        { process.env.NEXT_PUBLIC_APP_RECAPTCHA_INVISIBLE_PUBLIC && (
           <ReCAPTCHA
             // @ts-ignore
             ref={ recaptchaRef }
             size="invisible"
-            sitekey={ process.env.REACT_APP_RECAPTCHA_INVISIBLE_PUBLIC }
+            sitekey={ process.env.NEXT_PUBLIC_APP_RECAPTCHA_INVISIBLE_PUBLIC }
           />
         )}
 
