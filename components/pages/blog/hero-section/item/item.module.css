@@ -33,6 +33,16 @@
   z-index: 1;
 }
 
+.image::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(180deg, rgb(16 19 19 / 40%) 2.5%, rgb(16 19 19 / 0%) 22.76%);
+}
+
 .content {
   flex: 1;
   padding: 16px;

@@ -192,6 +192,8 @@ const Author: NextPage<Props> = ({
                 >
                   <Button
                     style="secondary"
+                    loading={ !loaded }
+                    disabled={ !loaded }
                     onClick={ fetchNextPosts }
                   >
                     <>
