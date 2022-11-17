@@ -108,7 +108,7 @@ export const MENU: IMenuItem[] = [
     sublist: [
       {
         id: 2,
-        path: "/blog",
+        path: "/",
         title: "Blog",
         type: "self",
         status: "active",

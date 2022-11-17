@@ -49,7 +49,7 @@ const Authors: NextPage<Props> = ({
     {
       id: 1,
       title: "Blog",
-      link: "/blog",
+      link: "/",
     },
     {
       id: 2,
