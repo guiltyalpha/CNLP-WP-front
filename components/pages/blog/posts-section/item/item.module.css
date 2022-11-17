@@ -31,7 +31,7 @@
   right: 0;
   bottom: 0;
   left: 0;
-  background: linear-gradient(180deg, rgb(16 19 19 / 40%) 4.48%, rgb(16 19 19 / 0%) 26.56%, rgb(16 19 19 / 0%) 64.58%, rgb(16 19 19 / 79%) 99.44%);
+  background: linear-gradient(0deg, rgb(23 28 28 / 90%), rgb(23 28 28 / 90%));
 }
 
 .image img {
@@ -183,6 +183,10 @@
     aspect-ratio: 1.6 / 1;
     background-color: var(--loyalty-cards-background-color);
     border-radius: 16px;
+  }
+
+  .image::after {
+    background: linear-gradient(180deg, rgb(16 19 19 / 40%) 4.48%, rgb(16 19 19 / 0%) 26.56%, rgb(16 19 19 / 0%) 64.58%, rgb(16 19 19 / 79%) 99.44%);
   }
 
   .content {
