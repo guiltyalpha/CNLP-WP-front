@@ -103,7 +103,7 @@ const Author: NextPage<Props> = ({
     {
       id: 1,
       title: "Blog",
-      link: "/blog",
+      link: "/",
     },
     {
       id: 2,
@@ -192,6 +192,8 @@ const Author: NextPage<Props> = ({
                 >
                   <Button
                     style="secondary"
+                    loading={ !loaded }
+                    disabled={ !loaded }
                     onClick={ fetchNextPosts }
                   >
                     <>

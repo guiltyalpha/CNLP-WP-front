@@ -35,7 +35,7 @@ export const PRODUCTS_LINKS: IMenuLink[] = [
 export const KNOWLEDGE_BASE_LINKS: IMenuLink[] = [
   {
     id: 3,
-    path: "/blog",
+    path: "/",
     title: "Blog",
     disabled: false,
     type: "self",
