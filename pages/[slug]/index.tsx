@@ -97,7 +97,7 @@ const Article: NextPage<Props> = ({
     {
       id: 1,
       title: "Blog",
-      link: "/blog",
+      link: "/",
     },
     {
       id: 2,
@@ -112,7 +112,7 @@ const Article: NextPage<Props> = ({
     {
       id: 4,
       title: post.title,
-      link: `/blog/${ post.slug }`,
+      link: `/${ post.slug }`,
     },
   ];
 
@@ -196,7 +196,7 @@ const Article: NextPage<Props> = ({
               className={ classnames( st["header-share"] ) }
               ml={ { xs: 1, sm: 0 } }
             >
-              <Share url={ `${ process.env.NEXT_PUBLIC_BLOG_DOMEN }/blog/${ post.slug }` } />
+              <Share url={ `${ process.env.NEXT_PUBLIC_BLOG_DOMEN }/${ post.slug }` } />
             </Box>
 
             <Box className={ st["header-inf"]}>
@@ -268,7 +268,7 @@ const Article: NextPage<Props> = ({
               className={ classnames( st["footer-share"] ) }
               ml={ { xs: "auto", sm: 0 } }
             >
-              <Share url={ `${ process.env.NEXT_PUBLIC_BLOG_DOMEN }/blog/${ post.slug }` } />
+              <Share url={ `${ process.env.NEXT_PUBLIC_BLOG_DOMEN }/${ post.slug }` } />
             </Box>
           </Box>
 

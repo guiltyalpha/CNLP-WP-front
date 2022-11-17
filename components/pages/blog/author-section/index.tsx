@@ -81,7 +81,7 @@ export const AuthorSection = ({
         >
           { subPosts.slice(0, 3).map((post: IPostItem) => (
             <Link
-              href={`/blog/${ post.slug }`}
+              href={`/${ post.slug }`}
               key={ post.postId }
             >
               <a className={ classnames(st.item, "c-font-14-20 c-font-color-10") }>
