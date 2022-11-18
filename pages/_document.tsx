@@ -1,13 +1,24 @@
+import { randomBytes } from "crypto";
 import Document, { Html, Head, Main, NextScript } from "next/document";
 import createEmotionServer from "@emotion/server/create-instance";
 import { createEmotionCache, theme } from "@utils";
 
 export default class MyDocument extends Document {
   render() {
+    let csp = `
+      connect-src 'self' https://jsonip.com/ ${ process.env.NEXT_PUBLIC_BLOG_HOST } ${ process.env.NEXT_PUBLIC_APP_API_HOST };
+      style-src 'self' https://fonts.googleapis.com 'unsafe-inline';
+      img-src 'self' data: 0.gravatar.com/ secure.gravatar.com/ encrypted-tbn0.gstatic.com/ ${ process.env.NEXT_PUBLIC_BLOG_HOST };
+      script-src 'self' ${ process.env.NODE_ENV == "production" ? "" : "'unsafe-eval'" } https://www.google.com/recaptcha/ 'nonce-${ (this.props as any).nonce }' 'strict-dynamic';
+      font-src 'self' fonts.gstatic.com;
+      frame-src https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://www.youtube.com/;
+    `;
+
     return (
       <Html lang="en">
-        <Head>
+        <Head nonce={ (this.props as any).nonce }>
           <meta name="theme-color" content={ theme.palette.primary.main } />
+          <meta httpEquiv="Content-Security-Policy" content={ csp } />
 
           <link rel="preconnect" href="https://fonts.googleapis.com"/>
           <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="true"/>
@@ -19,7 +30,7 @@ export default class MyDocument extends Document {
 
         <body style={ { backgroundColor: "#101313" } } data-theme="dark">
           <Main />
-          <NextScript />
+          <NextScript nonce={ (this.props as any).nonce } />
         </body>
       </Html>
     );
@@ -55,8 +66,11 @@ MyDocument.getInitialProps = async (ctx) => {
     />
   ));
 
+  const nonce = randomBytes(128).toString("base64");
+
   return {
     ...initialProps,
     emotionStyleTags,
+    nonce,
   };
 };

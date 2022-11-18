@@ -1,5 +1,5 @@
 /** @type {import('next').NextConfig} */
-const { createSecureHeaders } = require("next-secure-headers");
+// const { createSecureHeaders } = require("next-secure-headers");
 
 const nextConfig = {
   reactStrictMode: false,
@@ -14,21 +14,20 @@ const nextConfig = {
     return [
       {
         source: "/(.*)",
-        headers: createSecureHeaders({
-          contentSecurityPolicy: {
-            directives: {
-              defaultSrc: "'self'",
-              connectSrc: ["'self'", "https://jsonip.com", process.env.NEXT_PUBLIC_BLOG_HOST, process.env.NEXT_PUBLIC_APP_API_HOST],
-              styleSrc: ["'self'", "https://fonts.googleapis.com", "'unsafe-inline'"],
-              scriptSrc: ["'self'", process.env.NODE_ENV == "production" ? "" : "'unsafe-eval'", "https://www.google.com/recaptcha/", "https://www.gstatic.com/recaptcha/"],
-              imgSrc: ["'self'", "data:", "0.gravatar.com", "encrypted-tbn0.gstatic.com", process.env.NEXT_PUBLIC_BLOG_HOST],
-              fontSrc: ["'self'", "https://fonts.gstatic.com"],
-              frameSrc: ["https://www.google.com/recaptcha/", "https://www.gstatic.com/recaptcha/"],
-            },
+        headers: [
+          {
+            key: "X-Content-Type-Options",
+            value: "noshift",
           },
-          forceHTTPSRedirect: [true, { maxAge: 60 * 60 * 24 * 4, includeSubDomains: true }],
-          referrerPolicy: "same-origin",
-        })
+          {
+            key: "X-Frame-Options",
+            value: "DENY",
+          },
+          {
+            key: "X-XSS-Protection",
+            value: "1; mode=block",
+          },
+        ],
       }
     ];
   }

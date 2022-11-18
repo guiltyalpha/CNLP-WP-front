@@ -277,6 +277,8 @@ const Blog: NextPage<Props> = ({
                     >
                       <Button
                         style="secondary"
+                        loading={ !loaded }
+                        disabled={ !loaded }
                         onClick={ fetchNextPosts }
                       >
                         <>
