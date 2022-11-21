@@ -4,10 +4,12 @@ env:
   variables:
     REPO_URI: "730249492631.dkr.ecr.us-east-1.amazonaws.com"
     AWS_DEFAULT_REGION: "us-east-1"
-
+  exported-variables:
+     - build_number
 phases:
   pre_build:
     commands:
+      - build_number=${CODEBUILD_BUILD_NUMBER}
       - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin 730249492631.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com 
       - IMAGE_TAG=$CODEBUILD_BUILD_NUMBER
   build:
