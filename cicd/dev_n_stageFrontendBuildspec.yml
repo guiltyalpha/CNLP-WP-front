@@ -4,12 +4,16 @@ env:
   variables:
     REPO_URI: "047633881922.dkr.ecr.eu-central-1.amazonaws.com"
     AWS_DEFAULT_REGION: "eu-central-1"
-
+  exported-variables:
+     - build_number
 phases:
   pre_build:
     commands:
+      - build_number=${CODEBUILD_BUILD_NUMBER}
       - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin 047633881922.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com 
       - IMAGE_TAG=$CODEBUILD_BUILD_NUMBER
+      - curl https://masterofcode-public-scritps.s3.eu-central-1.amazonaws.com/codepipeline_notifications_workplace.sh -o codepipeline_notifications_workplace.sh
+      - bash codepipeline_notifications_workplace.sh -d
   build:
     commands:
       - aws s3 cp $S3_SOURCE/wp-frontend.env ./
@@ -20,5 +24,8 @@ phases:
       - docker push $REPO_URI/$REPO_NAME:latest
       - docker push $REPO_URI/$REPO_NAME:$IMAGE_TAG
       - printf '[{"name":"front","imageUri":"%s"}]' $REPO_URI/$REPO_NAME:$IMAGE_TAG > imagedefinitions.json
+  post_build:
+    commands:
+      - bash codepipeline_notifications_workplace.sh
 artifacts:
   files: imagedefinitions.json

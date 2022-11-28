@@ -29,7 +29,7 @@
   right: 0;
   bottom: 0;
   left: 0;
-  background: linear-gradient(180deg, rgb(0 0 0 / 40%) 8.91%, rgb(0 0 0 / 0%) 33.33%, rgb(0 0 0 / 0%) 69.79%, rgb(0 0 0 / 40%) 89.58%);
+  background: linear-gradient(180deg, rgb(0 0 0 / 0%) 66.67%, rgb(0 0 0 / 68%) 87.5%, rgb(0 0 0 / 82%) 100%);
 }
 
 .image img {
@@ -52,23 +52,9 @@
   justify-content: space-between;
 }
 
-.like {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  z-index: 2;
-}
-
-.video {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  color: #fff;
-  z-index: 2;
-}
-
 .author {
   position: absolute;
+  right: 16px;
   bottom: 16px;
   left: 16px;
   display: flex;
@@ -81,7 +67,6 @@
   height: 24px;
   min-width: 24px;
   display: flex;
-  justify-content: center;
   align-items: center;
   color: #272c2c;
   border-radius: 50%;
