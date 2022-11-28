@@ -118,15 +118,15 @@ export const Like = ({
     >
       <div className={ st["icon-wrapper"] }>
         { !isLoaded && (
-          <CircularProgress color="inherit" size={ 24 } />
+          <CircularProgress color="inherit" size={ 16 } />
         ) }
 
         { isLoaded && (
           <Icon
             className={ classnames({ [st.active]: isLiked }, st.icon) }
             name="like"
-            height="24"
-            width="24"
+            height="16"
+            width="16"
             onClick={ handleClick }
           />
         ) }
