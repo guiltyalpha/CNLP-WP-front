@@ -6,21 +6,6 @@
   text-decoration: none;
 }
 
-.like {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  z-index: 2;
-}
-
-.video {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  color: #fff;
-  z-index: 2;
-}
-
 .image {
   position: relative;
   height: 215px;
@@ -54,7 +39,7 @@
 
 .header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
 }
 
 .author {
@@ -76,6 +61,11 @@
   border-radius: 50%;
   background-color: #272c2c;
   overflow: hidden;
+}
+
+.decor {
+  height: 16px;
+  border-left: 1px solid rgb(255 255 255 / 30%);
 }
 
 @supports ((display: -webkit-box) or (-webkit-box-orient: vertical) or (-webkit-line-clamp: 2)) {
@@ -121,7 +111,7 @@
       "info author"
       "info footer";
     column-gap: 24px;
-    grid-template-columns: 1fr 240px;
+    grid-template-columns: 1fr 280px;
     /* stylelint-disable-next-line declaration-block-no-redundant-longhand-properties */
     grid-template-rows: auto auto 1fr;
     border-radius: 6px;

@@ -21,24 +21,6 @@ export const Item = ({
     <Link href={ `/${ data.slug }` }>
       <a className={ st.wrapper }>
         <div className={ st.image }>
-          { data.likes && (
-            <div className={ classnames(st.like, st.icon, st["like-desctop"]) }>
-              <Like
-                id={ data.postId }
-                likes={ data.likes }
-              />
-            </div>
-          ) }
-
-          { data.hasVideo?.hasVideo && (
-            <div className={ classnames(st.video, st.icon, st["video-desctop"]) }>
-              <Icon
-                name="video"
-                size="24"
-              />
-            </div>
-          ) }
-
           { data.featuredImage?.node?.sourceUrl ? (
             <Image
               src={ data.featuredImage.node.sourceUrl }
@@ -81,6 +63,18 @@ export const Item = ({
             { data.customAuthors.nodes && data.customAuthors.nodes[0]?.name && (
               <p className={ classnames(st["author-text"], "c-font-14-17 c-fw-500 c-font-color") }>{ data.customAuthors.nodes[0]?.name }</p>
             ) }
+
+            { data.likes && (
+              <Box
+                className={ classnames(st.like, st.icon, st["like-desctop"]) }
+                ml="auto"
+              >
+                <Like
+                  id={ data.postId }
+                  likes={ data.likes }
+                />
+              </Box>
+            ) }
           </div>
         </div>
 
@@ -111,15 +105,6 @@ export const Item = ({
             </div>
 
             <div className={ st.soc }>
-              { data.hasVideo?.hasVideo && (
-                <div className={ classnames(st.video, st["video-mobile"]) }>
-                  <Icon
-                    name="video"
-                    size="24"
-                  />
-                </div>
-              ) }
-
               { data.likes && (
                 <div className={ classnames(st.like, st["like-mobile"]) }>
                   <Like

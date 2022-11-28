@@ -20,24 +20,6 @@ export const Item = ({
   return (
     <Link href={ `/${ data.slug }` }>
       <a className={ st.wrapper }>
-        { data.likes && (
-          <div className={ st.like }>
-            <Like
-              id={ data.postId }
-              likes={ data.likes }
-            />
-          </div>
-        ) }
-
-        { data.hasVideo.hasVideo && (
-          <div className={ st.video }>
-            <Icon
-              name="video"
-              size="24"
-            />
-          </div>
-        ) }
-
         <div className={ st.image }>
           { data.featuredImage?.node?.sourceUrl ? (
             <Image
@@ -63,14 +45,31 @@ export const Item = ({
             mb={ { xs: .5, md: 0 } }
           >
             { data.dateGmt && (
-              <p className="c-font-12-16 c-sm-font-14-20">{ DateTime.fromISO(`${ data.dateGmt }`).toUTC().toFormat("MMM dd, y") }</p>
+              <p className="c-font-12-16">{ DateTime.fromISO(`${ data.dateGmt }`).toUTC().toFormat("MMM dd, y") }</p>
+            ) }
+
+            { data.dateGmt && data.readTime?.readingTime && (
+              <Box
+                className={ classnames( st.decor, "c-font-24-24 c-font-color-11") }
+                component="span"
+                mx={ 1 }
+              ></Box>
             ) }
 
             { data.readTime.readingTime && (
+              <Box className="c-font-12-16">Read { data.readTime.readingTime } min.</Box>
+            ) }
+
+            { data.likes && (
               <Box
-                className="c-font-12-16"
+                className={ st.like }
                 ml="auto"
-              >Read { data.readTime.readingTime } min.</Box>
+              >
+                <Like
+                  id={ data.postId }
+                  likes={ data.likes }
+                />
+              </Box>
             ) }
           </Box>
 
