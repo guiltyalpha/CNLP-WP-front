@@ -16,7 +16,7 @@ const NotFound: NextPage = () => {
         title="Page not found..."
         subTitle="Sorry, the page you are looking for doesn't exist"
         subTitle2="or has been moved."
-        href="/"
+        href="https://blog.alphaguilty.io/"
         actionName="Back to Homepage"
       />
     </>
