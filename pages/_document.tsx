@@ -26,6 +26,8 @@ export default class MyDocument extends Document {
 
           <meta name="emotion-insertion-point" content="" />
           { (this.props as any).emotionStyleTags }
+
+          <meta name="google-site-verification" content="g3KBtPRw-0l4tuCQQGF0VNRB7T09iR-SxYKl8VdDMFU" />
         </Head>
 
         <body style={ { backgroundColor: "#101313" } } data-theme="dark">
