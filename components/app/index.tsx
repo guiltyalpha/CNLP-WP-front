@@ -43,8 +43,6 @@ export const App = ({
   const prevPath = useRef("");
   const prevSubPath = useRef("");
 
-  // const { address, connector } = useAccount();
-
   // const analyticsData = useContextSelector(AnalyticsContext, state => state.analyticsData);
   // const sendAnalyticsData = useContextSelector(AnalyticsContext, state => state.sendAnalyticsData);
   // const setUserIdentify = useContextSelector(AnalyticsContext, state => state.setUserIdentify);
