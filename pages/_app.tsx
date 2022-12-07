@@ -57,8 +57,6 @@ const MyApp = ({
     //   }
     // }
 
-    console.log(process.env.NEXT_PUBLIC_ENVIRONMENT);
-
     if (process.env.NEXT_PUBLIC_ENVIRONMENT === "production") {
       // if(process && process.env && process.env.NEXT_PUBLIC_GTAG) {
       //   install(process.env.NEXT_PUBLIC_GTAG);
