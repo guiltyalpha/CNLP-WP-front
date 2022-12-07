@@ -101,8 +101,8 @@ export const ApiProvider = ({ children }: any) => {
     : null
   );
 
-  const [apiAnalytics] = useState<ApiService | null>(process.env.NEXT_PUBLIC_ANALYTICS_HOST
-    ? new ApiService(process.env.NEXT_PUBLIC_ANALYTICS_HOST)
+  const [apiAnalytics] = useState<ApiService | null>(process.env.NEXT_PUBLIC_APP_ANALYTICS_HOST
+    ? new ApiService(process.env.NEXT_PUBLIC_APP_ANALYTICS_HOST)
     : null
   );
 

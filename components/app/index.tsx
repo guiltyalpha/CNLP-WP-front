@@ -30,7 +30,8 @@ export const App = ({
 }: Props) => {
   const router = useRouter();
   const scrollTo = useRef(null);
-  const prevPathAll = useRef("");
+  const prevPathAll = useRef<any>(null);
+  const firstTime = useRef<boolean>(true);
   const prevPath = useRef("");
   const prevSubPath = useRef("");
 
@@ -44,31 +45,23 @@ export const App = ({
   }, []);
 
   const handleRouteStartChange = () => {
-    prevPathAll.current = window.location.pathname;
+    prevPathAll.current = router;
     prevPath.current = window.location.pathname.split("/")[1];
     prevSubPath.current = window.location.pathname.split("/")[2];
   };
 
   const handleRouteCompleteChange = () => {
-    const currentLocationAll = window.location.pathname;
     const currentLocation = window.location.pathname.split("/")[1];
     const currentSubLocation = window.location.pathname.split("/")[2];
 
-    // console.log("userData: ", userData);
-
-    // console.log("currentLocation: ", currentLocation);
-    pageName(currentLocation);
-    // console.log("prevPath.current: ", prevPath.current);
-    pageName(prevPath.current);
-
-    // if(sendAnalyticsData) {
-    //   sendAnalyticsData({
-    //     ...userData,
-    //     type: "Page Visit",
-    //     currentPageName: pageName(location.pathname),
-    //     previousPage: pageName(prevLocationValue),
-    //   });
-    // }
+    if(sendAnalyticsData) {
+      sendAnalyticsData({
+        ...userData,
+        type: "Page Visit",
+        currentPageName: pageName(router),
+        previousPage: pageName(prevPathAll.current),
+      });
+    }
 
     if(prevSubPath.current !== currentSubLocation) {
       (scrollTo as any).current(0);
@@ -90,22 +83,15 @@ export const App = ({
   }, []);
 
   useEffect(() => {
-    if(userData && sendAnalyticsData) {
-      console.log(router);
+    if(userData && sendAnalyticsData && firstTime.current) {
+      sendAnalyticsData({
+        ...userData,
+        type: "Page Visit",
+        currentPageName: pageName(router),
+        previousPage: undefined,
+      });
 
-      // console.log({
-      //   ...userData,
-      //   type: "Page Visit",
-      //   currentPageName: "direct",
-      //   previousPage: undefined,
-      // });
-
-      // sendAnalyticsData({
-      //   ...userData,
-      //   type: "Page Visit",
-      //   currentPageName: "direct",
-      //   previousPage: undefined,
-      // });
+      firstTime.current = false;
     }
 
     Router.events.on("routeChangeStart", handleRouteStartChange);
@@ -115,7 +101,7 @@ export const App = ({
       router.events.off("routeChangeStart", handleRouteStartChange);
       router.events.off("routeChangeComplete", handleRouteCompleteChange);
     };
-  }, [userData]);
+  }, [userData, router]);
 
   return (
     <>

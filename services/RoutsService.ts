@@ -1,33 +1,18 @@
 export const pageName = (router: any) => {
+  if(!router) {
+    return undefined;
+  }
+
   const pages: any = {
-    "": "Blog",
-    "/[slug]": `Blog: ${ router.query.slug }`,
-    authors: "Authors",
+    "/": "Blog",
+    "/[slug]": `Blog: ${ router?.query?.slug || "" }`,
+    "/authors": "Authors",
+    "/authors/[slug]": `Authors: ${ router?.query?.slug || ""  }`,
   };
 
-  console.log(pages[router.pathName]);
-
-  // if(pages[router.pathName]) {
-  //   return pages[router.pathName];
-  // }
-
-  // const pathArr = pathName.split("/");
-
-  // if(pathArr[1] === "project") {
-  //   return `Project: ${ pathArr[2] }`;
-  // }
-
-  // if(pathArr[1] === "whitelisting") {
-  //   return `Whitelisting: ${ pathArr[2] }`;
-  // }
-
-  // if(pathArr[1] === "event") {
-  //   return `Event: ${ pathArr[2] }`;
-  // }
-
-  // if(pathArr[1] === "loyalty") {
-  //   return `Loyalty: ${ pathArr[2] }`;
-  // }
+  if(pages[router.pathname]) {
+    return pages[router.pathname];
+  }
 
   return undefined;
 };
