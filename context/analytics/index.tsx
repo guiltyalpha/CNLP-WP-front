@@ -1,122 +1,79 @@
-import {
-  // useMemo,
-  useState
-} from "react";
-import {
-  createContext,
-  // useContextSelector,
-} from "use-context-selector";
-// import { DateTime } from "luxon";
-import { useAccount } from "wagmi";
+import { useState } from "react";
+import { createContext, useContextSelector  } from "use-context-selector";
+import { DateTime } from "luxon";
+import { v4 as uuidv4 } from "uuid";
 
-// import {
-//   getCountry,
-//   LoggerService,
-//   HelperService
-// } from "@services";
-// import {
-//   AppContext,
-//   ApiContext,
-// } from "@context";
+import { getCountry, LoggerService, HelperService } from "@services";
+import { ApiContext } from "@context";
 import { IAnalyticsData } from "@models";
 
 export const AnalyticsContext = createContext<Partial<IAnalyticsContext>>({});
 
 export interface IAnalyticsContext {
-  analyticsData: IAnalyticsData | undefined
-  setUserIdentify: React.Dispatch<React.SetStateAction<string | undefined>>
-  sendAnalyticsData: (data: any) => void
+  userData: Partial<IAnalyticsData> | null
+  sendAnalyticsData: (data: IAnalyticsData) => void
   getUserData: () => Promise<any>
 }
 
 export const AnalyticsProvider = ({ children }: any) => {
-  const [userData, setUserData] = useState<IAnalyticsData>();
-  // const [userIdentify, setUserIdentify] = useState<string | undefined>(localStorage.getItem("cookie-AG") || undefined);
-  // const [userIdentify, setUserIdentify] = useState<string | undefined>(undefined);
-  const { address, connector } = useAccount();
+  const [userData, setUserData] = useState<Partial<IAnalyticsData> | null>(null);
 
-  // const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
-  // const postAnalyticsSendData = useContextSelector(ApiContext, state => state.postAnalyticsSendData);
+  const postAnalyticsSendData = useContextSelector(ApiContext, state => state.postAnalyticsSendData);
 
-  // const analyticsData: any = useMemo(() => {
-  //   if(isWalletConnected) {
-  //     const walletAddress = address;
-  //     const walletType = connector?.name;
+  const sendAnalyticsData = async (data: IAnalyticsData) => {
+    if(!postAnalyticsSendData) {
+      return;
+    }
 
-  //     return {
-  //       ...userData,
-  //       cookieAG: userIdentify,
-  //       walletType,
-  //       walletAddress,
-  //     };
-  //   }
+    try {
+      await postAnalyticsSendData(data);
+    } catch (error) {
+      LoggerService.error("Error during send analitycs data", error);
+    }
+  };
 
-  //   return {
-  //     ...userData,
-  //     cookieAG: userIdentify,
-  //   };
-  // }, [userData, userIdentify, isWalletConnected]);
+  const getUserData = async () => {
+    const lang = window?.navigator?.language || undefined;
+    let cookieAG = localStorage.getItem("cookie-AG") || undefined;
+    const cookieGA = HelperService.getCookie("_ga");
+    const timezone = DateTime.local().offsetNameShort;
+    const country = getCountry();
+    const userAgent = window?.navigator?.userAgent || undefined;
+    const ipAddressBody: any = await fetch("https://jsonip.com", { mode: "cors" });
+    const ipAddress = await ipAddressBody.json();
+    const fromAddress = document.referrer || "direct";
+    const previousPage = undefined;
 
-  // const sendAnalyticsData = async (data: IAnalyticsData) => {
-  //   if(!postAnalyticsSendData) {
-  //     return;
-  //   }
+    if(!cookieAG) {
+      const userId = uuidv4();
+      localStorage.setItem("cookie-AG", userId);
 
-  //   try {
-  //     await postAnalyticsSendData({
-  //       ...analyticsData,
-  //       ...data
-  //     });
-  //   } catch (error) {
-  //     LoggerService.error("Error during send analitycs data", error);
-  //   }
-  // };
+      cookieAG = userId;
+    }
 
-  // const getUserData = async () => {
-  //   const lang = window?.navigator?.language || undefined;
-  //   const cookieAG = localStorage.getItem("cookie-AG") || undefined;
-  //   const cookieGA = HelperService.getCookie("_ga");
-  //   const timezone = DateTime.local().offsetNameShort;
-  //   const country = getCountry();
-  //   const userAgent = window?.navigator?.userAgent || undefined;
-  //   const ipAddressBody: any = await fetch("https://jsonip.com", { mode: "cors" });
-  //   const ipAddress = await ipAddressBody.json();
-  //   const fromAddress = document.referrer || undefined;
+    setUserData({
+      cookieAG,
+      cookieGA,
+      lang,
+      timezone,
+      userAgent,
+      ipAddress: ipAddress?.ip,
+      country,
+      fromAddress,
+      previousPage,
+    });
+  };
 
-  //   setUserData({
-  //     cookieAG,
-  //     cookieGA,
-  //     lang,
-  //     timezone,
-  //     userAgent,
-  //     ipAddress: ipAddress?.ip,
-  //     country,
-  //     fromAddress,
-  //   });
+  const value = {
+    userData,
 
-  //   return ({
-  //     cookieAG,
-  //     cookieGA,
-  //     lang,
-  //     timezone,
-  //     userAgent,
-  //     ipAddress: ipAddress?.ip,
-  //     country,
-  //     fromAddress
-  //   });
-  // };
-
-  // const value = {
-  //   analyticsData,
-  //   setUserIdentify,
-  //   sendAnalyticsData,
-  //   getUserData,
-  // };
+    sendAnalyticsData,
+    getUserData,
+  };
 
   return (
-    // <AnalyticsContext.Provider value={ value }>
-    //   { children }
-    // </AnalyticsContext.Provider>
-    { children }
+    <AnalyticsContext.Provider value={ value }>
+      { children }
+    </AnalyticsContext.Provider>
   );
 };
