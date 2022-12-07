@@ -6,7 +6,7 @@ import { useContextSelector } from "use-context-selector";
 
 import Router, { useRouter } from "next/router";
 
-import { AnalyticsContext } from "@context";
+import { AnalyticsContext, AppContext } from "@context";
 
 import {
   Icons,
@@ -30,7 +30,7 @@ export const App = ({
 }: Props) => {
   const router = useRouter();
   const scrollTo = useRef(null);
-  const prevPathAll = useRef<any>(null);
+  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
   const firstTime = useRef<boolean>(true);
   const prevPath = useRef("");
   const prevSubPath = useRef("");
@@ -45,7 +45,10 @@ export const App = ({
   }, []);
 
   const handleRouteStartChange = () => {
-    prevPathAll.current = router;
+    if(prevLocation) {
+      prevLocation.current = router;
+    }
+
     prevPath.current = window.location.pathname.split("/")[1];
     prevSubPath.current = window.location.pathname.split("/")[2];
   };
@@ -55,11 +58,13 @@ export const App = ({
     const currentSubLocation = window.location.pathname.split("/")[2];
 
     if(sendAnalyticsData) {
+      const prevLocationValue = prevLocation?.current || null;
+
       sendAnalyticsData({
         ...userData,
         type: "Page Visit",
         currentPageName: pageName(router),
-        previousPage: pageName(prevPathAll.current),
+        previousPage: pageName(prevLocationValue),
       });
     }
 
