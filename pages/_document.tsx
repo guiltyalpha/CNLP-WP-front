@@ -11,7 +11,7 @@ export default class MyDocument extends Document {
       img-src 'self' data: 0.gravatar.com/ secure.gravatar.com/ encrypted-tbn0.gstatic.com/ ${ process.env.NEXT_PUBLIC_BLOG_HOST };
       script-src 'self' ${ process.env.NODE_ENV == "production" ? "" : "'unsafe-eval'" } https://www.google.com/recaptcha/ 'nonce-${ (this.props as any).nonce }' 'strict-dynamic';
       font-src 'self' fonts.gstatic.com;
-      frame-src https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://www.youtube.com/;
+      frame-src https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://www.youtube.com/ https://vars.hotjar.com/;
     `;
 
     return (
