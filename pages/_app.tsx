@@ -19,7 +19,7 @@ import { CacheProvider } from "@emotion/react";
 // import TagManager from "react-gtm-module";
 // import { install } from "ga-gtag";
 
-// import { hotjar } from "react-hotjar";
+import { hotjar } from "react-hotjar";
 // import * as Sentry from "@sentry/react";
 // import { BrowserTracing } from "@sentry/tracing";
 
@@ -48,37 +48,39 @@ const MyApp = ({
   // console.log("NEXT_PUBLIC_S3_BUCKET: ", process.env.NEXT_PUBLIC_S3_BUCKET);
   // console.groupEnd();
 
-  // useEffect(() => {
-  //   if (process.env.NEXT_PUBLIC_ENVIRONMENT === "prod" || process.env.NEXT_PUBLIC_ENVIRONMENT === "stage") {
-  //     if(process && process.env && process.env.NEXT_PUBLIC_GTM) {
-  //       const gtmId = process.env.NEXT_PUBLIC_GTM || "";
+  useEffect(() => {
+    // if (process.env.NEXT_PUBLIC_ENVIRONMENT === "prod" || process.env.NEXT_PUBLIC_ENVIRONMENT === "stage") {
+    //   if(process && process.env && process.env.NEXT_PUBLIC_GTM) {
+    //     const gtmId = process.env.NEXT_PUBLIC_GTM || "";
 
-  //       TagManager.initialize({ gtmId });
-  //     }
-  //   }
+    //     TagManager.initialize({ gtmId });
+    //   }
+    // }
 
-  //   if (process.env.NEXT_PUBLIC_ENVIRONMENT === "prod") {
-  //     if(process && process.env && process.env.NEXT_PUBLIC_GTAG) {
-  //       install(process.env.NEXT_PUBLIC_GTAG);
-  //     }
+    console.log(process.env.NEXT_PUBLIC_ENVIRONMENT);
 
-  //     // if(process && process.env && process.env.REACT_APP_HJID) {
-  //     //   const hjid = +process.env.REACT_APP_HJID;
+    if (process.env.NEXT_PUBLIC_ENVIRONMENT === "production") {
+      // if(process && process.env && process.env.NEXT_PUBLIC_GTAG) {
+      //   install(process.env.NEXT_PUBLIC_GTAG);
+      // }
 
-  //     //   hotjar.initialize(hjid, hjid);
-  //     //   LoggerService.log("GTM and Hotjar are initialised");
-  //     // }
+      if(process && process.env && process.env.NEXT_PUBLIC_HJID) {
+        const hjid = +process.env.NEXT_PUBLIC_HJID;
 
-  //     // if(process && process.env && process.env.REACT_APP_SENTRY_DNS) {
-  //     //   Sentry.init({
-  //     //     dsn: process.env.REACT_APP_SENTRY_DNS,
-  //     //     integrations: [new BrowserTracing()],
-  //     //     environment: process.env.REACT_APP_ENVIRONMENT,
-  //     //     tracesSampleRate: 1.0,
-  //     //   });
-  //     // }
-  //   }
-  // }, []);
+        hotjar.initialize(hjid, hjid);
+        // LoggerService.log("GTM and Hotjar are initialised");
+      }
+
+      // if(process && process.env && process.env.REACT_APP_SENTRY_DNS) {
+      //   Sentry.init({
+      //     dsn: process.env.REACT_APP_SENTRY_DNS,
+      //     integrations: [new BrowserTracing()],
+      //     environment: process.env.REACT_APP_ENVIRONMENT,
+      //     tracesSampleRate: 1.0,
+      //   });
+      // }
+    }
+  }, []);
 
   useEffect(() => {
     NProgress.configure( { showSpinner: false } );
