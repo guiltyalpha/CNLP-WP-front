@@ -2,20 +2,23 @@ import { useState, useRef } from "react";
 import classnames from "classnames";
 import ReCAPTCHA from "react-google-recaptcha";
 import { useContextSelector } from "use-context-selector";
+import { useRouter } from "next/router";
 
-import { AnalyticsContext, ApiContext } from "@context";
+import { AnalyticsContext, ApiContext, AppContext } from "@context";
 import { pageName } from "@services";
 import { Icon } from "@components";
 
 import st from "./subscription.module.css";
 
 export const Subscription = () => {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [isLoaded, setIsLoaded] = useState(true);
   const [isSuccess, setIsSuccess] = useState(false);
   const [isError, setIsError] = useState(false);
 
-  const analyticsData = useContextSelector(AnalyticsContext, state => state.analyticsData);
+  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
+  const userData = useContextSelector(AnalyticsContext, state => state.userData);
   const sendAnalyticsData = useContextSelector(AnalyticsContext, state => state.sendAnalyticsData);
   const postSubscription = useContextSelector(ApiContext, state => state.postSubscription);
 
@@ -45,7 +48,14 @@ export const Subscription = () => {
       await postSubscription({ email: email, reCaptchaToken: token });
 
       if(sendAnalyticsData) {
-        sendAnalyticsData({ ...analyticsData, type: "Email Subscription", currentPageName: pageName(location.pathname), email: email });
+        const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+        sendAnalyticsData({
+          ...userData,
+          type: "Email Subscription",
+          currentPageName: pageName(router),
+          email: email, previousPage: pageName(prevLocationValue),
+        });
       }
 
       setIsSuccess(true);

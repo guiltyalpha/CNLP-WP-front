@@ -28,12 +28,12 @@ import {
   ApiProvider,
   // WagmiProvider,
   AppProvider,
-  // AnalyticsProvider
+  AnalyticsProvider,
 } from "@context";
 import { MyAppProps } from "@models";
 import { App } from "@components";
 
-// import { LoggerService } from "@services";
+import { LoggerService } from "@services";
 const clientSideEmotionCache = createEmotionCache();
 
 const MyApp = ({
@@ -66,7 +66,7 @@ const MyApp = ({
         const hjid = +process.env.NEXT_PUBLIC_HJID;
 
         hotjar.initialize(hjid, hjid);
-        // LoggerService.log("GTM and Hotjar are initialised");
+        LoggerService.log("GTM and Hotjar are initialised");
       }
 
       // if(process && process.env && process.env.REACT_APP_SENTRY_DNS) {
@@ -103,15 +103,15 @@ const MyApp = ({
         <ApiProvider>
           {/* <WagmiProvider> */}
           <AppProvider>
-            {/* <AnalyticsProvider> */}
-            <ThemeProvider theme={ theme }>
-              <CssBaseline />
+            <AnalyticsProvider>
+              <ThemeProvider theme={ theme }>
+                <CssBaseline />
 
-              <App>
-                <Component { ...pageProps } />
-              </App>
-            </ThemeProvider>
-            {/* </AnalyticsProvider> */}
+                <App>
+                  <Component { ...pageProps } />
+                </App>
+              </ThemeProvider>
+            </AnalyticsProvider>
           </AppProvider>
           {/* </WagmiProvider> */}
         </ApiProvider>

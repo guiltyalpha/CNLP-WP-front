@@ -1,6 +1,7 @@
 import {
   // useEffect,
   useState,
+  useRef,
 } from "react";
 import {
   createContext,
@@ -25,6 +26,7 @@ export interface IAppContext {
   // isWalletConnected: boolean
   // isWalletConnectLoading: boolean
   // isWalletHasSignMessage: boolean
+  prevLocation: React.MutableRefObject<any>
 
   // setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>
   // setIsWalletPopupOpen: React.Dispatch<React.SetStateAction<IWaleltPopup>>
@@ -38,6 +40,7 @@ export interface IAppContext {
 }
 
 export const AppProvider = ({ children }: any) => {
+  const prevLocation = useRef<any>(null);
   // const { connect, connectors, isError } = useConnect();
   // const { address, isConnected } = useAccount();
   // const { disconnect } = useDisconnect();
@@ -215,6 +218,7 @@ export const AppProvider = ({ children }: any) => {
     // isWalletConnected,
     // isWalletConnectLoading,
     // isWalletHasSignMessage,
+    prevLocation,
 
     // setIsBunnerClosed,
     // setIsWalletPopupOpen,
