@@ -47,7 +47,6 @@ export const AnalyticsProvider = ({ children }: any) => {
 
     const lang = window?.navigator?.language || undefined;
     let cookieAG = localStorage.getItem("cookie-AG") || undefined;
-    // const cookieGA = HelperService.getCookie("_ga");
     const timezone = DateTime.local().offsetNameShort;
     const country = getCountry();
     const userAgent = window?.navigator?.userAgent || undefined;
@@ -63,7 +62,6 @@ export const AnalyticsProvider = ({ children }: any) => {
 
     setUserData({
       cookieAG,
-      // cookieGA,
       lang,
       timezone,
       userAgent,
