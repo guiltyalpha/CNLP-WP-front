@@ -33,6 +33,7 @@
     "nprogress": "^0.2.0",
     "overlayscrollbars-react": "^0.3.0",
     "react": "18.2.0",
+    "react-cookie": "^4.1.1",
     "react-countdown": "^2.3.3",
     "react-device-detect": "^2.2.2",
     "react-dom": "18.2.0",
