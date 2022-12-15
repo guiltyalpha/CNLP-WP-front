@@ -19,7 +19,7 @@ export const AppContext = createContext<Partial<IAppContext>>({});
 
 export interface IAppContext {
   // theme: TThemne
-  // isBunnerClosed: boolean
+  isBunnerClosed: boolean
   isMenuOpen: boolean
   isSubscriptionPopupOpen: boolean
   // isWalletPopupOpen: IWaleltPopup
@@ -28,7 +28,7 @@ export interface IAppContext {
   // isWalletHasSignMessage: boolean
   prevLocation: React.MutableRefObject<any>
 
-  // setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>
+  setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>
   // setIsWalletPopupOpen: React.Dispatch<React.SetStateAction<IWaleltPopup>>
   setIsMenuOpen: React.Dispatch<React.SetStateAction<boolean>>
   setIsSubscriptionPopupOpen: React.Dispatch<React.SetStateAction<boolean>>
@@ -52,7 +52,7 @@ export const AppProvider = ({ children }: any) => {
 
   // const [theme] = useState<TThemne>("dark");
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
-  // const [isBunnerClosed, setIsBunnerClosed] = useState<boolean>(false);
+  const [isBunnerClosed, setIsBunnerClosed] = useState<boolean>(false);
   // const [isWalletPopupOpen, setIsWalletPopupOpen] = useState<IWaleltPopup>({
   //   status: false,
   //   chainId: null
@@ -211,7 +211,7 @@ export const AppProvider = ({ children }: any) => {
 
   const value = {
     // theme,
-    // isBunnerClosed,
+    isBunnerClosed,
     isMenuOpen,
     isSubscriptionPopupOpen,
     // isWalletPopupOpen,
@@ -220,7 +220,7 @@ export const AppProvider = ({ children }: any) => {
     // isWalletHasSignMessage,
     prevLocation,
 
-    // setIsBunnerClosed,
+    setIsBunnerClosed,
     // setIsWalletPopupOpen,
     setIsMenuOpen,
     setIsSubscriptionPopupOpen,
