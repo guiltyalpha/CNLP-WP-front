@@ -1,8 +1,10 @@
 import {
   useEffect,
   useRef,
+  useMemo,
 } from "react";
 import { useContextSelector } from "use-context-selector";
+import { DateTime } from "luxon";
 
 import Router, { useRouter } from "next/router";
 
@@ -13,6 +15,7 @@ import {
   Sidebar,
   Scroll,
   Header,
+  Banner,
   Footer,
   CookiePopup,
   SubscriptionPopup,
@@ -31,6 +34,7 @@ export const App = ({
   const router = useRouter();
   const scrollTo = useRef(null);
   const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
+  const isBunnerClosed = useContextSelector(AppContext, state => state.isBunnerClosed);
   const firstTime = useRef<boolean>(true);
   const prevPath = useRef("");
   const prevSubPath = useRef("");
@@ -39,6 +43,14 @@ export const App = ({
   const getUserData = useContextSelector(AnalyticsContext, state => state.getUserData);
 
   const sendAnalyticsData = useContextSelector(AnalyticsContext, state => state.sendAnalyticsData);
+
+  const dayX = useMemo(() => {
+    const endDateTimestamp = DateTime.fromISO("2022-12-17");
+    const today = DateTime.now();
+    const dayDifference = Math.ceil(endDateTimestamp.diff(today, "days").days);
+
+    return dayDifference > 0;
+  }, []);
 
   useEffect(() => {
     document.body.dataset.theme = "dark";
@@ -115,6 +127,7 @@ export const App = ({
 
       <div className={ st.wrapper }>
         <SubscriptionPopup />
+        { !isBunnerClosed && dayX && <Banner /> }
 
         <Header />
 
