@@ -2,6 +2,7 @@ import classNames from "classnames";
 import { useContextSelector } from "use-context-selector";
 
 import Link from "next/link";
+import Image from "next/image";
 
 import { AppContext } from "@context";
 import { bunnerData } from "@models";
@@ -10,20 +11,22 @@ import { Icon } from "@components";
 import st from "./banner.module.css";
 
 export const Banner = () => {
-  // const setIsBunnerClosed = useContextSelector(AppContext, state => state.setIsBunnerClosed);
+  const setIsBunnerClosed = useContextSelector(AppContext, state => state.setIsBunnerClosed);
 
   return (
     <section className={ st.wrapper }>
-      {/* <div className={ st.content }>
+      <div className={ st.content }>
         { bunnerData.image && (
           <div className={ st.image }>
-            <picture>
-              <img
-                className="lazyload"
-                src={ bunnerData.image }
-                alt={ bunnerData.title }
-              />
-            </picture>
+            <Image
+              src={ bunnerData.image }
+              alt={ bunnerData.title }
+              objectFit="cover"
+              width="57"
+              height="60"
+              placeholder="empty"
+              priority={ false}
+            />
           </div>
         ) }
 
@@ -50,7 +53,7 @@ export const Banner = () => {
           height="17"
           width="17"
         />
-      </button> */}
+      </button>
     </section>
   );
 };
