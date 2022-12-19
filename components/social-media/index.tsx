@@ -22,6 +22,7 @@ export const SocialMedia = ({
   github,
   linkedin,
   type,
+  tiktok,
 }: ISocials) => {
   return (
     <ul
@@ -200,6 +201,22 @@ export const SocialMedia = ({
               height={ size }
               width={ +size + 8 }
               name="medium"
+            />
+          </a>
+        </li>
+      ) }
+      { tiktok && (
+        <li>
+          <a
+            href={ tiktok }
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Icon
+              className="c-vertical-middle"
+              height={ size }
+              width={ +size + 8 }
+              name="tiktok"
             />
           </a>
         </li>
