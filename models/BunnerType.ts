@@ -10,4 +10,4 @@ export const bunnerData: IBunnerData = {
   image: "/images/bunner/bear2.png",
 };
 
-export const bunnerDayEnd = "2023-01-06";
+export const bunnerDayEnd = "2023-01-07";
