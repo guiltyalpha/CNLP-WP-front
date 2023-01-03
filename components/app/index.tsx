@@ -22,6 +22,10 @@ import {
 } from "@components";
 import { pageName } from "@services";
 
+import {
+  bunnerDayEnd,
+} from "@models";
+
 import st from "./app.module.css";
 
 type Props = {
@@ -44,8 +48,8 @@ export const App = ({
 
   const sendAnalyticsData = useContextSelector(AnalyticsContext, state => state.sendAnalyticsData);
 
-  const dayX = useMemo(() => {
-    const endDateTimestamp = DateTime.fromISO("2022-12-23");
+  const isShowBunner = useMemo(() => {
+    const endDateTimestamp = DateTime.fromISO(bunnerDayEnd);
     const today = DateTime.now();
     const dayDifference = Math.ceil(endDateTimestamp.diff(today, "days").days);
 
@@ -127,7 +131,7 @@ export const App = ({
 
       <div className={ st.wrapper }>
         <SubscriptionPopup />
-        { !isBunnerClosed && dayX && <Banner /> }
+        { !isBunnerClosed && isShowBunner && <Banner /> }
 
         <Header />
 
