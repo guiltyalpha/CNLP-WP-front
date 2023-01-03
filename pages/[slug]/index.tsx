@@ -272,7 +272,7 @@ const Article: NextPage<Props> = ({
             </Box>
           </Box>
 
-          <Box
+          {/* <Box
             className={ st["footer-btns"] }
             mb={ { xs: 3, sm: suggestedPosts ? 5 : 0 } }
           >
@@ -311,7 +311,7 @@ const Article: NextPage<Props> = ({
                 </a>
               </Link>
             ) }
-          </Box>
+          </Box> */}
 
           { suggestedPosts && suggestedPosts.length > 0 && (
             <Box className={ st.posts }>
