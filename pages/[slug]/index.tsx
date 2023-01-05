@@ -284,11 +284,11 @@ const Article: NextPage<Props> = ({
                     style="secondary"
                     size="small"
                   >
-                    <>
+                    <span>
                       <Icon style={ { transform: "rotate(-90deg)" } } name="arrow-straight" size="16"/>
 
                       Previous article
-                    </>
+                    </span>
                   </Button>
                 </a>
               </Link>
@@ -302,11 +302,11 @@ const Article: NextPage<Props> = ({
                     style="secondary"
                     size="small"
                   >
-                    <>
+                    <span>
                       Next article
 
                       <Icon style={ { transform: "rotate(90deg)" } } name="arrow-straight" size="16"/>
-                    </>
+                    </span>
                   </Button>
                 </a>
               </Link>

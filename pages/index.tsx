@@ -280,9 +280,9 @@ const Blog: NextPage<Props> = ({
                         disabled={ !loaded }
                         onClick={ fetchNextPosts }
                       >
-                        <>
+                        <span>
                           Show next { POSTS_PER_PAGE }
-                        </>
+                        </span>
                       </Button>
                     </Box>
                   ) }
