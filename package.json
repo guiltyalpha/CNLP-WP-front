@@ -27,7 +27,7 @@
     "ga-gtag": "^1.1.1",
     "graphql": "^16.6.0",
     "lazysizes": "^5.3.2",
-    "luxon": "^3.0.4",
+    "luxon": "^3.2.1",
     "next": "12.3.1",
     "next-sitemap": "^3.1.32",
     "nprogress": "^0.2.0",
