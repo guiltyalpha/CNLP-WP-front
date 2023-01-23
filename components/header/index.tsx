@@ -62,7 +62,7 @@ export const Header = () => {
               style="checked"
               size="small"
               target="_self"
-              href={`${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/loyalty`}
+              href={`${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/quest`}
             >
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Icon name="menu-loyalty" width="18" height="18" />

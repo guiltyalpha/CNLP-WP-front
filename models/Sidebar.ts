@@ -35,7 +35,7 @@ export const MENU: IMenuItem[] = [
   },
   {
     id: EPATH_IDS.LOYALTY,
-    path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/loyalty`,
+    path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/quest`,
     icon: "menu-loyalty",
     title: "AlphaQuest",
     type: "self",
