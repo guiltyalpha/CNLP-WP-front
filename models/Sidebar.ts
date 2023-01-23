@@ -1,12 +1,12 @@
 export interface IMenuItem {
-  id: number
-  path?: string
-  title: string
-  icon?: string
-  sublist?: IMenuItem[]
-  type?: "self" | "redirect"
-  status: "active" | "new" | "soon"
-  closeMenu?: boolean
+  id: number;
+  path?: string;
+  title: string;
+  icon?: string;
+  sublist?: IMenuItem[];
+  type?: "self" | "redirect";
+  status: "active" | "new" | "soon";
+  closeMenu?: boolean;
 }
 
 export enum EPATH_IDS {
@@ -26,7 +26,7 @@ export enum EPATH_IDS {
 export const MENU: IMenuItem[] = [
   {
     id: EPATH_IDS.HOME,
-    path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }`,
+    path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}`,
     icon: "menu-home",
     title: "Home",
     type: "self",
@@ -35,9 +35,9 @@ export const MENU: IMenuItem[] = [
   },
   {
     id: EPATH_IDS.LOYALTY,
-    path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/loyalty`,
+    path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/loyalty`,
     icon: "menu-loyalty",
-    title: "AlphaLoyalty",
+    title: "AlphaQuest",
     type: "self",
     status: "new",
     closeMenu: true,
@@ -148,7 +148,7 @@ export const MENU: IMenuItem[] = [
     sublist: [
       {
         id: 1,
-        path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/events/twitterspace2`,
+        path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/events/twitterspace2`,
         title: "Twitter space 2",
         type: "self",
         status: "active",
@@ -156,7 +156,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 2,
-        path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/events/online-meetup`,
+        path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/events/online-meetup`,
         title: "Online meetup",
         type: "self",
         status: "active",
@@ -199,7 +199,7 @@ export const MENU: IMenuItem[] = [
     sublist: [
       {
         id: 1,
-        path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/terms-and-condition`,
+        path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/terms-and-condition`,
         title: "Terms and Conditions",
         type: "self",
         status: "active",
@@ -207,7 +207,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 2,
-        path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/privacy-policy`,
+        path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/privacy-policy`,
         title: "Privacy Policy",
         type: "self",
         status: "active",

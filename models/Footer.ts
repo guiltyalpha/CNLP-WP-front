@@ -1,24 +1,24 @@
 import { isMobile } from "react-device-detect";
 
 export interface IMenuLink {
-  id: number
-  path: string
-  title: string
-  disabled: boolean
-  type: "self" | "redirect"
+  id: number;
+  path: string;
+  title: string;
+  disabled: boolean;
+  type: "self" | "redirect";
 }
 
 export const PRODUCTS_LINKS: IMenuLink[] = [
   {
     id: 1,
-    path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/launcher`,
+    path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/launcher`,
     title: "Launcher",
     disabled: false,
     type: "self",
   },
   {
     id: 4,
-    path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/dashboard`,
+    path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/dashboard`,
     title: "Dashboard",
     disabled: isMobile,
     type: "self",
@@ -50,7 +50,7 @@ export const KNOWLEDGE_BASE_LINKS: IMenuLink[] = [
   {
     id: 1,
     path: "/calendar",
-    title: "Smart reminder",
+    title: "AlphaReminder",
     disabled: true,
     type: "self",
   },
