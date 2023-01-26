@@ -1,16 +1,16 @@
 export const pageName = (router: any) => {
-  if(!router) {
+  if (!router) {
     return undefined;
   }
 
   const pages: any = {
     "/": "Blog",
-    "/[slug]": `Blog: ${ router?.query?.slug || "" }`,
+    "/[slug]": `Blog: ${router?.query?.slug || ""}`,
     "/authors": "Authors",
-    "/authors/[slug]": `Authors: ${ router?.query?.slug || ""  }`,
+    "/authors/[slug]": `Authors: ${router?.query?.slug || ""}`,
   };
 
-  if(pages[router.pathname]) {
+  if (pages[router.pathname]) {
     return pages[router.pathname];
   }
 
