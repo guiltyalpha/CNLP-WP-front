@@ -73,21 +73,21 @@ export const Item = ({ data }: Props) => {
               {data.customAuthors.nodes &&
               data.customAuthors.nodes[0] &&
               data.customAuthors.nodes[0].authorsImage?.authorImg?.sourceUrl ? (
-                <Image
-                  src={
-                    data.customAuthors.nodes[0].authorsImage?.authorImg
-                      ?.sourceUrl
-                  }
-                  alt={data.customAuthors.nodes[0]?.name || ""}
-                  objectFit="cover"
-                  width="48"
-                  height="48"
-                  placeholder="empty"
-                  priority={false}
-                />
-              ) : (
-                <Icon name="image-error" size="20" />
-              )}
+                  <Image
+                    src={
+                      data.customAuthors.nodes[0].authorsImage?.authorImg
+                        ?.sourceUrl
+                    }
+                    alt={data.customAuthors.nodes[0]?.name || ""}
+                    objectFit="cover"
+                    width="48"
+                    height="48"
+                    placeholder="empty"
+                    priority={false}
+                  />
+                ) : (
+                  <Icon name="image-error" size="20" />
+                )}
             </Box>
 
             {data.customAuthors.nodes && data.customAuthors.nodes[0]?.name && (
