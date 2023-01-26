@@ -11,8 +11,8 @@ export interface IMenuLink {
 export const PRODUCTS_LINKS: IMenuLink[] = [
   {
     id: 1,
-    path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/launcher`,
-    title: "Launcher",
+    path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/alpha-launcher`,
+    title: "AlphaLauncher",
     disabled: false,
     type: "self",
   },
