@@ -1,12 +1,12 @@
 export interface IMenuItem {
-  id: number
-  path?: string
-  title: string
-  icon?: string
-  sublist?: IMenuItem[]
-  type?: "self" | "redirect"
-  status: "active" | "new" | "soon"
-  closeMenu?: boolean
+  id: number;
+  path?: string;
+  title: string;
+  icon?: string;
+  sublist?: IMenuItem[];
+  type?: "self" | "redirect";
+  status: "active" | "new" | "soon";
+  closeMenu?: boolean;
 }
 
 export enum EPATH_IDS {
@@ -21,12 +21,13 @@ export enum EPATH_IDS {
   INFO = 9,
   MORE = 10,
   EVENTS = 11,
+  REFERRAL = 12,
 }
 
 export const MENU: IMenuItem[] = [
   {
     id: EPATH_IDS.HOME,
-    path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }`,
+    path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}`,
     icon: "menu-home",
     title: "Home",
     type: "self",
@@ -35,13 +36,22 @@ export const MENU: IMenuItem[] = [
   },
   {
     id: EPATH_IDS.LOYALTY,
-    path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/loyalty`,
+    path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/quest`,
     icon: "menu-loyalty",
-    title: "AlphaLoyalty",
+    title: "AlphaQuest",
     type: "self",
     status: "new",
     closeMenu: true,
   },
+  // {
+  //   id: EPATH_IDS.REFERRAL,
+  //   path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/referral`,
+  //   icon: "menu-referral",
+  //   title: "Referral",
+  //   type: "self",
+  //   status: "new",
+  //   closeMenu: true,
+  // },
   {
     id: EPATH_IDS.COMMUNITY,
     icon: "menu-community",
@@ -148,7 +158,7 @@ export const MENU: IMenuItem[] = [
     sublist: [
       {
         id: 1,
-        path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/events/twitterspace2`,
+        path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/events/twitterspace2`,
         title: "Twitter space 2",
         type: "self",
         status: "active",
@@ -156,7 +166,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 2,
-        path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/events/online-meetup`,
+        path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/events/online-meetup`,
         title: "Online meetup",
         type: "self",
         status: "active",
@@ -199,7 +209,7 @@ export const MENU: IMenuItem[] = [
     sublist: [
       {
         id: 1,
-        path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/terms-and-condition`,
+        path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/terms-and-condition`,
         title: "Terms and Conditions",
         type: "self",
         status: "active",
@@ -207,7 +217,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 2,
-        path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/privacy-policy`,
+        path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/privacy-policy`,
         title: "Privacy Policy",
         type: "self",
         status: "active",
@@ -224,7 +234,8 @@ export const PATHS = {
   "/medium": EPATH_IDS.COMMUNITY,
   "/nft-launchpad": EPATH_IDS.LAUNCHPAD,
   "/token-launchpad": EPATH_IDS.LAUNCHPAD,
-  "/online-meetup": EPATH_IDS.EVENTS,
+  "/events/twitterspace2": EPATH_IDS.EVENTS,
+  "/events/online-meetup": EPATH_IDS.EVENTS,
   "/analytics": EPATH_IDS.KNOWLEDGE,
   "/rankings": EPATH_IDS.KNOWLEDGE,
   "/products": EPATH_IDS.KNOWLEDGE,

@@ -14,63 +14,61 @@ import st from "./header.module.css";
 export const Header = () => {
   const router = useRouter();
 
-  const isMenuOpen = useContextSelector(AppContext, state => state.isMenuOpen);
-  const setIsMenuOpen = useContextSelector(AppContext, state => state.setIsMenuOpen);
+  const isMenuOpen = useContextSelector(
+    AppContext,
+    (state) => state.isMenuOpen
+  );
+  const setIsMenuOpen = useContextSelector(
+    AppContext,
+    (state) => state.setIsMenuOpen
+  );
 
   return (
-    <header className={ st.header }>
-      <Link href={ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN || "" }>
-        <a className={ st.logo }>
+    <header className={st.header}>
+      <Link href={process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN || ""}>
+        <a className={st.logo}>
           <Icon
             name="logo"
             height="32"
             width="187"
-            onClick={ () => {
-              if(router.pathname === "/") {
+            onClick={() => {
+              if (router.pathname === "/") {
                 window.location.reload();
               }
-            } }
+            }}
           />
         </a>
       </Link>
 
-      { !router.pathname.includes("whitelisting") && (
-        <Box className={ st.menu } sx={ { ml: "auto" } }>
+      {!router.pathname.includes("whitelisting") && (
+        <Box className={st.menu} sx={{ ml: "auto" }}>
           <Icon
-            name={ isMenuOpen ? "menu-close" : "menu-open" }
+            name={isMenuOpen ? "menu-close" : "menu-open"}
             height="24"
             width="24"
-            onClick={ () => {
-              if(setIsMenuOpen) {
+            onClick={() => {
+              if (setIsMenuOpen) {
                 setIsMenuOpen(!isMenuOpen);
               }
-            } }
+            }}
           />
         </Box>
-      ) }
+      )}
 
-
-      { !isMobile && (
+      {!isMobile && (
         <>
-          <Box className={ st.wallet } sx={ { ml: "auto" } }>
+          <Box className={st.wallet} sx={{ ml: "auto" }}>
             <Button
               style="checked"
               size="small"
               target="_self"
-              href={ `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/loyalty` }
+              href={`${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/quest`}
             >
-              <Box sx={ { display: "flex", alignItems: "center" } }>
-                <Icon
-                  name="menu-loyalty"
-                  width="18"
-                  height="18"
-                />
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Icon name="menu-loyalty" width="18" height="18" />
 
-                <Box
-                  component="span"
-                  sx={ { ml: 1 } }
-                >
-                  AlphaLoyalty
+                <Box component="span" sx={{ ml: 1 }}>
+                  AlphaQuest
                 </Box>
               </Box>
             </Button>
@@ -80,7 +78,7 @@ export const Header = () => {
             <Wallet />
           </Box> */}
         </>
-      ) }
+      )}
     </header>
   );
 };
