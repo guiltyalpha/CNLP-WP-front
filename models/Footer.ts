@@ -19,15 +19,15 @@ export const PRODUCTS_LINKS: IMenuLink[] = [
   {
     id: 4,
     path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/dashboard`,
-    title: "Dashboard",
+    title: "Launcher Dashboard",
     disabled: isMobile,
     type: "self",
   },
   {
     id: 3,
-    path: "/marketplace",
-    title: "NFT marketplace",
-    disabled: true,
+    path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/quest`,
+    title: "AlphaQuest",
+    disabled: false,
     type: "self",
   },
 ];
@@ -49,9 +49,9 @@ export const KNOWLEDGE_BASE_LINKS: IMenuLink[] = [
   },
   {
     id: 1,
-    path: "/calendar",
-    title: "AlphaReminder",
-    disabled: true,
-    type: "self",
+    path: "https://go.alphaguilty.io/getintouch",
+    title: "AlphaLabs",
+    disabled: false,
+    type: "redirect",
   },
 ];
