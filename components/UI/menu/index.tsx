@@ -24,7 +24,7 @@ const theme = createTheme({
               bottom: 0,
               left: 0,
               right: 0,
-              content: '""',
+              content: "\"\"",
               borderBottom: "1px solid var(--menu-border-color)",
             },
 
