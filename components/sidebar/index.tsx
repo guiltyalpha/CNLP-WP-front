@@ -7,11 +7,10 @@ import { useRouter } from "next/router";
 
 import { Scroll, Decor } from "@components";
 import { AppContext } from "@context";
-import { PATHS, MENU, IMenuItem } from "@models";
+import { PATHS, MENU, IMenuItem, ELinks } from "@models";
 
 import { Sublinks } from "./components/sublinks";
 import { SLink } from "./components/link";
-// import { Wallet } from "./components/wallet";
 
 import st from "./sidebar.module.css";
 
@@ -75,8 +74,6 @@ export const Sidebar = () => {
       </nav>
 
       <footer className={st.footer}>
-        {/* <Wallet /> */}
-
         <div className={st["footer-bord"]}>
           <div className={st["footer-content"]}>
             <Box
@@ -91,7 +88,7 @@ export const Sidebar = () => {
               component="a"
               className="c-font-16-22 c-text-link"
               sx={{ fontWeight: 500 }}
-              href="http://go.alphaguilty.io/contact-cbdo"
+              href={ELinks.getInTouch}
               target="_blank"
               rel="noreferrer"
             >

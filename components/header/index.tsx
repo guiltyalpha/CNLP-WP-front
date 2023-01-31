@@ -7,7 +7,6 @@ import { useRouter } from "next/router";
 
 import { Button, Icon } from "@components";
 import { AppContext } from "@context";
-// import { Wallet } from "./components/wallet";
 
 import st from "./header.module.css";
 
@@ -73,10 +72,6 @@ export const Header = () => {
               </Box>
             </Button>
           </Box>
-
-          {/* <Box className={ st.wallet } sx={ { ml: 1.5 } }>
-            <Wallet />
-          </Box> */}
         </>
       )}
     </header>

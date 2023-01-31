@@ -16,7 +16,7 @@ const NotFound: NextPage = () => {
         title="Page not found..."
         subTitle="Sorry, the page you are looking for doesn't exist"
         subTitle2="or has been moved."
-        href={ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }
+        href={process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}
         actionName="Back to Homepage"
       />
     </>

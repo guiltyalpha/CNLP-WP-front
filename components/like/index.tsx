@@ -1,41 +1,30 @@
 import { useEffect, useState, useRef } from "react";
 import { Box, CircularProgress } from "@mui/material";
-import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 
 import { Icon } from "@components";
-import { ApiContext } from "@context";
+import { blogService } from "@api";
 
 import st from "./like.module.css";
 
 type Props = {
-  id: number
-  likes: string
-}
+  id: number;
+  likes: string;
+};
 
-export const Like = ({
-  id,
-  likes
-}: Props) => {
+export const Like = ({ id, likes }: Props) => {
   const localLikes = useRef(likes);
   const localId = useRef(id);
 
   const [isLiked, setIsLiked] = useState<boolean>(false);
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
 
-  const postBlogArticleLike = useContextSelector(ApiContext, state => state.postBlogArticleLike);
-
   const handleClick = async () => {
-    if(!postBlogArticleLike) {
-      return;
-    }
-
     let likedIds;
 
-    if(!localStorage.getItem("likedIds")) {
+    if (!localStorage.getItem("likedIds")) {
       await localStorage.setItem("likedIds", "");
     }
-
 
     likedIds = localStorage.getItem("likedIds") || "";
 
@@ -45,11 +34,14 @@ export const Like = ({
     setIsLoaded(false);
 
     try {
-      await postBlogArticleLike(id, actionType);
+      await blogService.postBlogArticleLike(id, actionType);
 
-      const newVal = actionType === "like" ? +localLikes.current + 1 : +localLikes.current - 1;
+      const newVal =
+        actionType === "like"
+          ? +localLikes.current + 1
+          : +localLikes.current - 1;
 
-      if(actionType === "like") {
+      if (actionType === "like") {
         const updatesString = `${likedIds}${localId.current},`;
         await localStorage.setItem("likedIds", updatesString);
       } else {
@@ -62,7 +54,7 @@ export const Like = ({
         newValue: `${localId.current},${newVal},${actionType === "like"}`,
       });
 
-      window.dispatchEvent( event );
+      window.dispatchEvent(event);
     } catch (error) {
     } finally {
       setIsLoaded(true);
@@ -70,19 +62,19 @@ export const Like = ({
   };
 
   const handleStorageChange = (e: any) => {
-    if(e.key !== "updateLike") {
+    if (e.key !== "updateLike") {
       return;
     }
 
     const { newValue } = e;
 
-    if(!newValue) {
+    if (!newValue) {
       return;
     }
 
     const info = newValue.split(",");
 
-    if(+info[0] === localId.current) {
+    if (+info[0] === localId.current) {
       localLikes.current = info[1];
       setIsLiked(info[2] === "true");
     }
@@ -91,7 +83,7 @@ export const Like = ({
   useEffect(() => {
     const likedIds = localStorage.getItem("likedIds");
 
-    if(!likedIds) {
+    if (!likedIds) {
       return;
     }
 
@@ -110,34 +102,28 @@ export const Like = ({
 
   return (
     <div
-      className={ classnames(st.wrapper, "c-font-color") }
-      onClick={ (e) => {
+      className={classnames(st.wrapper, "c-font-color")}
+      onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();
-      } }
+      }}
     >
-      <div className={ st["icon-wrapper"] }>
-        { !isLoaded && (
-          <CircularProgress color="inherit" size={ 16 } />
-        ) }
+      <div className={st["icon-wrapper"]}>
+        {!isLoaded && <CircularProgress color="inherit" size={16} />}
 
-        { isLoaded && (
+        {isLoaded && (
           <Icon
-            className={ classnames({ [st.active]: isLiked }, st.icon) }
+            className={classnames({ [st.active]: isLiked }, st.icon)}
             name="like"
             height="16"
             width="16"
-            onClick={ handleClick }
+            onClick={handleClick}
           />
-        ) }
+        )}
       </div>
 
-      <Box
-        component="p"
-        ml={ .5 }
-        className="c-font-14-20"
-      >
-        { localLikes.current }
+      <Box component="p" ml={0.5} className="c-font-14-20">
+        {localLikes.current}
       </Box>
     </div>
   );

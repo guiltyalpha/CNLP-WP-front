@@ -1,4 +1,4 @@
-import { isMobile } from "react-device-detect";
+import { ELinks } from "./Links";
 
 export interface IMenuLink {
   id: number;
@@ -20,7 +20,7 @@ export const PRODUCTS_LINKS: IMenuLink[] = [
     id: 4,
     path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/dashboard`,
     title: "Launcher Dashboard",
-    disabled: isMobile,
+    disabled: false,
     type: "self",
   },
   {
@@ -42,14 +42,14 @@ export const KNOWLEDGE_BASE_LINKS: IMenuLink[] = [
   },
   {
     id: 5,
-    path: "https://go.alphaguilty.io/youtube",
+    path: ELinks.youtube,
     title: "Videos",
     disabled: false,
     type: "redirect",
   },
   {
     id: 1,
-    path: "https://go.alphaguilty.io/getintouch",
+    path: ELinks.getInTouch,
     title: "AlphaLabs",
     disabled: false,
     type: "redirect",
