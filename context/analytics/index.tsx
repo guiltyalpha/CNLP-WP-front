@@ -4,7 +4,7 @@ import { DateTime } from "luxon";
 import { v4 as uuidv4 } from "uuid";
 import { useCookies } from "react-cookie";
 
-import { getCountry, LoggerService } from "@services";
+import { LoggerService } from "@services";
 import { IAnalyticsData } from "@models";
 import { analyticService } from "@api";
 
@@ -17,7 +17,7 @@ export interface IAnalyticsContext {
 }
 
 export const AnalyticsProvider = ({ children }: any) => {
-  const [cookies, setCookie] = useCookies(["userIp"]);
+  const [cookies, setCookie] = useCookies(["userIp", "userCountry", "_ga"]);
   const [userData, setUserData] = useState<Partial<IAnalyticsData> | null>(
     null
   );
@@ -32,13 +32,19 @@ export const AnalyticsProvider = ({ children }: any) => {
 
   const getUserData = async () => {
     let ipAddress: any = cookies.userIp;
+    let userCountry: any = cookies.userCountry;
 
     if (!ipAddress) {
-      const ipBody: any = await fetch("https://jsonip.com", { mode: "cors" });
-      const ipParsedBody = await ipBody.json();
-      ipAddress = ipParsedBody.ip;
+      const locationData = await fetch("https://api.country.is");
+      const res = await locationData.json();
+
+      ipAddress = res.ip;
+      userCountry = res?.country;
 
       setCookie("userIp", ipAddress, {
+        expires: DateTime.now().plus({ minutes: 1440 }).toJSDate(),
+      });
+      setCookie("userCountry", userCountry, {
         expires: DateTime.now().plus({ minutes: 1440 }).toJSDate(),
       });
     }
@@ -46,7 +52,6 @@ export const AnalyticsProvider = ({ children }: any) => {
     const lang = window?.navigator?.language || undefined;
     let cookieAG = localStorage.getItem("cookie-AG") || undefined;
     const timezone = DateTime.local().offsetNameShort;
-    const country = getCountry();
     const userAgent = window?.navigator?.userAgent || undefined;
     const fromAddress = document.referrer || "direct";
     const previousPage = undefined;
@@ -64,7 +69,7 @@ export const AnalyticsProvider = ({ children }: any) => {
       timezone,
       userAgent,
       ipAddress,
-      country,
+      country: userCountry,
       fromAddress,
       previousPage,
     });
