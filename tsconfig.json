@@ -16,6 +16,8 @@
     "incremental": true,
     "baseUrl": ".",
     "paths": {
+      "@api": ["api"],
+      "@api/*": ["api/*"],
       "@assets": ["assets"],
       "@assets/*": ["assets/*"],
       "@services": ["services"],
@@ -34,7 +36,7 @@
       "@utils": ["utils"],
       "@utils/*": ["utils/*"],
       "@queries": ["queries"],
-      "@queries/*": ["queries/*"],
+      "@queries/*": ["queries/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],

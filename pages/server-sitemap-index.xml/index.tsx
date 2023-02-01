@@ -13,22 +13,25 @@ export const getServerSideProps: GetServerSideProps = async (ctx) => {
       tags: "",
       offset: 0,
       size: 1000,
-    }
+    },
   });
 
   const { data: authorsResponse } = await client.query({
     query: GET_AUTHORS,
   });
 
-  const postFields: ISitemapField[] = postsResponse?.posts.nodes.map((data: any) => ({
-    loc: `${ siteUrl }/${ data.slug }`,
-    lastmod: new Date().toISOString(),
-  }));
+  const postFields: ISitemapField[] = postsResponse?.posts.nodes.map(
+    (data: any) => ({
+      loc: `${siteUrl}/${data.slug}`,
+      lastmod: new Date().toISOString(),
+    })
+  );
 
-  const authorsFields: ISitemapField[] = authorsResponse.customAuthors.nodes.map((data: any) => ({
-    loc: `${ siteUrl }/authors/${ data.slug }`,
-    lastmod: new Date().toISOString(),
-  }));
+  const authorsFields: ISitemapField[] =
+    authorsResponse.customAuthors.nodes.map((data: any) => ({
+      loc: `${siteUrl}/authors/${data.slug}`,
+      lastmod: new Date().toISOString(),
+    }));
 
   return getServerSideSitemap(ctx, [...postFields, ...authorsFields]);
 };
