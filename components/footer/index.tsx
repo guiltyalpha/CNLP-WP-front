@@ -1,5 +1,7 @@
+import { useMemo } from "react";
 import classnames from "classnames";
 import { Box } from "@mui/material";
+import { DateTime } from "luxon";
 
 import Link from "next/link";
 
@@ -11,6 +13,10 @@ import { Menu } from "./components/menu";
 import st from "./footer.module.css";
 
 export const Footer = () => {
+  const currentYear = useMemo(() => {
+    return DateTime.now().year;
+  }, []);
+
   return (
     <footer className={st["footer-wrapper"]}>
       <div className={classnames(st.footer, "c-wrap")}>
@@ -22,17 +28,21 @@ export const Footer = () => {
           </Link>
 
           <p className={classnames(st["copyright-text"], "c-font-12-16")}>
-            © 2022 AlphaGuilty.
+            © {currentYear} AlphaGuilty.
           </p>
 
           <div className={classnames(st.nav, "c-font-12-16")}>
-            <Link href="/terms-and-condition">
+            <Link
+              href={`${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/terms-and-condition`}
+            >
               <a className={st.link}>Terms of Service</a>
             </Link>
 
             <p className={st.divider}>|</p>
 
-            <Link href="/privacy-policy">
+            <Link
+              href={`${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/privacy-policy`}
+            >
               <a className={classnames(st.link, "c-font-12-16")}>
                 Privacy Policy
               </a>
