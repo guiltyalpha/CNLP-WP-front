@@ -17,8 +17,8 @@ const BootstrapDialog = styled(Dialog)(() => ({
 }));
 
 export interface DialogHeader {
-  isCloseIcon: boolean
-  onClose: () => void
+  isCloseIcon: boolean;
+  onClose: () => void;
 }
 
 const BootstrapDialogTitle = styled((props: DialogHeader) => {
@@ -26,15 +26,11 @@ const BootstrapDialogTitle = styled((props: DialogHeader) => {
 
   return (
     <>
-      { isCloseIcon && (
-        <header { ...other }>
-          <Icon
-            name="menu-close"
-            size="28"
-            onClick={ onClose }
-          />
+      {isCloseIcon && (
+        <header {...other}>
+          <Icon name="menu-close" size="28" onClick={onClose} />
         </header>
-      ) }
+      )}
     </>
   );
 })(() => ({
@@ -50,32 +46,32 @@ const BootstrapDialogTitle = styled((props: DialogHeader) => {
 }));
 
 type Props = {
-  isOpen: boolean
-  children: React.ReactNode
-  isCloseIcon: boolean
-  handleClose: () => void
-}
+  isOpen: boolean;
+  children: React.ReactNode;
+  isCloseIcon: boolean;
+  handleClose: () => void;
+};
 
 export const Modal = ({
   isOpen,
   children,
   isCloseIcon,
-  handleClose
+  handleClose,
 }: Props) => {
   return (
     <BootstrapDialog
-      onClose={ handleClose }
-      open={ isOpen }
-      onClick={ () => {
-        if(!isCloseIcon) {
+      onClose={handleClose}
+      open={isOpen}
+      onClick={() => {
+        if (!isCloseIcon) {
           handleClose();
         }
-      } }
+      }}
     >
-      <BootstrapDialogTitle onClose={ handleClose } isCloseIcon={ isCloseIcon }/>
+      <BootstrapDialogTitle onClose={handleClose} isCloseIcon={isCloseIcon} />
 
-      <DialogContent onClick={ (e) => ( e.stopPropagation() ) }>
-        { children }
+      <DialogContent onClick={(e) => e.stopPropagation()}>
+        {children}
       </DialogContent>
     </BootstrapDialog>
   );

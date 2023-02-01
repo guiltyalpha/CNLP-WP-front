@@ -1,8 +1,4 @@
-import {
-  useEffect,
-  useRef,
-  useMemo,
-} from "react";
+import { useEffect, useRef, useMemo } from "react";
 import { useContextSelector } from "use-context-selector";
 import { DateTime } from "luxon";
 
@@ -22,31 +18,42 @@ import {
 } from "@components";
 import { pageName } from "@services";
 
-import {
-  bunnerDayEnd,
-} from "@models";
+import { bunnerDayEnd } from "@models";
 
 import st from "./app.module.css";
 
 type Props = {
-  children: any
-}
+  children: any;
+};
 
-export const App = ({
-  children
-}: Props) => {
+export const App = ({ children }: Props) => {
   const router = useRouter();
   const scrollTo = useRef(null);
-  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
-  const isBunnerClosed = useContextSelector(AppContext, state => state.isBunnerClosed);
+  const prevLocation = useContextSelector(
+    AppContext,
+    (state) => state.prevLocation
+  );
+  const isBunnerClosed = useContextSelector(
+    AppContext,
+    (state) => state.isBunnerClosed
+  );
   const firstTime = useRef<boolean>(true);
   const prevPath = useRef("");
   const prevSubPath = useRef("");
 
-  const userData = useContextSelector(AnalyticsContext, state => state.userData);
-  const getUserData = useContextSelector(AnalyticsContext, state => state.getUserData);
+  const userData = useContextSelector(
+    AnalyticsContext,
+    (state) => state.userData
+  );
+  const getUserData = useContextSelector(
+    AnalyticsContext,
+    (state) => state.getUserData
+  );
 
-  const sendAnalyticsData = useContextSelector(AnalyticsContext, state => state.sendAnalyticsData);
+  const sendAnalyticsData = useContextSelector(
+    AnalyticsContext,
+    (state) => state.sendAnalyticsData
+  );
 
   const isShowBunner = useMemo(() => {
     const endDateTimestamp = DateTime.fromISO(bunnerDayEnd);
@@ -61,7 +68,7 @@ export const App = ({
   }, []);
 
   const handleRouteStartChange = () => {
-    if(prevLocation) {
+    if (prevLocation) {
       prevLocation.current = router;
     }
 
@@ -73,7 +80,7 @@ export const App = ({
     const currentLocation = window.location.pathname.split("/")[1];
     const currentSubLocation = window.location.pathname.split("/")[2];
 
-    if(sendAnalyticsData) {
+    if (sendAnalyticsData) {
       const prevLocationValue = prevLocation?.current || null;
 
       sendAnalyticsData({
@@ -84,11 +91,11 @@ export const App = ({
       });
     }
 
-    if(prevSubPath.current !== currentSubLocation) {
+    if (prevSubPath.current !== currentSubLocation) {
       (scrollTo as any).current(0);
     }
 
-    if(prevPath.current === currentLocation) {
+    if (prevPath.current === currentLocation) {
       return;
     }
 
@@ -96,7 +103,7 @@ export const App = ({
   };
 
   useEffect(() => {
-    if(!getUserData) {
+    if (!getUserData) {
       return;
     }
 
@@ -104,7 +111,7 @@ export const App = ({
   }, []);
 
   useEffect(() => {
-    if(userData && sendAnalyticsData && firstTime.current) {
+    if (userData && sendAnalyticsData && firstTime.current) {
       sendAnalyticsData({
         ...userData,
         type: "Page Visit",
@@ -129,20 +136,20 @@ export const App = ({
       <Icons />
       <CookiePopup />
 
-      <div className={ st.wrapper }>
+      <div className={st.wrapper}>
         <SubscriptionPopup />
-        { !isBunnerClosed && isShowBunner && <Banner /> }
+        {!isBunnerClosed && isShowBunner && <Banner />}
 
         <Header />
 
-        <div className={ st["content-wrapper"] }>
-          { !router.pathname.includes("whitelisting") && <Sidebar /> }
+        <div className={st["content-wrapper"]}>
+          {!router.pathname.includes("whitelisting") && <Sidebar />}
 
-          <div className={ st.content }>
-            <Scroll scrollTo={ scrollTo }>
-              { children }
+          <div className={st.content}>
+            <Scroll scrollTo={scrollTo}>
+              {children}
 
-              { !router.pathname.includes("whitelisting") && <Footer /> }
+              {!router.pathname.includes("whitelisting") && <Footer />}
             </Scroll>
           </div>
         </div>

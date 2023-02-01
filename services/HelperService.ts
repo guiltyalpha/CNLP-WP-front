@@ -1,13 +1,12 @@
-// @ts-ignore
 import { BigNumberish } from "@ethersproject/bignumber";
-import { DateTime } from "luxon";
-
-import { INetwork, IGroupedProjects, IProjects } from "@models";
 
 export class HelperService {
   public static WALLET_CONNECTION_KEY = "isConnected";
 
-  public static addNumberSeparator(data: number | string | null, maximumFractionDigits = 6): string | null {
+  public static addNumberSeparator(
+    data: number | string | null,
+    maximumFractionDigits = 6
+  ): string | null {
     if (data == null) {
       return null;
     }
@@ -17,7 +16,10 @@ export class HelperService {
     return n.toLocaleString("en-US", { maximumFractionDigits });
   }
 
-  public static roundDown(data: number | string | null, maximumFractionDigits = 2): number | null {
+  public static roundDown(
+    data: number | string | null,
+    maximumFractionDigits = 2
+  ): number | null {
     if (data == null) {
       return null;
     }
@@ -36,60 +38,6 @@ export class HelperService {
     }
   }
 
-  public static sortProjects(projects: IGroupedProjects): IGroupedProjects {
-    const { liveProjects, previousProjects, upcomingProjects } = projects;
-
-    liveProjects.sort((a, b) => DateTime.fromISO(`${b.projectStartAt}`).toUnixInteger() - DateTime.fromISO(`${a.projectStartAt}`).toUnixInteger());
-    upcomingProjects.sort((a, b) => {
-      if (a.projectStartAt && b.projectStartAt) {
-        return DateTime.fromISO(a.projectStartAt).toUnixInteger() - DateTime.fromISO(b.projectStartAt).toUnixInteger();
-      }
-
-      return 1;
-    });
-
-    previousProjects.sort((a, b) => DateTime.fromISO(`${b.projectStartAt}`).toUnixInteger() - DateTime.fromISO(`${a.projectStartAt}`).toUnixInteger());
-
-    return {
-      liveProjects,
-      previousProjects,
-      upcomingProjects,
-    };
-  }
-
-  public static groupProjects(allProjects: IProjects[], networks: INetwork[]): IGroupedProjects {
-    const liveProjects: IProjects[] = [];
-    const previousProjects: IProjects[] = [];
-    const upcomingProjects: IProjects[] = [];
-
-    allProjects.forEach((p) => {
-      const network = networks.find(n => n.name === p.network);
-
-      p.network = {
-        icon: network?.icon,
-        networkName: p.network,
-      };
-
-      if (p.status === "Sale" || p.status === "Live") {
-        liveProjects.push(p as any);
-      }
-
-      if (p.status !== "Ended" && p.status !== "Sale") {
-        upcomingProjects.push(p as any);
-      }
-
-      if (p.status === "Ended") {
-        previousProjects.push(p as any);
-      }
-    });
-
-    return {
-      liveProjects,
-      previousProjects,
-      upcomingProjects,
-    };
-  }
-
   public static setIntervalTimer(time: number, cb: any) {
     const intervalId = setInterval(() => cb(), time || 0);
 
@@ -103,7 +51,7 @@ export class HelperService {
   }
 
   public static hex_to_ascii(str: string): string {
-    const hex  = str.toString();
+    const hex = str.toString();
     let text = "";
 
     for (let n = 0; n < hex.length; n += 2) {
@@ -114,7 +62,9 @@ export class HelperService {
   }
 
   public static getShortAddress(address: string, cutPart: number): string {
-    return `${ address.substring(0, cutPart) }...${ address.substring(address.length - 4) }`;
+    return `${address.substring(0, cutPart)}...${address.substring(
+      address.length - 4
+    )}`;
   }
 
   public static toNumber(bigNumber: BigNumberish): number {
@@ -123,11 +73,11 @@ export class HelperService {
 
   public static ifInclude(array: string[], string: string): boolean {
     try {
-      array.forEach(item => {
+      array.forEach((item) => {
         const include = string.includes(item);
 
-        if(include) {
-          throw(true);
+        if (include) {
+          throw true;
         }
       });
 
@@ -141,7 +91,7 @@ export class HelperService {
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("2d");
 
-    if(context) {
+    if (context) {
       context.font = "normal 14px serif";
 
       return context.measureText(text).width;
