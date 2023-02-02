@@ -1,3 +1,5 @@
+import { ELinks } from "./Links";
+
 export interface IMenuItem {
   id: number;
   path?: string;
@@ -43,15 +45,15 @@ export const MENU: IMenuItem[] = [
     status: "new",
     closeMenu: true,
   },
-  // {
-  //   id: EPATH_IDS.REFERRAL,
-  //   path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/referral`,
-  //   icon: "menu-referral",
-  //   title: "Referral",
-  //   type: "self",
-  //   status: "new",
-  //   closeMenu: true,
-  // },
+  {
+    id: EPATH_IDS.REFERRAL,
+    path: `${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/referral`,
+    icon: "menu-referral",
+    title: "Referral",
+    type: "self",
+    status: "new",
+    closeMenu: true,
+  },
   {
     id: EPATH_IDS.COMMUNITY,
     icon: "menu-community",
@@ -60,7 +62,7 @@ export const MENU: IMenuItem[] = [
     sublist: [
       {
         id: 1,
-        path: "https://go.alphaguilty.io/twitter",
+        path: ELinks.twitter,
         title: "Twitter",
         type: "redirect",
         status: "active",
@@ -68,7 +70,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 2,
-        path: "https://go.alphaguilty.io/telegram",
+        path: ELinks.telegram,
         title: "Telegram",
         type: "redirect",
         status: "active",
@@ -76,7 +78,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 3,
-        path: "https://go.alphaguilty.io/discord",
+        path: ELinks.discord,
         title: "Discord",
         type: "redirect",
         status: "active",
@@ -84,7 +86,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 4,
-        path: "https://go.alphaguilty.io/medium",
+        path: ELinks.medium,
         title: "Medium",
         type: "redirect",
         status: "active",
@@ -92,7 +94,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 5,
-        path: "https://go.alphaguilty.io/tiktok",
+        path: ELinks.tiktok,
         title: "TikTok",
         type: "redirect",
         status: "active",
@@ -100,7 +102,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 6,
-        path: "https://go.alphaguilty.io/youtube",
+        path: ELinks.youtube,
         title: "Youtube",
         type: "redirect",
         status: "active",
@@ -108,24 +110,6 @@ export const MENU: IMenuItem[] = [
       },
     ],
   },
-  // {
-  //   id: EPATH_IDS.LAUNCHPAD,
-  //   path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/launcher`,
-  //   icon: "menu-launchpad",
-  //   title: "Launcher",
-  //   status: "active",
-  //   type: "self",
-  //   closeMenu: true,
-  // },
-  // {
-  //   id: EPATH_IDS.DASHBOARD,
-  //   path: `${ process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN }/dashboard`,
-  //   icon: "menu-dashboard",
-  //   type: "self",
-  //   status: "active",
-  //   title: "Dashboard",
-  //   closeMenu: true,
-  // },
   {
     id: EPATH_IDS.KNOWLEDGE,
     icon: "menu-knowledge",
@@ -142,7 +126,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 3,
-        path: "https://go.alphaguilty.io/youtube",
+        path: ELinks.youtube,
         title: "Videos",
         type: "redirect",
         status: "active",
@@ -174,33 +158,6 @@ export const MENU: IMenuItem[] = [
       },
     ],
   },
-  // {
-  //   id: EPATH_IDS.INFO,
-  //   path: "/about-us",
-  //   icon: "menu-info",
-  //   title: "About us",
-  //   type: "self",
-  //   status: "active",
-  //   closeMenu: true,
-  // },
-  // {
-  //   id: EPATH_IDS.MARKETPLACE,
-  //   path: "/marketplace",
-  //   icon: "menu-marketplace",
-  //   title: "NFT marketplace",
-  //   type: "self",
-  //   status: "soon",
-  //   closeMenu: true,
-  // },
-  // {
-  //   id: EPATH_IDS.CALENDAR,
-  //   path: "/calendar",
-  //   icon: "menu-calendar",
-  //   title: "AlphaReminder",
-  //   type: "self",
-  //   status: "soon",
-  //   closeMenu: true,
-  // },
   {
     id: EPATH_IDS.MORE,
     icon: "menu-more",
