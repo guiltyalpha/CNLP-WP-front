@@ -48,6 +48,14 @@ export const Footer = () => {
               </a>
             </Link>
           </div>
+
+          <Link
+            href={`${process.env.NEXT_PUBLIC_MAIN_SITE_DOMEN}/cookies-policy`}
+          >
+            <a className={classnames(st.link, "c-font-12-16")}>
+              Cookies Policy
+            </a>
+          </Link>
         </section>
 
         <section className={classnames(st.section, st.bl2)}>
